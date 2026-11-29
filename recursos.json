@@ -1907,13 +1907,24 @@
       "UD5"
      ],
      "d": "Repertorio de incidentes reales provocados por sistemas de IA."
+    },
+    {
+     "n": "NVIDIA garak",
+     "u": "https://github.com/NVIDIA/garak",
+     "t": "herramienta",
+     "ud": [
+      "UD3"
+     ],
+     "d": "Escáner libre de vulnerabilidades de modelos de lenguaje: lanza pruebas de prompt injection, fugas y jailbreak contra un LLM propio o autorizado.",
+     "alta": "2026-11-29",
+     "l": "EN"
     }
    ]
   },
   {
    "id": "repos",
    "h": "Repositorios GitHub para aprender",
-   "d": "Listas curadas y laboratorios abiertos.",
+   "d": "Listas curadas y laboratorios abiertos. Orden sugerido para empezar: roadmap.sh → OWASP Juice Shop (en el laboratorio) → HackTricks → PayloadsAllTheThings → SecLists → OWASP Cheat Sheets → garak. Practica solo en Juice Shop, laboratorios o sistemas propios.",
    "origen": "Los reels de cyberwithjohann sobre repositorios («5 GitHub repositories to learn cybersecurity for free») muestran, entre otros, meirwah/awesome-incident-response; el resto es selección propia.",
    "items": [
     {
@@ -1962,6 +1973,40 @@
      ],
      "d": "Herramientas y recursos de análisis forense.",
      "alta": "2026-11-26"
+    },
+    {
+     "n": "HackTricks",
+     "u": "https://github.com/HackTricks-wiki/hacktricks",
+     "t": "repo",
+     "ud": [
+      "UD3"
+     ],
+     "d": "Enciclopedia práctica de técnicas de pentesting por servicio y plataforma (web también en book.hacktricks.wiki). Al defensor le sirve para saber qué buscar en los logs.",
+     "alta": "2026-11-29",
+     "l": "EN"
+    },
+    {
+     "n": "PayloadsAllTheThings",
+     "u": "https://github.com/swisskyrepo/PayloadsAllTheThings",
+     "t": "repo",
+     "ud": [
+      "UD3"
+     ],
+     "d": "Cargas útiles y técnicas por tipo de vulnerabilidad (SQLi, XSS, SSRF…). Útil para probar DVWA/Juice Shop y para escribir reglas de detección; solo en el laboratorio.",
+     "alta": "2026-11-29",
+     "l": "EN"
+    },
+    {
+     "n": "SecLists",
+     "u": "https://github.com/danielmiessler/SecLists",
+     "t": "repo",
+     "ud": [
+      "UD2",
+      "UD3"
+     ],
+     "d": "Diccionarios de usuarios, contraseñas, rutas web y fuzzing; incluido en Kali (/usr/share/seclists). Es de donde salen las listas de ataques como el hydra de la actividad 2.2.",
+     "alta": "2026-11-29",
+     "l": "EN"
     },
     {
      "n": "Atomic Red Team",
@@ -2044,6 +2089,18 @@
      ],
      "d": "Requisitos de desarrollo seguro de la norma de pagos con tarjeta y lecciones relacionadas.",
      "alta": "2026-11-26"
+    },
+    {
+     "n": "OWASP Cheat Sheet Series",
+     "u": "https://cheatsheetseries.owasp.org/",
+     "t": "web",
+     "ud": [
+      "UD3",
+      "UD4"
+     ],
+     "d": "Guías breves y concretas de desarrollo y configuración seguros por tema (autenticación, sesiones, registro, cabeceras…). La referencia para proponer medidas correctoras.",
+     "alta": "2026-11-29",
+     "l": "EN"
     },
     {
      "n": "Stanford CS253 · Web Security",
