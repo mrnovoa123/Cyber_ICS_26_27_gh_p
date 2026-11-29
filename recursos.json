@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-11-28",
+ "actualizado": "2026-11-29",
  "intro": "Catálogo vivo de recursos externos agrupados por temática: organismos, normativa, marcos, herramientas del laboratorio, plataformas de práctica, cursos, certificaciones, vídeos, noticias y empresas. Cada ficha indica el tipo, el idioma y las unidades del módulo con las que encaja. Se amplía a medida que aparecen recursos nuevos (marcados como <b>nuevo</b>). Usa el buscador o los filtros por tipo.",
  "aviso": "Las herramientas ofensivas, los mapas de ataques y las plataformas de hacking se usan solo con fines formativos, en el laboratorio aislado o en plataformas que lo autorizan expresamente. Nunca contra sistemas de terceros.",
  "cats": [
@@ -893,7 +893,7 @@
   {
    "id": "osint",
    "h": "OSINT, buscadores de exposición e inteligencia",
-   "d": "Fuentes abiertas y reputación (siempre sobre objetivos propios o de prueba).",
+   "d": "Fuentes abiertas y reputación (siempre sobre objetivos propios o de prueba). Orden recomendado para empezar: OSINT Framework → Sherlock → OhSINT (TryHackMe) → toolkit de Bellingcat. Practica contigo o con permiso: buscar a otras personas sin su consentimiento puede ser delito.",
    "items": [
     {
      "n": "OSINT Framework",
@@ -903,7 +903,40 @@
      "ud": [
       "UD2"
      ],
-     "d": "Mapa de herramientas OSINT por categoría."
+     "d": "Mapa de herramientas OSINT por categoría; el punto de partida recomendado."
+    },
+    {
+     "n": "Sherlock",
+     "u": "https://github.com/sherlock-project/sherlock",
+     "t": "herramienta",
+     "l": "EN",
+     "ud": [
+      "UD2"
+     ],
+     "d": "Comprueba desde la terminal en qué redes sociales existe un nombre de usuario. Practicar con alias propios o ficticios.",
+     "alta": "2026-11-29"
+    },
+    {
+     "n": "TryHackMe · OhSINT",
+     "u": "https://tryhackme.com/room/ohsint",
+     "t": "plataforma",
+     "l": "EN",
+     "ud": [
+      "UD2"
+     ],
+     "d": "Reto guiado gratuito que parte de una sola imagen; buen calentamiento para la actividad 2.3.",
+     "alta": "2026-11-29"
+    },
+    {
+     "n": "Bellingcat · Online Investigation Toolkit",
+     "u": "https://bellingcat.gitbook.io/toolkit",
+     "t": "web",
+     "l": "EN",
+     "ud": [
+      "UD2"
+     ],
+     "d": "Catálogo comentado de herramientas de investigación en fuentes abiertas, por categoría, mantenido por Bellingcat.",
+     "alta": "2026-11-29"
     },
     {
      "n": "Shodan",
