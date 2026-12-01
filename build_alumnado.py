@@ -149,6 +149,36 @@ for _u, _secs in D["detalle"].items():
     _ocultas += _antes - len(D["detalle"][_u])
 assert _ocultas == len(OCULTAS_ALUMNADO), \
     f"ocultas_alumnado: eliminadas {_ocultas}, esperadas {len(OCULTAS_ALUMNADO)}"
+
+# La práctica purple team enlaza en profesorado al guion RESUELTO (con el XML de las
+# reglas). En alumnado se sustituye por la versión sin solución (objetivo y campos a
+# localizar, pero no las reglas). Evita filtrar el guion de profesorado al construir.
+_PURPLE_H = "Práctica: detección defensiva purple team con Wazuh"
+_PURPLE_ALUMNADO = (
+    "<p>En esta práctica trabajáis el ciclo completo de detección: tres ataques lanzados en un "
+    "laboratorio aislado (fuerza bruta SSH, PowerShell desde un documento de Office y persistencia), "
+    "su detección en el SIEM, la escritura de la regla de Wazuh, el mapeo a MITRE ATT&amp;CK y la "
+    "gestión del incidente con CVE y CVSS.</p>"
+    "<p><b>Guion de la práctica:</b> <a href='https://github.com/mrnovoa-dev/Ciber_CDM_IC_apuntes/"
+    "blob/main/practica_deteccion_purple_wazuh_ALUMNADO.md' target='_blank' rel='noopener'>"
+    "Detección defensiva con Wazuh (Markdown)</a>. Incluye el escenario del laboratorio, las fases y "
+    "los campos a localizar; las reglas las escribís vosotros.</p>"
+)
+for _secs in D["detalle"].values():
+    for _s in _secs:
+        if _s.get("h") == _PURPLE_H:
+            _s["html"] = _PURPLE_ALUMNADO
+
+# El material «GUIÓN» de la práctica purple apunta en profesorado al guion de alumnado
+# dentro de soluciones/ del repo _p; en alumnado se reescribe al mismo guion en el repo
+# del alumnado (para que el enlace no salte de un repositorio a otro).
+for u in D["units"]:
+    for mt in u.get("materiales", []) if isinstance(u.get("materiales"), list) else []:
+        if mt.get("n") == "GUIÓN" and "practica_deteccion_purple_wazuh_ALUMNADO.md" in mt.get("href", ""):
+            mt["t"] = "Guión de la práctica"
+            mt["href"] = ("https://github.com/mrnovoa-dev/Ciber_CDM_IC_apuntes/"
+                          "blob/main/practica_deteccion_purple_wazuh_ALUMNADO.md")
+
 D["publicadas"] = PUBLICADAS              # el motor oculta el contenido de actividades/tareas
                                           # de las unidades no publicadas (pero las deja listadas)
 
