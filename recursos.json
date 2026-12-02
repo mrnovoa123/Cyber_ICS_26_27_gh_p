@@ -1177,6 +1177,17 @@
      "d": "Mapa de herramientas OSINT por categoría; el punto de partida recomendado."
     },
     {
+     "n": "OSINT4ALL (catálogo de herramientas)",
+     "u": "https://osint4all.com/",
+     "t": "web",
+     "l": "EN",
+     "ud": [
+      "UD2"
+     ],
+     "d": "Catálogo con 206 fichas de herramientas OSINT, guías por caso de uso, colecciones y comparativas; indica si cada una es gratuita, freemium o de pago. La web no identifica a sus autores: contrasta cada herramienta antes de usarla y úsala solo sobre objetivos propios o autorizados.",
+     "alta": "2026-12-02"
+    },
+    {
      "n": "Sherlock",
      "u": "https://github.com/sherlock-project/sherlock",
      "t": "herramienta",
