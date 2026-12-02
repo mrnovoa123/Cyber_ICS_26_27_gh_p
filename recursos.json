@@ -635,6 +635,61 @@
      ],
      "d": "Trampas gratuitas (documento, URL, credencial, token AWS…) que avisan por correo cuando alguien las abre: detección temprana de intrusos con coste cero.",
      "alta": "2026-11-26"
+    },
+    {
+     "n": "Arkime",
+     "u": "https://arkime.com/",
+     "t": "herramienta",
+     "l": "EN",
+     "ud": [
+      "UD3"
+     ],
+     "d": "Captura de paquetes e indexación de sesiones para buscar tráfico pasado.",
+     "alta": "2026-12-02"
+    },
+    {
+     "n": "Snort 3",
+     "u": "https://www.snort.org/",
+     "t": "herramienta",
+     "l": "EN",
+     "ud": [
+      "UD3"
+     ],
+     "d": "IDS/IPS de Cisco Talos; alternativa a Suricata.",
+     "alta": "2026-12-02"
+    },
+    {
+     "n": "tcpflow",
+     "u": "https://github.com/simsong/tcpflow",
+     "t": "herramienta",
+     "l": "EN",
+     "ud": [
+      "UD3"
+     ],
+     "d": "Reconstruye los flujos TCP de una captura.",
+     "alta": "2026-12-02"
+    },
+    {
+     "n": "ngrep",
+     "u": "https://github.com/jpr5/ngrep",
+     "t": "herramienta",
+     "l": "EN",
+     "ud": [
+      "UD3"
+     ],
+     "d": "grep sobre el tráfico de red.",
+     "alta": "2026-12-02"
+    },
+    {
+     "n": "Xplico",
+     "u": "https://www.xplico.org/",
+     "t": "herramienta",
+     "l": "EN",
+     "ud": [
+      "UD3"
+     ],
+     "d": "Extrae correo, HTTP, VoIP de capturas; la web no muestra actividad posterior a 2021: comprobar antes de usarlo.",
+     "alta": "2026-12-02"
     }
    ]
   },
@@ -769,8 +824,169 @@
      ],
      "d": "Apagan o bloquean el equipo si cambia un USB o se tira del cable. El analista debe conocerlas: recomiendan una adquisición en caliente sin tocar los puertos. BusKill: buskill.in.",
      "alta": "2026-11-26"
+    },
+    {
+     "n": "FTK Imager (Exterro)",
+     "u": "https://www.exterro.com/ftk-imager",
+     "t": "herramienta",
+     "l": "EN",
+     "ud": [
+      "UD3"
+     ],
+     "d": "Adquisición y vista previa de discos y memoria; gratuito (solo adquirir, no analiza). La versión Pro es de pago. Pide registro para descargar.",
+     "alta": "2026-12-02"
+    },
+    {
+     "n": "Guymager",
+     "u": "https://guymager.sourceforge.io/",
+     "t": "herramienta",
+     "l": "EN",
+     "ud": [
+      "UD3"
+     ],
+     "d": "Imagen forense en Linux, multihilo; formatos dd, E01 (EWF) y AFF. Versión 0.8.13.",
+     "alta": "2026-12-02"
+    },
+    {
+     "n": "The Sleuth Kit",
+     "u": "https://www.sleuthkit.org/",
+     "t": "herramienta",
+     "l": "EN",
+     "ud": [
+      "UD3"
+     ],
+     "d": "Herramientas de línea de comandos y librería que hay debajo de Autopsy (4.22.1, abril 2025).",
+     "alta": "2026-12-02"
+    },
+    {
+     "n": "CAINE (distribución live forense)",
+     "u": "https://www.caine-live.net/",
+     "t": "herramienta",
+     "l": "EN",
+     "ud": [
+      "UD3"
+     ],
+     "d": "Live USB forense con bloqueo de escritura por software (14.0, marzo 2025). Útil para práctica; en un caso real, bloqueador hardware.",
+     "alta": "2026-12-02"
+    },
+    {
+     "n": "KAPE (Kroll)",
+     "u": "https://www.kroll.com/kape",
+     "t": "herramienta",
+     "l": "EN",
+     "ud": [
+      "UD3"
+     ],
+     "d": "Triaje: recoge y analiza artefactos en minutos. Gratis para uso educativo, interno o gubernamental; uso comercial en redes de terceros requiere licencia Enterprise.",
+     "alta": "2026-12-02"
+    },
+    {
+     "n": "Plaso / log2timeline",
+     "u": "https://github.com/log2timeline/plaso",
+     "t": "herramienta",
+     "l": "EN",
+     "ud": [
+      "UD3"
+     ],
+     "d": "Línea temporal unificada de artefactos de disco e imágenes.",
+     "alta": "2026-12-02"
+    },
+    {
+     "n": "bulk_extractor",
+     "u": "https://github.com/simsong/bulk_extractor",
+     "t": "herramienta",
+     "l": "EN",
+     "ud": [
+      "UD3"
+     ],
+     "d": "Extrae correos, URL, tarjetas y metadatos de imágenes sin analizar el sistema de ficheros (2.2.0).",
+     "alta": "2026-12-02"
+    },
+    {
+     "n": "TestDisk y PhotoRec",
+     "u": "https://www.cgsecurity.org/wiki/TestDisk",
+     "t": "herramienta",
+     "l": "EN",
+     "ud": [
+      "UD3"
+     ],
+     "d": "Recuperar particiones y archivos borrados o por firma (7.2, GPL).",
+     "alta": "2026-12-02"
+    },
+    {
+     "n": "RegRipper 3.0",
+     "u": "https://github.com/keydet89/RegRipper3.0",
+     "t": "herramienta",
+     "l": "EN",
+     "ud": [
+      "UD3"
+     ],
+     "d": "Extrae información del registro de Windows con plugins.",
+     "alta": "2026-12-02"
+    },
+    {
+     "n": "LiME",
+     "u": "https://github.com/504ensicsLabs/LiME",
+     "t": "herramienta",
+     "l": "EN",
+     "ud": [
+      "UD3"
+     ],
+     "d": "Módulo del kernel para volcar la memoria RAM de Linux y Android.",
+     "alta": "2026-12-02"
+    },
+    {
+     "n": "GRR Rapid Response",
+     "u": "https://github.com/google/grr",
+     "t": "herramienta",
+     "l": "EN",
+     "ud": [
+      "UD3"
+     ],
+     "d": "Forense remoto en vivo a escala (agente + servidor); desarrollo poco activo desde 2025.",
+     "alta": "2026-12-02"
+    },
+    {
+     "n": "Dumpzilla",
+     "u": "https://github.com/Busindre/dumpzilla",
+     "t": "herramienta",
+     "l": "EN",
+     "ud": [
+      "UD3"
+     ],
+     "d": "Extrae historial, cookies y contraseñas del perfil de Firefox. Alternativa: Hindsight para Chrome.",
+     "alta": "2026-12-02"
+    },
+    {
+     "n": "dislocker",
+     "u": "https://github.com/Aorimn/dislocker",
+     "t": "herramienta",
+     "l": "EN",
+     "ud": [
+      "UD3"
+     ],
+     "d": "Lee volúmenes BitLocker desde Linux si tienes la clave.",
+     "alta": "2026-12-02"
+    },
+    {
+     "n": "Rifiuti2",
+     "u": "https://github.com/abelcheung/rifiuti2",
+     "t": "herramienta",
+     "l": "EN",
+     "ud": [
+      "UD3"
+     ],
+     "d": "Analiza la papelera de reciclaje de Windows.",
+     "alta": "2026-12-02"
     }
    ]
+  },
+  {
+   "id": "forense-estado",
+   "h": "Forense: qué herramientas están obsoletas o son de pago",
+   "d": "Estado verificado en diciembre de 2026 de herramientas habituales en listas de forense.",
+   "html": "<p>Varias herramientas que circulan en listas «top» están abandonadas, retiradas o son de pago. Antes de usarlas en una práctica, comprueba su estado.</p>\n<div class=\"tbl-wrap\"><table><thead><tr><th>Herramienta</th><th>Estado</th><th>Alternativa</th></tr></thead><tbody>\n<tr><td>Cuckoo Sandbox 2.x</td><td>Sin mantenimiento; repositorio archivado en 2021</td><td>CAPEv2</td></tr>\n<tr><td>Rekall</td><td>Archivado (2020)</td><td>Volatility 3</td></tr>\n<tr><td>Mandiant Redline</td><td>Última versión 2.0 (2020); ya no se desarrolla</td><td>Volatility 3, KAPE</td></tr>\n<tr><td>DEFT Linux</td><td>Descontinuada (última 8.2)</td><td>CAINE, SIFT Workstation</td></tr>\n<tr><td>Digital Forensics Framework (DFF)</td><td>Descontinuado (última 1.3, 2013)</td><td>Autopsy</td></tr>\n<tr><td>extundelete, ext4magic</td><td>Sin mantenimiento; fallan en ext4 con 64bit o metadata_csum</td><td>PhotoRec, Sleuth Kit</td></tr>\n<tr><td>Foremost, Scalpel</td><td>Sin mantenimiento activo</td><td>PhotoRec, bulk_extractor</td></tr>\n<tr><td>TheHive</td><td>TheHive 3 y 4 archivados; TheHive 5 es de distribución comercial con licencia Community gratuita (2 usuarios, 1 organización, solicitud en el portal de StrangeBee). Cortex sí es abierto</td><td>—</td></tr>\n<tr><td>Belkasoft, Cellebrite, Magnet AXIOM, EnCase, X-Ways, BlackLight</td><td>Comerciales (BlackBag, autora de BlackLight, la compró Cellebrite en 2020)</td><td>Autopsy, Plaso</td></tr>\n<tr><td>LogRhythm</td><td>Fusionado con Exabeam en 2024; comercial</td><td>Wazuh, Security Onion</td></tr>\n</tbody></table></div>",
+   "items": []
   },
   {
    "id": "malware",
@@ -887,6 +1103,61 @@
       "UD3"
      ],
      "d": "Repositorio de muestras de malware y hashes (abuse.ch)."
+    },
+    {
+     "n": "CAPEv2",
+     "u": "https://github.com/kevoreilly/CAPEv2",
+     "t": "herramienta",
+     "l": "EN",
+     "ud": [
+      "UD3"
+     ],
+     "d": "Sandbox de código abierto activo, derivado de Cuckoo v1: desempaqueta y extrae configuración de malware. Sustituye a Cuckoo 2.x, archivado en 2021.",
+     "alta": "2026-12-02"
+    },
+    {
+     "n": "Ghidra",
+     "u": "https://github.com/NationalSecurityAgency/ghidra",
+     "t": "herramienta",
+     "l": "EN",
+     "ud": [
+      "UD3"
+     ],
+     "d": "Ingeniería inversa gratuita de la NSA: desensamblador y decompilador.",
+     "alta": "2026-12-02"
+    },
+    {
+     "n": "radare2 e Iaito",
+     "u": "https://github.com/radareorg/radare2",
+     "t": "herramienta",
+     "l": "EN",
+     "ud": [
+      "UD3"
+     ],
+     "d": "Framework de ingeniería inversa en terminal; Iaito es su interfaz gráfica oficial.",
+     "alta": "2026-12-02"
+    },
+    {
+     "n": "jadx",
+     "u": "https://github.com/skylot/jadx",
+     "t": "herramienta",
+     "l": "EN",
+     "ud": [
+      "UD3"
+     ],
+     "d": "Decompila APK y DEX de Android a Java.",
+     "alta": "2026-12-02"
+    },
+    {
+     "n": "Binwalk",
+     "u": "https://github.com/ReFirmLabs/binwalk",
+     "t": "herramienta",
+     "l": "EN",
+     "ud": [
+      "UD3"
+     ],
+     "d": "Analiza y extrae firmware y ficheros incrustados (v3, reescrito en Rust).",
+     "alta": "2026-12-02"
     }
    ]
   },
@@ -1589,6 +1860,28 @@
      "ud": [],
      "d": "Instalador masivo de cientos de herramientas. ⚠️ Pendiente de verificar antes de usarla en clase. No ejecutar fuera de una VM desechable: instala código de terceros sin revisar.",
      "alta": "2026-11-26"
+    },
+    {
+     "n": "Creepy",
+     "u": "https://github.com/ilektrojohn/creepy",
+     "t": "herramienta",
+     "l": "EN",
+     "ud": [
+      "UD2"
+     ],
+     "d": "Geolocalización a partir de redes sociales. Sin verificar actividad; solo con consentimiento.",
+     "alta": "2026-12-02"
+    },
+    {
+     "n": "RouterSploit",
+     "u": "https://github.com/threat9/routersploit",
+     "t": "herramienta",
+     "l": "EN",
+     "ud": [
+      "UD4"
+     ],
+     "d": "Framework de explotación de routers. Solo sobre equipos propios o autorizados.",
+     "alta": "2026-12-02"
     }
    ]
   },
@@ -1647,6 +1940,28 @@
      ],
      "d": "Archivo público de exploits (solo para verificar exposición en el laboratorio).",
      "alta": "2026-11-26"
+    },
+    {
+     "n": "Nessus Essentials",
+     "u": "https://www.tenable.com/products/nessus/nessus-essentials",
+     "t": "herramienta",
+     "l": "EN",
+     "ud": [
+      "UD4"
+     ],
+     "d": "Escáner gratuito para uso no comercial; la documentación 10.12 limita a 5 IP (antes 16) y plugins con 30 días de retraso. Estudiantes e instructores verificados pueden pedir Essentials Plus (20 IP) gratis durante un año.",
+     "alta": "2026-12-02"
+    },
+    {
+     "n": "OpenSCAP",
+     "u": "https://www.open-scap.org/",
+     "t": "herramienta",
+     "l": "EN",
+     "ud": [
+      "UD4"
+     ],
+     "d": "Auditoría de cumplimiento con el estándar SCAP; código abierto.",
+     "alta": "2026-12-02"
     }
    ]
   },
