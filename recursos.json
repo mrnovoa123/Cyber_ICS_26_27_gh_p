@@ -2763,6 +2763,51 @@
       "UD3"
      ],
      "d": "Tienda web vulnerable por diseño; se usa en el servidor víctima del laboratorio."
+    },
+    {
+     "n": "Hack The Box (laboratorios y CTF)",
+     "u": "https://www.hackthebox.com/",
+     "t": "plataforma",
+     "l": "EN",
+     "ud": [
+      "UD3"
+     ],
+     "d": "Más de 1.500 laboratorios prácticos, retos CTF y las rutas de Academy. La web no detalla un nivel gratuito: comprueba los planes antes de recomendarla al alumnado.",
+     "alta": "2026-12-02"
+    },
+    {
+     "n": "KC7 (caza de amenazas con datos realistas)",
+     "u": "https://kc7cyber.com/",
+     "t": "plataforma",
+     "l": "EN",
+     "ud": [
+      "UD2",
+      "UD3"
+     ],
+     "d": "Casos de investigación en los que se consultan registros con KQL para descubrir qué hizo el atacante. Gratuito para jugadores; lo gestiona la fundación sin ánimo de lucro KC7.",
+     "alta": "2026-12-02"
+    },
+    {
+     "n": "OverTheWire Wargames",
+     "u": "https://overthewire.org/wargames/",
+     "t": "plataforma",
+     "l": "EN",
+     "ud": [
+      "UD2"
+     ],
+     "d": "Juegos por SSH para practicar Linux y la línea de comandos (empieza por Bandit); también Natas para web. Útil antes de analizar logs en Linux.",
+     "alta": "2026-12-02"
+    },
+    {
+     "n": "TCM Security (TCM Academy)",
+     "u": "https://tcm-sec.com/",
+     "t": "plataforma",
+     "l": "EN",
+     "ud": [
+      "UD3"
+     ],
+     "d": "Formación práctica en hacking ético y OSINT, con certificación PNPT. Tiene un nivel gratuito en la academia; el resto es de pago.",
+     "alta": "2026-12-02"
     }
    ]
   },
