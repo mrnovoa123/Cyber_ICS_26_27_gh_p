@@ -250,6 +250,22 @@ def g_riesgo():
 B = []
 
 
+def g_ataque():
+    s = [("Reconocimiento", ["qué hay", "expuesto"], "k1"), ("Acceso inicial", ["phishing,", "credenciales"], "k2"),
+         ("Persistencia", ["quedarse y", "más permisos"], "k3"), ("Mov. lateral", ["saltar a", "otros equipos"], "k4"),
+         ("Impacto", ["robo, cifrado,", "borrado"], "kA")]
+    return fig(flow(s, 5, gap=18, title="Flujo simplificado de un ataque: del reconocimiento al impacto"),
+               "Flujo simplificado. Cada fase deja rastros distintos: cuanto antes se detecta, menos daño. El detalle por técnicas está en MITRE ATT&amp;CK.")
+
+
+def g_dmz():
+    s = [("Internet", ["usuarios", "y atacantes"], "k5"), ("Cortafuegos", ["filtra la", "entrada"], "k1"),
+         ("DMZ", ["web, correo,", "proxy inverso"], "kA"), ("Cortafuegos", ["filtra hacia", "dentro"], "k1"),
+         ("Red interna", ["equipos y", "bases de datos"], "k3")]
+    return fig(flow(s, 5, gap=18, title="Zona desmilitarizada (DMZ) entre dos cortafuegos"),
+               "La DMZ aloja lo que debe ser visible desde fuera. Si cae un servidor de la DMZ, el segundo cortafuegos protege la red interna. El laboratorio usa un único segmento aislado, sin DMZ.")
+
+
 def bloque(id, h, d, html):
     B.append({"id": id, "h": h, "d": d, "html": html})
 
@@ -288,7 +304,7 @@ bloque("amenazas", "1. Amenazas, ataques y malware", "Qué es cada cosa, tipos d
        + tbl(["Tipo", "Qué hace", "Señal típica al detectarlo"], [
            ["<b>Virus</b>", "Se adjunta a ficheros y se propaga al ejecutarlos.", "Ejecutables cuyo hash cambia (monitorización de integridad de ficheros)."],
            ["<b>Gusano</b>", "Se propaga solo por la red.", "Tráfico lateral anómalo (p. ej. SMB, puerto 445) en el IDS."],
-           ["<b>Troyano</b>", "Se disfraza de programa legítimo.", "Proceso desconocido con conexiones salientes periódicas."],
+           ["<b>Troyano</b>", "Se disfraza de programa legítimo (los RAT dan control remoto).", "Proceso desconocido con conexiones salientes periódicas."],
            ["<b>Ransomware</b>", "Cifra los datos y exige un pago.", "Renombrado masivo de ficheros, nota de rescate, borrado de copias."],
            ["<b>Spyware</b>", "Espía la actividad y roba información.", "Captura de teclado o pantalla, envíos a destinos raros."],
            ["<b>Adware</b>", "Muestra anuncios y rastrea el comportamiento.", "Extensiones nuevas del navegador, ventanas emergentes."],
@@ -303,10 +319,27 @@ bloque("amenazas", "1. Amenazas, ataques y malware", "Qué es cada cosa, tipos d
            ["<b>Baiting</b>", "Un cebo atractivo (descarga gratis, USB abandonado).", "Bloqueo de USB y software autorizado."],
            ["<b>Tailgating</b>", "Entrar detrás de alguien a una zona restringida.", "Control de acceso físico y cultura de preguntar."],
        ])
+       + "<h4>Variantes del phishing y otras formas de engaño</h4>"
+       + tbl(["Variante", "Canal / objetivo", "Rasgo para reconocerla"], [
+           ["<b>Spear phishing</b>", "Correo dirigido a una persona concreta.", "Conoce tu nombre, tu puesto y tus proveedores."],
+           ["<b>Whaling</b>", "Directivos y altos cargos.", "Falsa orden urgente de pago o de transferencia."],
+           ["<b>Smishing</b>", "SMS o mensajería.", "Enlace acortado y falsa «incidencia de envío»."],
+           ["<b>Vishing</b>", "Llamada de voz.", "Prisa, miedo y petición de códigos por teléfono."],
+           ["<b>Quid pro quo</b>", "«Te ayudo a cambio de algo».", "Falso soporte técnico que pide acceso remoto o la contraseña."],
+       ])
+       + note("<b>Cuidado con las etiquetas:</b> dejar un USB «perdido» para que alguien lo enchufe es <b>baiting</b> (cebo), no quid pro quo. "
+              "La diferencia es que el quid pro quo ofrece un servicio o beneficio a cambio de información o acceso.")
+       + "<h4>Ataques contra contraseñas</h4>"
+       + tbl(["Ataque", "Cómo funciona", "Qué se ve en los registros", "Defensa"], [
+           ["<b>Fuerza bruta</b>", "Prueba muchas contraseñas contra <b>una</b> cuenta.", "Muchos fallos seguidos, misma IP y mismo usuario.", "Bloqueo temporal, límite de intentos, MFA."],
+           ["<b>Credential stuffing</b>", "Usa pares usuario/clave filtrados de <b>otro</b> sitio contra muchas cuentas.", "Fallos repartidos entre muchos usuarios y algún acceso correcto desde IP rara.", "Contraseña única por servicio, MFA, comprobar claves filtradas."],
+           ["<b>Password spraying</b>", "Prueba <b>una</b> clave común (p. ej. <span class=\"mono\">Primavera2026!</span>) contra <b>muchas</b> cuentas.", "Un intento por cuenta, espaciados, para no activar el bloqueo.", "Prohibir claves comunes, MFA, alerta por fallos en muchas cuentas."],
+       ], small=True)
+       + g_ataque()
        + "<h4>Técnicas de ataque habituales</h4>"
        + tbl(["Técnica", "Qué consigue", "Cómo se frena"], [
            ["<b>Hombre en el medio (MITM)</b>", "Intercepta y puede alterar una comunicación.", "Cifrado (TLS), certificados válidos, VPN."],
-           ["<b>DoS / DDoS</b>", "Satura el servicio hasta dejarlo inaccesible.", "Limitar tasa, filtrado, servicios anti-DDoS."],
+           ["<b>DoS / DDoS</b>", "Satura el servicio hasta dejarlo inaccesible (muchos orígenes en el DDoS).", "Limitar tasa, filtrado, servicios anti-DDoS. Probar la carga solo en un entorno propio."],
            ["<b>Suplantación (spoofing)</b>", "Falsea identidad: IP, correo, web.", "SPF/DKIM/DMARC, validación, filtrado."],
            ["<b>Secuestro de sesión</b>", "Roba una sesión válida para entrar sin contraseña.", "Cookies Secure/HttpOnly/SameSite, caducidad corta."],
            ["<b>Escalada de privilegios</b>", "Pasa de usuario normal a administrador.", "Mínimo privilegio, parches, auditoría de sudo."],
@@ -315,6 +348,8 @@ bloque("amenazas", "1. Amenazas, ataques y malware", "Qué es cada cosa, tipos d
        "<li><b>Día cero (zero-day):</b> fallo que el fabricante aún no conoce o no ha parcheado. Se mitiga con defensa en capas, no con un parche.</li>"
        "<li><b>APT:</b> ataque sofisticado, sigiloso y de larga duración, a menudo de grupos con muchos recursos.</li>"
        "<li><b>Amenaza interna:</b> alguien con acceso legítimo que lo usa mal, por malicia o por descuido.</li></ul>"
+       + note("<b>Herramienta legítima, uso malicioso:</b> programas de acceso remoto como AnyDesk o TeamViewer no son malware; los atacantes los instalan tras un engaño de soporte técnico. "
+              "Por eso se vigila qué software de administración remota está autorizado en la empresa.")
        + note("<b>Matiz:</b> «ataque» e «incidente» no son sinónimos. Un ataque bloqueado por el cortafuegos es un evento; solo es incidente si compromete confidencialidad, integridad o disponibilidad."))
 
 # 2 · IAM
@@ -333,6 +368,11 @@ bloque("iam", "2. Identidad y acceso (IAM)", "Identidad, autenticación, autoriz
        + "<h4>Mínimo privilegio</h4><ul><li>Dar solo el acceso necesario para la tarea, durante el tiempo necesario.</li>"
          "<li>Reduce el riesgo de mal uso y <b>limita el daño</b> si una cuenta se compromete.</li>"
          "<li>En la práctica: usuario normal + <span class=\"mono\">sudo</span> puntual, cuentas de servicio sin sesión interactiva y revisión periódica de permisos.</li></ul>"
+       + "<h4>Otros controles que acompañan al mínimo privilegio</h4><ul>"
+         "<li><b>Separación de funciones:</b> nadie debe poder iniciar y aprobar solo una operación crítica (quien pide un pago no lo autoriza).</li>"
+         "<li><b>Bloqueo y caducidad de sesión:</b> limitar intentos fallidos y cerrar sesiones inactivas reduce la fuerza bruta y el secuestro de sesión.</li>"
+         "<li><b>Passkeys (FIDO2):</b> sustituyen a la contraseña por un par de claves ligado al dispositivo; no se pueden entregar a una web falsa.</li>"
+         "<li><b>Preguntas de seguridad:</b> débiles, porque las respuestas (colegio, mascota) se encuentran en redes sociales. Mejor un segundo factor de verdad.</li></ul>"
        + note("<b>Matiz sobre el segundo factor:</b> no todos valen igual. Un SMS puede interceptarse; una app TOTP es mejor y una llave FIDO2 resiste el phishing. "
               "Vigila la «fatiga de MFA»: bombardear con avisos hasta que la víctima acepte uno.")
        + "<h4>Buenas prácticas</h4><ul><li>Contraseñas largas y únicas, con gestor de contraseñas.</li><li>MFA en cuentas importantes.</li>"
@@ -346,10 +386,13 @@ bloque("red", "3. Seguridad de red", "Componentes, controles, ataques y protocol
        + tbl(["Componente o control", "Qué hace", "En el laboratorio"], [
            ["<b>Cortafuegos</b>", "Permite o bloquea tráfico según reglas.", "nftables (UD4)."],
            ["<b>IDS</b> / <b>IPS</b>", "El IDS detecta y avisa; el IPS además bloquea (va «en línea»).", "Suricata en modo IDS sobre el segmento."],
+           ["<b>Proxy</b>", "Intermediario: filtra y registra la navegación (directo) o protege el servidor web (inverso).", "Opcional; el registro de navegación alimenta el SIEM."],
+           ["<b>DMZ</b>", "Zona intermedia para servicios visibles desde fuera.", "No existe: un único segmento aislado."],
            ["<b>VPN</b>", "Túnel cifrado sobre una red no confiable.", "Acceso remoto y teletrabajo (normativa del puesto)."],
            ["<b>Segmentación</b>", "Divide la red en partes pequeñas para que un fallo no se extienda.", "Segmento aislado 172.21.10.0/24."],
            ["<b>Monitorización y logs</b>", "Registrar la actividad para encontrar amenazas pronto.", "Wazuh + Suricata."],
        ])
+       + g_dmz()
        + "<h4>Protocolos importantes</h4>"
        + tbl(["Protocolo", "Para qué sirve", "Puerto habitual"], [
            ["<b>HTTPS</b>", "Web segura: HTTP dentro de TLS.", "443"],
@@ -379,6 +422,44 @@ bloque("web", "4. Seguridad de aplicaciones y web", "Vulnerabilidades web habitu
            ["<b>Nmap</b>", "Descubrir puertos y servicios (no es un escáner web, pero es el primer paso).", "Antes de las pruebas web."],
            ["<b>Nikto</b>", "Revisa servidores web en busca de problemas comunes.", "Primera pasada sobre srvweb."],
        ])
+       + "<h4>Inyección SQL: el fallo y su arreglo</h4>"
+       + "<p>La consulta vulnerable pega el texto del usuario dentro de la sentencia; la parametrizada lo trata siempre como dato. Ejemplo ficticio con SQLite (ejecutado):</p>"
+       + code("python3 · tabla ficticia de usuarios",
+              "ui = \"admin' --\"; pw = \"cualquiera\"   # el atacante comenta el resto de la consulta\n"
+              "q = \"SELECT usuario, rol FROM usuarios WHERE usuario='\" + ui + \"' AND clave='\" + pw + \"'\"\n"
+              "print(db.execute(q).fetchall())            # [('admin', 'admin')]  → entra sin clave\n"
+              "print(db.execute(\"SELECT usuario, rol FROM usuarios WHERE usuario=? AND clave=?\", (ui, pw)).fetchall())   # []")
+       + "<h4>Lista de comprobación de código seguro</h4><ul>"
+         "<li>Validar la entrada en el servidor (tipo, longitud, formato) y <b>codificar la salida</b> según dónde se muestre.</li>"
+         "<li>Consultas parametrizadas; nunca concatenar texto del usuario en SQL.</li>"
+         "<li>Errores genéricos al usuario; el detalle (traza) solo al registro interno.</li>"
+         "<li>Registrar accesos y fallos sin guardar contraseñas ni datos personales de más.</li>"
+         "<li>Ningún secreto en el código ni en el repositorio: variables de entorno o gestor de secretos.</li>"
+         "<li>Dependencias al día y revisadas (SCA).</li></ul>"
+       + "<h4>Cabeceras de seguridad HTTP</h4>"
+       + tbl(["Cabecera", "Qué hace", "Valor de ejemplo"], [
+           ["<b>Content-Security-Policy</b>", "Limita desde dónde se cargan scripts y recursos; frena el XSS.", "<span class=\"mono\">default-src 'self'</span>"],
+           ["<b>Strict-Transport-Security</b> (HSTS)", "Obliga al navegador a usar siempre HTTPS con ese sitio.", "<span class=\"mono\">max-age=31536000</span>"],
+           ["<b>X-Content-Type-Options</b>", "Impide que el navegador «adivine» el tipo de un fichero.", "<span class=\"mono\">nosniff</span>"],
+           ["<b>X-Frame-Options</b> / <span class=\"mono\">frame-ancestors</span>", "Impide incrustar la página en otra (clickjacking).", "<span class=\"mono\">DENY</span> o <span class=\"mono\">frame-ancestors 'none'</span>"],
+           ["<b>Referrer-Policy</b>", "Controla cuánta URL se envía al seguir un enlace.", "<span class=\"mono\">strict-origin-when-cross-origin</span>"],
+           ["<b>Permissions-Policy</b>", "Desactiva funciones del navegador que la web no usa (cámara, micrófono).", "<span class=\"mono\">camera=(), microphone=()</span>"],
+       ], small=True)
+       + code("terminal · ver las cabeceras de un servidor propio (srvweb del laboratorio)", "curl -sI http://172.21.10.30/ | grep -iE 'content-security|strict-transport|x-content-type|x-frame'")
+       + "<h4>OWASP Top 10 · edición 2025</h4>"
+       + tbl(["Puesto", "Categoría", "Idea y cambio frente a 2021"], [
+           ["A01", "<b>Broken Access Control</b>", "Control de acceso roto; sigue primero. Absorbe SSRF (antes A10)."],
+           ["A02", "<b>Security Misconfiguration</b>", "Configuración insegura; sube desde el puesto 5."],
+           ["A03", "<b>Software Supply Chain Failures</b>", "Fallos en la cadena de suministro; amplía «componentes vulnerables y desactualizados»."],
+           ["A04", "<b>Cryptographic Failures</b>", "Cifrado ausente, débil o mal usado."],
+           ["A05", "<b>Injection</b>", "SQL, comandos, XSS…: datos que se interpretan como código."],
+           ["A06", "<b>Insecure Design</b>", "Fallos de diseño que ningún parche arregla."],
+           ["A07", "<b>Authentication Failures</b>", "Contraseñas débiles, sesiones mal gestionadas."],
+           ["A08", "<b>Software or Data Integrity Failures</b>", "Actualizaciones o datos sin verificar su integridad."],
+           ["A09", "<b>Security Logging and Alerting Failures</b>", "Sin registros útiles ni alertas, no se detecta el ataque."],
+           ["A10", "<b>Mishandling of Exceptional Conditions</b>", "Nueva: errores mal gestionados que abren la puerta."],
+       ], small=True)
+       + note("<b>Versiones:</b> los apuntes de internet mezclan a menudo la lista de 2021 y la de 2025. Comprueba siempre el año en <a href=\"https://top10.owasp.org/2025/\" target=\"_blank\" rel=\"noopener\">top10.owasp.org</a>.")
        + note("<b>Solo sobre sistemas propios o autorizados.</b> En el módulo se practica contra DVWA y Juice Shop en el laboratorio aislado; probar estas técnicas contra sitios reales sin permiso es delito.", warn=True)
        + "<h4>Buenas prácticas</h4><ul><li>HTTPS siempre y autenticación fuerte (MFA).</li><li>Pruebas de seguridad periódicas (p. ej. VAPT).</li>"
          "<li>Corregir rápido y mantener los sistemas actualizados.</li><li>Seguir las guías del OWASP Top 10.</li></ul>")
@@ -402,6 +483,19 @@ bloque("cripto", "5. Criptografía: fundamentos", "Objetivos, simétrica frente 
            ["<b>Argon2</b>, <b>bcrypt</b>", "Hash de contraseñas", "Lentos a propósito. Una contraseña no se guarda con un hash rápido."],
        ])
        + note("<b>Un hash no es cifrado:</b> no se puede «descifrar», solo comparar. Por eso sirve para comprobar integridad y para guardar contraseñas.")
+       + "<h4>Codificar, cifrar y resumir no es lo mismo</h4>"
+       + tbl(["", "Codificación", "Cifrado", "Hash"], [
+           ["<b>¿Se revierte?</b>", "Sí, por cualquiera.", "Sí, con la clave.", "No."],
+           ["<b>¿Usa clave?</b>", "No.", "Sí.", "No (en contraseñas, una <i>sal</i>)."],
+           ["<b>Para qué sirve</b>", "Representar datos (Base64 en un adjunto).", "Confidencialidad.", "Integridad y guardar contraseñas."],
+           ["<b>Ejemplo</b>", "Base64", "AES-GCM, RSA", "SHA-256; Argon2, bcrypt, scrypt (contraseñas)"],
+       ], small=True)
+       + note("<b>Base64 no protege nada:</b> cualquiera lo deshace. Y la asimétrica no es «más segura» que la simétrica: resuelve otro problema (repartir claves y firmar) y es más lenta.", warn=True)
+       + code("python3 · lo que se ve al ejecutarlo (valores comprobados)",
+              "base64.b64encode(b'Hello World')   # SGVsbG8gV29ybGQ=   → se deshace sin clave\n"
+              "hashlib.sha256(b'Hello World')     # a591a6d40bf420404a011733cfb7b190d62c65bf0bcda32b57b277d9ad9f146e\n"
+              "hashlib.scrypt(clave, salt=sal, n=2**14, r=8, p=1)   # con otra sal, otro resultado aunque la clave sea la misma")
+       + "<p>La <b>sal</b> es un valor aleatorio distinto por usuario: dos personas con la misma contraseña no tienen el mismo hash, y las tablas precalculadas dejan de servir.</p>"
        + "<h4>Usos reales</h4><ul><li><b>HTTPS (TLS):</b> protege la comunicación en la web.</li><li><b>Correo cifrado:</b> contenido privado.</li>"
          "<li><b>Banca y pagos:</b> protege transacciones y datos.</li><li><b>Mensajería segura:</b> cifrado extremo a extremo (Signal, WhatsApp).</li></ul>"
        + code("terminal · huella y cifrado simétrico con OpenSSL (sobre ficheros de práctica)",
@@ -604,7 +698,10 @@ gl = [("AAA", "Autenticación, autorización y registro", "IAM"), ("ABAC", "Cont
       ("SDLC", "Ciclo de vida de desarrollo de software", "Web"), ("SIEM", "Gestión de información y eventos de seguridad", "SOC"), ("SOAR", "Orquestación y automatización de la respuesta", "SOC"),
       ("SOC", "Centro de operaciones de seguridad", "SOC"), ("TLS", "Seguridad de la capa de transporte", "Red"), ("VAPT", "Evaluación de vulnerabilidades y pruebas de penetración", "Web"),
       ("XDR", "Detección y respuesta extendida", "SOC"), ("XSS", "Secuencias de comandos entre sitios", "Web"), ("Zero-day", "Vulnerabilidad desconocida por el fabricante", "Amenazas")]
-bloque("glosario", "Glosario de siglas", "Las 35 siglas que más aparecen, con su significado.",
+gl += [("CSP", "Política de seguridad de contenidos (cabecera HTTP)", "Web"), ("DMZ", "Zona desmilitarizada entre dos cortafuegos", "Red"),
+       ("HSTS", "Fuerza el uso de HTTPS en el navegador", "Web"), ("OTP", "Contraseña de un solo uso", "IAM")]
+gl = sorted({a: (a, b, c) for a, b, c in gl}.values(), key=lambda t: t[0].lower())
+bloque("glosario", "Glosario de siglas", f"Las {len(gl)} siglas que más aparecen, con su significado.",
        tbl(["Sigla", "Significado", "Tema"], [[f"<b>{a}</b>", b, c] for a, b, c in gl]))
 
 # 16 · repaso
@@ -625,11 +722,29 @@ bloque("repaso", "Repaso rápido: 12 preguntas",
        "<p>Responde en voz alta y despliega la respuesta para comprobar.</p>"
        + "".join(f"<details class=\"nqa\"><summary>{i + 1}. {q}</summary><p>{a}</p></details>" for i, (q, a) in enumerate(qa)))
 
+# 17 · revisión crítica
+rev = [("«AnyDesk es un ejemplo de malware.»", "<b>Incorrecta.</b> Es un programa legítimo de acceso remoto. Se convierte en problema cuando un atacante convence a la víctima de instalarlo (falso soporte técnico). Hay que distinguir software malicioso de software legítimo usado con mala intención."),
+       ("«Dejar un USB en el aparcamiento es quid pro quo.»", "<b>Incorrecta.</b> Es baiting (cebo). El quid pro quo ofrece un servicio o beneficio a cambio de información o acceso."),
+       ("«El OWASP Top 10 actual es la lista de 2021» (o una lámina con 2021 y otra con 2025).", "<b>Desactualizada o incoherente.</b> La edición vigente es la de 2025 (A01 Broken Access Control … A10 Mishandling of Exceptional Conditions) y SSRF se integra en A01. Un apunte debe citar un único año."),
+       ("«SHA-256 de “Hello World” = (un valor que no coincide).»", "<b>Error comprobable.</b> Se calcula con <span class=\"mono\">echo -n 'Hello World' | sha256sum</span> y da <span class=\"mono\">a591a6d4…9f146e</span>. Un dato que se puede ejecutar, se ejecuta."),
+       ("«El cifrado asimétrico es más seguro que el simétrico.»", "<b>Incompleta.</b> No es «más seguro»: resuelve otro problema (repartir claves, firmar) y es más lento. En TLS se combinan."),
+       ("«Las contraseñas se guardan con un hash (SHA-256).»", "<b>Peligrosa.</b> Un hash rápido se rompe por fuerza bruta. Se usan Argon2, bcrypt o scrypt con sal y coste ajustable."),
+       ("«Un código por SMS y las preguntas de seguridad son buenos segundos factores.»", "<b>Incompleta y peligrosa.</b> El SMS se puede interceptar o clonar y las respuestas se encuentran en redes sociales. Mejor TOTP o, mejor aún, FIDO2/passkeys."),
+       ("«Un cortafuegos basta para frenar un hombre en el medio.»", "<b>Incompleta.</b> Se frena con cifrado y autenticación (TLS, certificados, VPN); el cortafuegos filtra, no autentica extremos."),
+       ("«LOIC y HOIC son herramientas para probar la carga de tu web.»", "<b>Peligrosa.</b> Son herramientas de ataque DDoS, antiguas y ilegales contra sistemas ajenos. La prueba de carga se hace en un entorno propio con herramientas pensadas para ello."),
+       ("«Este apunte está generado con IA, así que es de fiar.»", "<b>Peligrosa.</b> El texto generado por IA puede mezclar versiones y datos. Se contrasta con la fuente oficial antes de estudiarlo.")]
+bloque("revision", "Revisión crítica: errores en apuntes de internet",
+       "Ejercicio: clasifica cada frase como correcta, incompleta o peligrosa y corrígela.",
+       "<p>Los apuntes que circulan por redes parecen limpios y se copian sin revisar. Estas frases proceden de una colección real "
+       "que indica ser «contenido generado con IA»; contienen errores típicos. Piensa la clasificación antes de abrir cada respuesta.</p>"
+       + "".join(f"<details class=\"nqa\"><summary>{i + 1}. {q}</summary><p>{a}</p></details>" for i, (q, a) in enumerate(rev))
+       + note("<b>Hábito que se entrena aquí:</b> contrastar con la fuente primaria (documentación oficial, estándar) y ejecutar lo que se pueda ejecutar."))
+
 # ───────────────────────── salida ─────────────────────────
 N = {
-    "actualizado": "2026-12-02",
+    "actualizado": "2026-12-03",
     "intro": "Apuntes de <b>fundamentos de ciberseguridad</b> condensados en 14 temas, con gráficos propios, tablas de repaso y su conexión con el laboratorio y las unidades del módulo.",
-    "origen": "Basado en una colección de apuntes visuales de Instagram («Complete Cybersecurity Notes», frontlinesmedia); reorganizado, ampliado y con matices y gráficos propios.",
+    "origen": "Basado en una colección de apuntes visuales de Instagram («Complete Cybersecurity Notes», frontlinesmedia); reorganizado, ampliado y con matices y gráficos propios. Completado con ideas de otra colección de apuntes («Cybersecurity Notes», crafted_note/aman_views, indicada como generada con IA), cuyos errores se tratan en la <a href=\"#notas-revision\">revisión crítica</a>.",
     "bloques": B,
 }
 (ROOT / "notas.json").write_text(json.dumps(N, ensure_ascii=False, indent=1), encoding="utf-8")
