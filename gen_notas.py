@@ -286,8 +286,10 @@ mapa_rows = [
     ("<a href=\"#notas-forense\">12. Forense y recuperación</a>", "Evidencia con cadena de custodia; RTO, RPO y copias.", "UD3, UD4"),
     ("<a href=\"#notas-grc\">13. Gobierno, riesgo y cumplimiento</a>", "Políticas, riesgos y normas (ENS, ISO 27001, RGPD, NIS2).", "UD1, UD5"),
     ("<a href=\"#notas-herramientas\">14. Herramientas y comandos</a>", "Qué herramienta resuelve qué pregunta, y solo con permiso.", "Todas"),
+    ("<a href=\"#notas-comandos\">15. Chuleta de comandos</a>", "Comandos agrupados por tarea: observar, comprobar, investigar, proteger.", "UD2–UD4"),
+    ("<a href=\"#notas-casos\">16. Incidentes recientes</a>", "Seis casos leídos con las ideas del módulo.", "UD1, UD2, UD5"),
 ]
-bloque("mapa", "Mapa de un vistazo: 14 temas, una idea cada uno",
+bloque("mapa", "Mapa de un vistazo: 16 temas, una idea cada uno",
        "Resumen de una página y qué unidad del módulo trabaja cada tema.",
        "<p>Estas notas condensan los <b>fundamentos</b> que sostienen todo el módulo, para repasar antes de una práctica o un examen. "
        "Cada tema tiene su idea central, un gráfico y, cuando procede, un matiz o una conexión con el laboratorio. "
@@ -684,7 +686,92 @@ bloque("herramientas", "14. Herramientas y comandos esenciales", "Qué herramien
               "ping -c2 172.21.10.30            # ¿responde srvweb?\nnmap -sV 172.21.10.30           # puertos abiertos y versión de cada servicio\nss -tulpn                       # (en la víctima) qué escucha en cada puerto")
        + note("<b>Regla de oro:</b> usar las herramientas de escaneo y ataque <b>solo en sistemas autorizados</b>. Mantener actualizadas las herramientas y sus firmas, revisar los hallazgos antes de actuar, proteger los registros y credenciales y documentar las vulnerabilidades y su corrección.", warn=True))
 
-# 15 · glosario
+# 15 · comandos por tarea
+def g_cmd():
+    s = [("Observar", ["qué hay y", "qué escucha"], "k1"), ("Comprobar", ["integridad y", "permisos"], "k2"), ("Investigar", ["logs, procesos", "y ficheros"], "k3"),
+         ("Proteger", ["cifrar y", "endurecer"], "k4"), ("Documentar", ["hash y notas", "de lo hecho"], "k5")]
+    return fig(flow(s, 5, title="Orden de trabajo con la línea de comandos"), "Primero se mira sin tocar, después se comprueba, se investiga, se protege y se deja constancia.")
+
+bloque("comandos", "15. Chuleta de comandos por tarea", "Unos 60 comandos de Linux y Windows agrupados por lo que se quiere hacer, con el matiz que suele faltar.",
+       ud("UD2 (monitorización), UD3 (análisis), UD4 (recuperación); el laboratorio usa casi todos")
+       + "<p>Las listas de «300 comandos» que circulan por redes sirven de índice, pero memorizarlas no enseña a trabajar. Aquí van agrupados <b>por tarea</b> y solo los que se usan en el módulo. "
+         "Los comandos de esta página son de <b>lectura o de cálculo</b>; los que cambian el sistema se marcan. Todo en máquinas propias o del laboratorio.</p>"
+       + g_cmd()
+       + "<h4>1. Observar la red y los servicios</h4>"
+       + tbl(["Para…", "Linux (Debian)", "Windows"], [
+           ["Ver puertos que escuchan", "<span class=\"mono\">ss -tulpn</span>", "<span class=\"mono\">netstat -ano</span>"],
+           ["Resumen de sockets", "<span class=\"mono\">ss -s</span>", "<span class=\"mono\">netstat -s</span>"],
+           ["Ver la tabla ARP / vecinos", "<span class=\"mono\">ip neigh</span>", "<span class=\"mono\">arp -a</span>"],
+           ["Ver rutas", "<span class=\"mono\">ip route</span>", "<span class=\"mono\">route print</span>"],
+           ["Consultar DNS", "<span class=\"mono\">dig ejemplo.gal</span>", "<span class=\"mono\">nslookup ejemplo.gal</span>"],
+           ["Seguir el camino a un destino", "<span class=\"mono\">traceroute destino</span>", "<span class=\"mono\">tracert destino</span>"],
+           ["Capturar tráfico (con permiso)", "<span class=\"mono\">tcpdump -i eth0 -w captura.pcap</span>", "Wireshark"],
+           ["Descubrir equipos de la red propia", "<span class=\"mono\">nmap -sn 172.21.10.0/24</span>", "Nmap (Zenmap)"],
+       ])
+       + "<h4>2. Comprobar integridad y permisos</h4>"
+       + tbl(["Para…", "Comando", "Matiz"], [
+           ["Hash de un fichero", "<span class=\"mono\">sha256sum fichero</span>", "SHA-256 para evidencias; MD5 y SHA-1 ya no son fiables."],
+           ["Comprobar una lista de hashes", "<span class=\"mono\">sha256sum -c hashes.txt</span>", "Responde «OK» o «FAILED» por fichero."],
+           ["Comparar dos ficheros byte a byte", "<span class=\"mono\">cmp a b</span>", "Indica el primer byte distinto."],
+           ["Ver permisos, dueño y tamaño", "<span class=\"mono\">stat -c '%a %U %G %s' fichero</span>", "«640 root shadow» es lo esperable en <span class=\"mono\">/etc/shadow</span>."],
+           ["Buscar ficheros con SUID", "<span class=\"mono\">find / -perm -4000 -type f 2>/dev/null</span>", "Un SUID inesperado es una pista de escalada de privilegios."],
+           ["Ver capacidades de binarios", "<span class=\"mono\">getcap -r / 2>/dev/null</span>", "Alternativa más fina que SUID."],
+           ["Ficheros borrados que siguen abiertos", "<span class=\"mono\">lsof +L1</span>", "Un proceso que mantiene un fichero borrado merece revisión."],
+           ["Tipo real de un fichero", "<span class=\"mono\">file fichero</span>", "No te fíes de la extensión."],
+           ["Cadenas legibles de un binario", "<span class=\"mono\">strings -n 8 fichero</span>", "Primer vistazo a URL, rutas o contraseñas incrustadas."],
+           ["Volcado hexadecimal", "<span class=\"mono\">od -Ax -tx1 fichero | head</span>", "Permite ver la cabecera (p. ej. <span class=\"mono\">7f 45 4c 46</span> = ELF)."],
+       ])
+       + "<h4>3. Investigar usuarios, procesos y registros</h4>"
+       + tbl(["Para…", "Comando", "Matiz"], [
+           ["Quién está conectado", "<span class=\"mono\">w</span>  /  <span class=\"mono\">who</span>", "Sesiones activas y qué ejecutan."],
+           ["Últimos accesos y fallidos", "<span class=\"mono\">last</span>  /  <span class=\"mono\">lastb</span>", "<span class=\"mono\">lastb</span> requiere root."],
+           ["Bloqueos por intentos fallidos", "<span class=\"mono\">faillock --user usuario</span>", "Muestra los fallos registrados por PAM."],
+           ["Registro del sistema", "<span class=\"mono\">journalctl -u ssh --since today</span>", "Filtra por servicio y fecha."],
+           ["Árbol de procesos", "<span class=\"mono\">pstree -p</span>", "Un proceso hijo raro de un servidor web es señal de alerta."],
+           ["Consultar un usuario o grupo", "<span class=\"mono\">getent passwd usuario</span>", "Resuelve también cuentas de directorio."],
+           ["Revisar coherencia de cuentas", "<span class=\"mono\">pwck -r</span>  /  <span class=\"mono\">grpck -r</span>", "Modo solo lectura (<span class=\"mono\">-r</span>)."],
+           ["Edad de una contraseña", "<span class=\"mono\">chage -l usuario</span>", "Caducidad y último cambio."],
+           ["Cortafuegos activo", "<span class=\"mono\">nft list ruleset</span>", "Sucesor de iptables en Debian 12."],
+       ])
+       + "<h4>4. Cifrar, firmar y proteger</h4>"
+       + tbl(["Para…", "Comando", "Matiz"], [
+           ["Bytes aleatorios para una clave", "<span class=\"mono\">openssl rand -hex 32</span>", "Proceden del generador criptográfico del sistema."],
+           ["Par de claves Ed25519", "<span class=\"mono\">openssl genpkey -algorithm ED25519 -out clave.pem</span>", "La clave privada no se comparte nunca."],
+           ["Extraer la clave pública", "<span class=\"mono\">openssl pkey -in clave.pem -pubout</span>", "Esta sí se reparte."],
+           ["Cifrar con clave pública moderna", "<span class=\"mono\">age -r age1... fichero > fichero.age</span>", "Más sencillo que GnuPG para ficheros."],
+           ["Firmar y cifrar con GnuPG", "<span class=\"mono\">gpg --encrypt --sign -r destinatario fichero</span>", "Requiere haber importado su clave pública."],
+           ["Empaquetar y comprimir", "<span class=\"mono\">tar -czf copia.tgz carpeta</span>", "Para copias; no cifra nada por sí solo."],
+           ["Cambiar permisos (modifica)", "<span class=\"mono\">chmod 600 clave.pem</span>", "Una clave privada debe ser solo del dueño."],
+       ])
+       + code("linux · cadena de custodia mínima de un fichero (ejemplo ficticio)",
+              "sha256sum informe_uxia.txt > hashes.txt   # al recibirlo\nsha256sum -c hashes.txt                  # antes de analizarlo: debe decir OK\nstat -c '%a %U %G %s' informe_uxia.txt   # permisos y tamaño para el acta")
+       + "<details class=\"nqa\"><summary>Ampliación (solo laboratorio): Wi-Fi, Android y herramientas ofensivas</summary>"
+         "<p>Algunas láminas incluyen comandos de auditoría de Wi-Fi (<span class=\"mono\">iw</span>, <span class=\"mono\">rfkill</span>, <span class=\"mono\">nmcli</span>), de Android (<span class=\"mono\">adb</span>) y de ataque a contraseñas o redes. "
+         "No se practican en el módulo salvo en el laboratorio aislado. Reglas: dispositivo y red <b>propios</b>, autorización por escrito si son de otra persona, y nunca contra redes vecinas. "
+         "<span class=\"mono\">adb</span> sirve también para <i>obtener</i> evidencias de un móvil propio (<span class=\"mono\">adb devices</span>, <span class=\"mono\">adb logcat</span>) y para detectar apps instaladas (<span class=\"mono\">adb shell pm list packages</span>).</p></details>"
+       + note("<b>No hace falta aprender 300 comandos.</b> Con unos 40 bien entendidos y la costumbre de leer <span class=\"mono\">man comando</span> o <span class=\"mono\">comando --help</span> se resuelve casi todo. "
+              "Los comandos que borran, formatean o escanean se ejecutan solo con la intención clara de qué van a cambiar.", warn=True))
+
+# 16 · casos recientes
+bloque("casos", "16. Incidentes recientes: qué enseñan", "Seis casos de finales de 2026 leídos con las ideas del módulo; selección editorial, no un ranking de gravedad.",
+       ud("UD1 (amenazas), UD2 (detección), UD5 (notificación y comunicación)")
+       + "<p>Cada mes se publican decenas de incidentes. Lo útil no es memorizarlos, sino <b>preguntarse qué control habría cambiado el resultado</b>. "
+         "Estos seis proceden de una infografía que resume el periodo del 5 de noviembre al 4 de diciembre de 2026 (fuente citada: CybersecurityNews) y se han contrastado con otras fuentes. "
+         "La infografía indica expresamente que es una selección editorial y no un ranking.</p>"
+       + tbl(["Caso", "Qué pasó (resumen)", "Idea del módulo", "Control que ayuda"], [
+           ["<b>Foxconn</b>", "Un grupo de ransomware reivindicó el robo de datos de la empresa.", "Doble extorsión (cifrar y filtrar).", "Copias aisladas y segmentación; plan de comunicación."],
+           ["<b>Cisco Expressway</b> (CVE-2026-76466)", "Vulnerabilidad en un producto de acceso remoto expuesto a internet.", "Gestión de vulnerabilidades y activos expuestos.", "Inventario, parcheo priorizado y comprobar el catálogo KEV de CISA."],
+           ["<b>Microsoft Agent Framework</b> (PyPI)", "Versiones 1.26.1 y 1.26.2 del paquete comprometidas.", "Cadena de suministro de software.", "Fijar versiones y hashes, revisar dependencias (SCA)."],
+           ["<b>Transport for London</b>", "Datos de unas 265 000 cuentas Oyster afectados.", "Protección de datos personales y notificación.", "Mínimo dato necesario; aviso a la autoridad en 72 h (RGPD)."],
+           ["<b>Check Point</b> (grupo GT13)", "Informe sobre una campaña que afectó a 24 servidores de 22 organizaciones.", "Amenaza persistente avanzada.", "Detección en el endpoint (EDR) y caza de amenazas."],
+           ["<b>Hugging Face</b> (DeepSite)", "Campaña de suplantación (phishing) que imitaba el servicio.", "Ingeniería social y suplantación de dominio.", "MFA resistente a phishing (passkeys) y revisar el dominio."],
+       ])
+       + "<h4>Ejercicio: del titular al análisis</h4>"
+       + "<p>Elige un caso y responde: ¿qué activo se vio afectado?, ¿qué principio de la tríada CIA se perdió?, ¿qué fase del ciclo de respuesta fallaría primero en TecnoMariña? y ¿qué indicador (IoC) habría que buscar en Wazuh?</p>"
+       + note("<b>Matiz de fuentes:</b> las cifras de un incidente cambian a medida que avanza la investigación y las reivindicaciones de un grupo criminal no son hechos probados. "
+              "Antes de citar un dato, comprueba la nota oficial de la empresa o de la autoridad y la fecha de la noticia. Estado a diciembre de 2026."))
+
+# 17 · glosario
 gl = [("AAA", "Autenticación, autorización y registro", "IAM"), ("ABAC", "Control de acceso por atributos", "IAM"), ("APT", "Amenaza persistente avanzada", "Amenazas"),
       ("BC / DR", "Continuidad de negocio / Recuperación ante desastres", "Forense"), ("CSPM", "Gestión de la postura de seguridad en la nube", "Nube"),
       ("CSRF", "Falsificación de petición entre sitios", "Web"), ("DAC", "Control de acceso discrecional", "IAM"), ("DAST", "Pruebas dinámicas de seguridad de aplicaciones", "DevSecOps"),
@@ -732,6 +819,8 @@ rev = [("«AnyDesk es un ejemplo de malware.»", "<b>Incorrecta.</b> Es un progr
        ("«Un código por SMS y las preguntas de seguridad son buenos segundos factores.»", "<b>Incompleta y peligrosa.</b> El SMS se puede interceptar o clonar y las respuestas se encuentran en redes sociales. Mejor TOTP o, mejor aún, FIDO2/passkeys."),
        ("«Un cortafuegos basta para frenar un hombre en el medio.»", "<b>Incompleta.</b> Se frena con cifrado y autenticación (TLS, certificados, VPN); el cortafuegos filtra, no autentica extremos."),
        ("«LOIC y HOIC son herramientas para probar la carga de tu web.»", "<b>Peligrosa.</b> Son herramientas de ataque DDoS, antiguas y ilegales contra sistemas ajenos. La prueba de carga se hace en un entorno propio con herramientas pensadas para ello."),
+       ("«300 comandos de ciberseguridad: cuantos más memorices, mejor analista serás.»", "<b>Incompleta.</b> Una lista larga no enseña a usar cada comando. Además, mezcla comandos de defensa con otros de ataque (contraseñas, Wi-Fi) que solo se usan con autorización, y repite láminas. Se aprende por tareas y leyendo <span class=\"mono\">man</span>."),
+       ("«Un listado de los 30 mayores incidentes del mes es un ranking de gravedad.»", "<b>Incorrecta.</b> La propia infografía dice que es una selección editorial. Para medir la gravedad hacen falta datos: activos afectados, volumen y fecha de la investigación."),
        ("«Este apunte está generado con IA, así que es de fiar.»", "<b>Peligrosa.</b> El texto generado por IA puede mezclar versiones y datos. Se contrasta con la fuente oficial antes de estudiarlo.")]
 bloque("revision", "Revisión crítica: errores en apuntes de internet",
        "Ejercicio: clasifica cada frase como correcta, incompleta o peligrosa y corrígela.",
@@ -742,9 +831,9 @@ bloque("revision", "Revisión crítica: errores en apuntes de internet",
 
 # ───────────────────────── salida ─────────────────────────
 N = {
-    "actualizado": "2026-12-03",
-    "intro": "Apuntes de <b>fundamentos de ciberseguridad</b> condensados en 14 temas, con gráficos propios, tablas de repaso y su conexión con el laboratorio y las unidades del módulo.",
-    "origen": "Basado en una colección de apuntes visuales de Instagram («Complete Cybersecurity Notes», frontlinesmedia); reorganizado, ampliado y con matices y gráficos propios. Completado con ideas de otra colección de apuntes («Cybersecurity Notes», crafted_note/aman_views, indicada como generada con IA), cuyos errores se tratan en la <a href=\"#notas-revision\">revisión crítica</a>.",
+    "actualizado": "2026-12-07",
+    "intro": "Apuntes de <b>fundamentos de ciberseguridad</b> condensados en 16 temas, con gráficos propios, tablas de repaso y su conexión con el laboratorio y las unidades del módulo.",
+    "origen": "Basado en una colección de apuntes visuales de Instagram («Complete Cybersecurity Notes», frontlinesmedia); reorganizado, ampliado y con matices y gráficos propios. Completado con ideas de otra colección de apuntes («Cybersecurity Notes», crafted_note/aman_views, indicada como generada con IA), cuyos errores se tratan en la <a href=\"#notas-revision\">revisión crítica</a>. Los comandos del tema 15 se han reorganizado por tarea a partir de una lámina de «300 Cybersecurity Commands» (HexSecTeam, indicada como generada con IA) y los casos del tema 16 de una infografía de networkyy basada en CybersecurityNews.",
     "bloques": B,
 }
 (ROOT / "notas.json").write_text(json.dumps(N, ensure_ascii=False, indent=1), encoding="utf-8")

@@ -3260,6 +3260,17 @@
       "UD4"
      ],
      "d": "Artículos técnicos, entre ellos la guía clásica de manejo de incidentes."
+    },
+    {
+     "n": "Cybersecurity News",
+     "u": "https://cybersecuritynews.com/",
+     "t": "noticias",
+     "l": "EN",
+     "ud": [
+      "UD1"
+     ],
+     "d": "Noticias de incidentes y vulnerabilidades; úsala contrastando cada dato con la nota oficial.",
+     "alta": "2026-12-07"
     }
    ]
   },
