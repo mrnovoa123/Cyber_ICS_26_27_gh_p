@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-02",
+ "actualizado": "2026-12-09",
  "intro": "Catálogo vivo de recursos externos agrupados por temática: organismos, normativa, marcos, herramientas del laboratorio, plataformas de práctica, cursos, certificaciones, vídeos, noticias y empresas. Cada ficha indica el tipo, el idioma y las unidades del módulo con las que encaja. Se amplía a medida que aparecen recursos nuevos (marcados como <b>nuevo</b>). Usa el buscador o los filtros por tipo.",
  "aviso": "Las herramientas ofensivas, los mapas de ataques y las plataformas de hacking se usan solo con fines formativos, en el laboratorio aislado o en plataformas que lo autorizan expresamente. Nunca contra sistemas de terceros.",
  "cats": [
@@ -3101,6 +3101,56 @@
       "UD1"
      ],
      "d": "Plantillas de políticas por ámbito (puesto, contraseñas, copias…)."
+    },
+    {
+     "n": "Harvard · CS50 Introduction to Cybersecurity",
+     "u": "https://cs50.harvard.edu/cybersecurity/",
+     "t": "curso",
+     "l": "EN",
+     "ud": [
+      "UD1",
+      "UD2"
+     ],
+     "d": "Introducción de Harvard, gratuita y autoguiada (5 semanas): proteger cuentas, datos, sistemas y software, privacidad y la seguridad como equilibrio de riesgos, coste y usabilidad. No exige nivel técnico previo.",
+     "alta": "2026-12-09"
+    },
+    {
+     "n": "MIT · 6.858 Computer Systems Security (OCW)",
+     "u": "https://ocw.mit.edu/courses/6-858-computer-systems-security-fall-2014/",
+     "t": "curso",
+     "l": "EN",
+     "ud": [
+      "UD2",
+      "UD4"
+     ],
+     "d": "Curso de posgrado del MIT en OpenCourseWare (Fall 2014): modelos de amenaza, ataques y defensas sobre papers — seguridad de SO, flujo de información, protocolos y seguridad web. Incluye vídeos, apuntes, exámenes y proyectos (CC BY-NC-SA). Clásico: algo antiguo, pero vigente en fundamentos.",
+     "alta": "2026-12-09"
+    },
+    {
+     "n": "Stanford · CS155 Computer and Network Security",
+     "u": "https://cs155.stanford.edu/",
+     "t": "curso",
+     "l": "EN",
+     "ud": [
+      "UD3",
+      "UD4"
+     ],
+     "d": "Curso de Stanford (ed. Spring 2026) sobre construir sistemas seguros y qué pasa al ignorar esos principios: secuestro de control, seguridad web y de red. El temario y los proyectos son públicos; las grabaciones requieren login. Nivel avanzado.",
+     "alta": "2026-12-09"
+    },
+    {
+     "n": "Professor Messer · CompTIA Security+ (SY0-701)",
+     "u": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/sy0-701-comptia-security-plus-course/",
+     "t": "curso",
+     "l": "EN",
+     "ud": [
+      "UD1",
+      "UD2",
+      "UD3",
+      "UD4"
+     ],
+     "d": "Curso en vídeo gratuito de preparación de Security+ (SY0-701): 121 vídeos (~15 h) en 5 dominios — conceptos, amenazas y mitigaciones, arquitectura, operaciones y gobierno. Buena base amplia de ciberseguridad. Estado dic. 2026: ya existe también la V8 (SY0-801).",
+     "alta": "2026-12-09"
     }
    ]
   },
