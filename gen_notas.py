@@ -821,19 +821,23 @@ rev = [("«AnyDesk es un ejemplo de malware.»", "<b>Incorrecta.</b> Es un progr
        ("«LOIC y HOIC son herramientas para probar la carga de tu web.»", "<b>Peligrosa.</b> Son herramientas de ataque DDoS, antiguas y ilegales contra sistemas ajenos. La prueba de carga se hace en un entorno propio con herramientas pensadas para ello."),
        ("«300 comandos de ciberseguridad: cuantos más memorices, mejor analista serás.»", "<b>Incompleta.</b> Una lista larga no enseña a usar cada comando. Además, mezcla comandos de defensa con otros de ataque (contraseñas, Wi-Fi) que solo se usan con autorización, y repite láminas. Se aprende por tareas y leyendo <span class=\"mono\">man</span>."),
        ("«Un listado de los 30 mayores incidentes del mes es un ranking de gravedad.»", "<b>Incorrecta.</b> La propia infografía dice que es una selección editorial. Para medir la gravedad hacen falta datos: activos afectados, volumen y fecha de la investigación."),
+       ("«En prometheus.yml pon targets: ['localhost:9100'] para vigilar el servidor.» (lámina de una guía de Prometheus y Grafana con Docker)", "<b>Incorrecta si Prometheus va en un contenedor.</b> Dentro del contenedor, <span class=\"mono\">localhost</span> es el propio contenedor y no la máquina: sale «connection refused». Se usa el nombre del servicio del <i>compose</i> o la IP del equipo. La misma guía lo avisa para Grafana en otra lámina: se contradice."),
+       ("«Para dejar el puerto solo en local: <span class=\"mono\">ufw allow from 127.0.0.1 to any port 9100</span>.»", "<b>Incompleta y peligrosa.</b> Esa regla no restringe nada útil, y los puertos publicados por Docker se saltan <span class=\"mono\">ufw</span>. Lo eficaz es publicar el puerto en una IP concreta (<span class=\"mono\">127.0.0.1:9100:9100</span>) o filtrar en la cadena <span class=\"mono\">DOCKER-USER</span>."),
+       ("«Empieza el docker-compose.yml con <span class=\"mono\">version: '3.8'</span>.»", "<b>Desactualizada.</b> Docker Compose actual ignora la línea y avisa de que es obsoleta. Se quita."),
+       ("«Usa la imagen prom/prometheus-demo-app para la aplicación de prueba.»", "<b>No comprobable.</b> No he encontrado esa imagen en el espacio oficial <span class=\"mono\">prom</span> de Docker Hub, solo copias de terceros. Una imagen que no se puede verificar no se ejecuta; en el laboratorio se usa la aplicación que ya hay (Juice Shop)."),
        ("«Este apunte está generado con IA, así que es de fiar.»", "<b>Peligrosa.</b> El texto generado por IA puede mezclar versiones y datos. Se contrasta con la fuente oficial antes de estudiarlo.")]
 bloque("revision", "Revisión crítica: errores en apuntes de internet",
        "Ejercicio: clasifica cada frase como correcta, incompleta o peligrosa y corrígela.",
-       "<p>Los apuntes que circulan por redes parecen limpios y se copian sin revisar. Estas frases proceden de una colección real "
-       "que indica ser «contenido generado con IA»; contienen errores típicos. Piensa la clasificación antes de abrir cada respuesta.</p>"
+       "<p>Los apuntes que circulan por redes parecen limpios y se copian sin revisar. Estas frases proceden de colecciones reales "
+       "que indican ser «contenido generado con IA»; contienen errores típicos. Piensa la clasificación antes de abrir cada respuesta.</p>"
        + "".join(f"<details class=\"nqa\"><summary>{i + 1}. {q}</summary><p>{a}</p></details>" for i, (q, a) in enumerate(rev))
        + note("<b>Hábito que se entrena aquí:</b> contrastar con la fuente primaria (documentación oficial, estándar) y ejecutar lo que se pueda ejecutar."))
 
 # ───────────────────────── salida ─────────────────────────
 N = {
-    "actualizado": "2026-12-07",
+    "actualizado": "2026-12-09",
     "intro": "Apuntes de <b>fundamentos de ciberseguridad</b> condensados en 16 temas, con gráficos propios, tablas de repaso y su conexión con el laboratorio y las unidades del módulo.",
-    "origen": "Basado en una colección de apuntes visuales de Instagram («Complete Cybersecurity Notes», frontlinesmedia); reorganizado, ampliado y con matices y gráficos propios. Completado con ideas de otra colección de apuntes («Cybersecurity Notes», crafted_note/aman_views, indicada como generada con IA), cuyos errores se tratan en la <a href=\"#notas-revision\">revisión crítica</a>. Los comandos del tema 15 se han reorganizado por tarea a partir de una lámina de «300 Cybersecurity Commands» (HexSecTeam, indicada como generada con IA) y los casos del tema 16 de una infografía de networkyy basada en CybersecurityNews.",
+    "origen": "Basado en una colección de apuntes visuales de Instagram («Complete Cybersecurity Notes», frontlinesmedia); reorganizado, ampliado y con matices y gráficos propios. Completado con ideas de otra colección de apuntes («Cybersecurity Notes», crafted_note/aman_views, indicada como generada con IA), cuyos errores se tratan en la <a href=\"#notas-revision\">revisión crítica</a>. Los comandos del tema 15 se han reorganizado por tarea a partir de una lámina de «300 Cybersecurity Commands» (HexSecTeam, indicada como generada con IA) y los casos del tema 16 de una infografía de networkyy basada en CybersecurityNews. La sección de Prometheus y Grafana de la UD2 se completó con una guía en láminas de Veriqta (indicada como generada con IA), de la que se reaprovechan las ideas y se corrigen sus errores en la <a href=\"#notas-revision\">revisión crítica</a>.",
     "bloques": B,
 }
 (ROOT / "notas.json").write_text(json.dumps(N, ensure_ascii=False, indent=1), encoding="utf-8")

@@ -703,6 +703,17 @@
      ],
      "d": "Extrae correo, HTTP, VoIP de capturas; la web no muestra actividad posterior a 2021: comprobar antes de usarlo.",
      "alta": "2026-12-02"
+    },
+    {
+     "n": "Grafana · provisioning",
+     "u": "https://grafana.com/docs/grafana/latest/administration/provisioning/",
+     "t": "guía",
+     "l": "EN",
+     "ud": [
+      "UD2"
+     ],
+     "d": "Cargar orígenes de datos y paneles desde ficheros, para que la configuración sea reproducible.",
+     "alta": "2026-12-09"
     }
    ]
   },
@@ -2149,6 +2160,18 @@
      ],
      "d": "Organización de referencia en buenas prácticas cloud (CCM, CCSK).",
      "alta": "2026-11-26"
+    },
+    {
+     "n": "Docker · paquetes y cortafuegos",
+     "u": "https://docs.docker.com/engine/network/packet-filtering-firewalls/",
+     "t": "guía",
+     "l": "EN",
+     "ud": [
+      "UD1",
+      "UD2"
+     ],
+     "d": "Por qué los puertos publicados por Docker se saltan ufw y cómo evitarlo.",
+     "alta": "2026-12-09"
     }
    ]
   },
@@ -2832,6 +2855,17 @@
      ],
      "d": "Formación práctica en hacking ético y OSINT, con certificación PNPT. Tiene un nivel gratuito en la academia; el resto es de pago.",
      "alta": "2026-12-02"
+    },
+    {
+     "n": "Juice Shop · monitorización",
+     "u": "https://pwning.owasp-juice.shop/companion-guide/latest/part4/monitoring.html",
+     "t": "guía",
+     "l": "EN",
+     "ud": [
+      "UD2"
+     ],
+     "d": "Recoger las métricas de Juice Shop con Prometheus y verlas en Grafana.",
+     "alta": "2026-12-09"
     }
    ]
   },
