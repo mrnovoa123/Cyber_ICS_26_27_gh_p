@@ -1144,6 +1144,12 @@ alert icmp $HOME_NET any -> $EXTERNAL_NET any (msg:"Exceso ICMP saliente"; itype
 - `flags:S` en la 1 evita una alerta por cada paquete de la sesión: una por intento de conexión.
 - `threshold: type threshold` alerta **cada vez** que se cumplen 100 en 60 s; `type both` alertaría una sola vez por ventana.
 - Alternativa a `priority`: `classtype:` (definido en `classification.config`, que ya fija una prioridad).
+- **Cada `sid` solo puede aparecer una vez** en todas las reglas cargadas. Si `custom.rules` ya tenía reglas con
+  los sid 1000020–1000023 (por ejemplo, de una plantilla anterior), Suricata da el error *Duplicate signature*:
+  hay que **sustituirlas**, no añadirlas debajo. Para comprobarlo: `grep -o 'sid:[0-9]*' /etc/suricata/rules/custom.rules | sort | uniq -d`
+  (no debe mostrar nada).
+- Se escriben con un editor (`nano`). Si se añaden con `echo`, la regla va entre **comillas simples**: con
+  comillas dobles la shell borra `$HOME_NET` y `$EXTERNAL_NET` y la regla queda rota.
 
 **Validar y cargar:**
 
@@ -1181,11 +1187,11 @@ ping -c 3 85.91.64.65 ; nc -zv -w2 85.91.64.65 443
 sudo ip route del 85.91.64.65/32
 
 # Regla 3 · DNS a red externa (srvweb → kali como DNS)
-dig @172.21.10.100 example.com +tries=1 +time=1
+dig @172.21.10.100 example.com +tries=1 +time=1     # si no hay dig: nc -u -z -w1 172.21.10.100 53
 
 # Regla 4 · más de 100 ICMP/min hacia el exterior (srvweb → kali)
-sudo apt-get install -y hping3     # si no está (instalar fuera del aula)
-sudo hping3 --icmp --fast -c 150 172.21.10.100
+# srvweb no tiene Internet para instalar hping3: ping de root cada 0,2 s = 150 pings en 30 s
+sudo ping -i 0.2 -c 150 172.21.10.100
 ```
 
 ```bash

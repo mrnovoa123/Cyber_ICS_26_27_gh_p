@@ -1386,6 +1386,17 @@ alertaría una sola vez por ventana.</li>
 <li>Alternativa a <code>priority</code>: <code>classtype:</code>
 (definido en <code>classification.config</code>, que ya fija una
 prioridad).</li>
+<li><strong>Cada <code>sid</code> solo puede aparecer una vez</strong>
+en todas las reglas cargadas. Si <code>custom.rules</code> ya tenía
+reglas con los sid 1000020–1000023 (por ejemplo, de una plantilla
+anterior), Suricata da el error <em>Duplicate signature</em>: hay que
+<strong>sustituirlas</strong>, no añadirlas debajo. Para comprobarlo:
+<code>grep -o 'sid:[0-9]*' /etc/suricata/rules/custom.rules | sort | uniq -d</code>
+(no debe mostrar nada).</li>
+<li>Se escriben con un editor (<code>nano</code>). Si se añaden con
+<code>echo</code>, la regla va entre <strong>comillas simples</strong>:
+con comillas dobles la shell borra <code>$HOME_NET</code> y
+<code>$EXTERNAL_NET</code> y la regla queda rota.</li>
 </ul>
 <p><strong>Validar y cargar:</strong></p>
 <pre class="bash"><code># validar SOLO este fichero (-S carga en exclusiva el fichero indicado)
@@ -1422,11 +1433,11 @@ ping -c 3 85.91.64.65 ; nc -zv -w2 85.91.64.65 443
 sudo ip route del 85.91.64.65/32
 
 # Regla 3 · DNS a red externa (srvweb → kali como DNS)
-dig @172.21.10.100 example.com +tries=1 +time=1
+dig @172.21.10.100 example.com +tries=1 +time=1     # si no hay dig: nc -u -z -w1 172.21.10.100 53
 
 # Regla 4 · más de 100 ICMP/min hacia el exterior (srvweb → kali)
-sudo apt-get install -y hping3     # si no está (instalar fuera del aula)
-sudo hping3 --icmp --fast -c 150 172.21.10.100</code></pre>
+# srvweb no tiene Internet para instalar hping3: ping de root cada 0,2 s = 150 pings en 30 s
+sudo ping -i 0.2 -c 150 172.21.10.100</code></pre>
 <pre class="bash"><code># siem · comprobar
 sudo grep -E &#39;sid:?10000(20|21|22|23)|SSH hacia red interna|IP marcada|DNS a red externa|Exceso ICMP&#39; /var/log/suricata/fast.log | tail
 sudo jq -c &#39;select(.event_type==&quot;alert&quot; and .alert.signature_id&gt;=1000020 and .alert.signature_id&lt;=1000023) | [.timestamp,.src_ip,.dest_ip,.alert.signature,.alert.severity]&#39; /var/log/suricata/eve.json | tail</code></pre>
