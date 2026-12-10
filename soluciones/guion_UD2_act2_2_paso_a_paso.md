@@ -120,7 +120,7 @@ el ataque viene «de casa» y las reglas `EXTERNAL_NET → HOME_NET` **no saltan
 3. Dejar en HOME_NET **solo los activos** (siem, win10 y srvweb):
 
    ```bash
-   sudo sed -i 's|^\(\s*HOME_NET:\).*|\1 "[172.21.10.10,172.21.10.20,172.21.10.30]"|' /etc/suricata/suricata.yaml
+   sudo sed -i -E 's|^( *)HOME_NET:.*|\1HOME_NET: "[172.21.10.10,172.21.10.20,172.21.10.30]"|' /etc/suricata/suricata.yaml
    grep -nE '^\s*HOME_NET:' /etc/suricata/suricata.yaml
    ```
 
@@ -946,7 +946,7 @@ ssh empleado@172.21.10.30      # contraseña correcta; luego "exit"
    Si `custom.rules` no aparece en la lista, añadirlo (igual que en la tarea 2.3, paso 2.7):
 
    ```bash
-   sudo sed -i 's|^\(\s*\)- /etc/suricata/rules/local.rules|&\n\1- /etc/suricata/rules/custom.rules|' /etc/suricata/suricata.yaml
+   grep -q 'custom.rules' /etc/suricata/suricata.yaml || sudo sed -i -E '/^rule-files:/a\  - /etc/suricata/rules/custom.rules' /etc/suricata/suricata.yaml
    ```
 
 2. Añadir la regla al final de `custom.rules`:
@@ -1148,7 +1148,7 @@ alert icmp $HOME_NET any -> $EXTERNAL_NET any (msg:"Exceso ICMP saliente"; itype
 # validar SOLO este fichero (-S carga en exclusiva el fichero indicado)
 sudo suricata -T -c /etc/suricata/suricata.yaml -S /etc/suricata/rules/custom.rules -v
 # añadirlo a la configuración (rule-files) y validar todo
-sudo sed -i 's|^\(\s*\)- /etc/suricata/rules/local.rules|&\n\1- /etc/suricata/rules/custom.rules|' /etc/suricata/suricata.yaml
+grep -q 'custom.rules' /etc/suricata/suricata.yaml || sudo sed -i -E '/^rule-files:/a\  - /etc/suricata/rules/custom.rules' /etc/suricata/suricata.yaml
 sudo suricata -T -c /etc/suricata/suricata.yaml && sudo systemctl restart suricata
 grep -E 'custom.rules|rules loaded|error' /var/log/suricata/suricata.log | tail
 ```
