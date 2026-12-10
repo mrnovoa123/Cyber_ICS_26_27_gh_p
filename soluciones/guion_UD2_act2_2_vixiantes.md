@@ -155,7 +155,10 @@ alert icmp $HOME_NET any -> $EXTERNAL_NET any (msg:"Exceso ICMP saliente"; itype
 # validar SOLO este fichero (-S carga en exclusiva el fichero indicado)
 sudo suricata -T -c /etc/suricata/suricata.yaml -S /etc/suricata/rules/custom.rules -v
 # añadirlo a la configuración (rule-files) y validar todo
-grep -q 'custom.rules' /etc/suricata/suricata.yaml || sudo sed -i -E '/^rule-files:/a\  - /etc/suricata/rules/custom.rules' /etc/suricata/suricata.yaml
+# 1) ¿está ya en la lista? Si muestra una línea con custom.rules, NO hagas el paso 2
+grep -n 'custom.rules' /etc/suricata/suricata.yaml
+# 2) solo si el paso 1 no mostró nada: añadirlo debajo de rule-files:
+sudo sed -i '/^rule-files:/a\  - /etc/suricata/rules/custom.rules' /etc/suricata/suricata.yaml
 sudo suricata -T -c /etc/suricata/suricata.yaml && sudo systemctl restart suricata
 grep -E 'custom.rules|rules loaded|error' /var/log/suricata/suricata.log | tail
 ```

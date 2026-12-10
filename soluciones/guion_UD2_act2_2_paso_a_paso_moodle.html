@@ -1166,7 +1166,10 @@ mismo fichero de la tarea 2.3):</p>
 <pre class="bash"><code>sudo grep -n -A8 &#39;^rule-files&#39; /etc/suricata/suricata.yaml</code></pre>
 <p>Si <code>custom.rules</code> no aparece en la lista, añadirlo (igual
 que en la tarea 2.3, paso 2.7):</p>
-<pre class="bash"><code>grep -q &#39;custom.rules&#39; /etc/suricata/suricata.yaml || sudo sed -i -E &#39;/^rule-files:/a\  - /etc/suricata/rules/custom.rules&#39; /etc/suricata/suricata.yaml</code></pre></li>
+<pre class="bash"><code># 1) ¿Está ya en la lista? Si muestra una línea con custom.rules, NO hagas el paso 2
+grep -n &#39;custom.rules&#39; /etc/suricata/suricata.yaml
+# 2) Solo si el paso 1 no mostró nada: añadirlo debajo de rule-files:
+sudo sed -i &#39;/^rule-files:/a\  - /etc/suricata/rules/custom.rules&#39; /etc/suricata/suricata.yaml</code></pre></li>
 <li><p>Añadir la regla al final de <code>custom.rules</code>:</p>
 <pre class="bash"><code>echo &#39;alert tcp $EXTERNAL_NET any -&gt; $HOME_NET any (msg:&quot;LAB posible escaneo SYN&quot;; flags:S,12; flow:stateless; detection_filter:track by_src, count 30, seconds 10; classtype:attempted-recon; sid:1000100; rev:1;)&#39; | sudo tee -a /etc/suricata/rules/custom.rules</code></pre>
 <p>Qué dice:</p>
@@ -1388,7 +1391,10 @@ prioridad).</li>
 <pre class="bash"><code># validar SOLO este fichero (-S carga en exclusiva el fichero indicado)
 sudo suricata -T -c /etc/suricata/suricata.yaml -S /etc/suricata/rules/custom.rules -v
 # añadirlo a la configuración (rule-files) y validar todo
-grep -q &#39;custom.rules&#39; /etc/suricata/suricata.yaml || sudo sed -i -E &#39;/^rule-files:/a\  - /etc/suricata/rules/custom.rules&#39; /etc/suricata/suricata.yaml
+# 1) ¿está ya en la lista? Si muestra una línea con custom.rules, NO hagas el paso 2
+grep -n &#39;custom.rules&#39; /etc/suricata/suricata.yaml
+# 2) solo si el paso 1 no mostró nada: añadirlo debajo de rule-files:
+sudo sed -i &#39;/^rule-files:/a\  - /etc/suricata/rules/custom.rules&#39; /etc/suricata/suricata.yaml
 sudo suricata -T -c /etc/suricata/suricata.yaml &amp;&amp; sudo systemctl restart suricata
 grep -E &#39;custom.rules|rules loaded|error&#39; /var/log/suricata/suricata.log | tail</code></pre>
 <h3>Cómo probar
