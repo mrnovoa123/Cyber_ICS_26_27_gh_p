@@ -1,0 +1,23 @@
+# ==== custom.rules · Laboratorio MP5021 · un sid por regla ====
+# Sid ocupados: 1000001-1000002 (local.rules del aprovisionamiento) · 1000020-1000026 (tareas 2.3 y 2.4)
+#               1000030 (2.5) · 1000100-1000102 (2.2) · 1000999 (prueba). Libres: 1000200-1000299.
+# Tras cada cambio: sudo suricata -T -c /etc/suricata/suricata.yaml && sudo systemctl restart suricata
+
+# --- Tarea 2.3 (1000020-1000023) ---
+alert tcp $EXTERNAL_NET any -> $HOME_NET 22 (msg:"SSH hacia red interna"; flow:to_server; flags:S; priority:4; sid:1000020; rev:1;)
+alert ip $HOME_NET any -> [85.91.64.65,82.146.39.249,5.196.213.99,212.118.8.147] any (msg:"Salida a IP marcada"; priority:1; sid:1000021; rev:1;)
+alert udp $HOME_NET any -> $EXTERNAL_NET 53 (msg:"DNS a red externa"; priority:4; sid:1000022; rev:1;)
+alert icmp $HOME_NET any -> $EXTERNAL_NET any (msg:"Exceso ICMP saliente"; itype:8; threshold:type threshold, track by_src, count 100, seconds 60; priority:2; sid:1000023; rev:1;)
+
+# --- Tarea 2.4 (1000024-1000026) ---
+alert ip $HOME_NET any -> 89.45.235.21 any (msg:"Salida a IP sospechosa 89.45.235.21"; priority:1; sid:1000024; rev:1;)
+alert icmp $HOME_NET any -> $EXTERNAL_NET any (msg:"Outbound ICMP detected"; itype:8; classtype:misc-activity; sid:1000025; rev:1;)
+alert tcp $EXTERNAL_NET any -> $HOME_NET 80 (msg:"LAB posible inundacion SYN"; flags:S; flow:to_server; threshold:type both, track by_dst, count 500, seconds 5; classtype:attempted-dos; sid:1000026; rev:1;)
+
+# --- Actividad 2.5 · exfiltración (1000030) ---
+alert http $HOME_NET any -> $EXTERNAL_NET any (msg:"LAB posible exfiltracion: POST hacia el exterior"; flow:established,to_server; http.method; content:"POST"; classtype:policy-violation; sid:1000030; rev:1;)
+
+# --- Actividad 2.2 · reglas propias (1000100-1000102) ---
+alert tcp $EXTERNAL_NET any -> $HOME_NET any (msg:"LAB posible escaneo SYN"; flags:S,12; flow:stateless; detection_filter:track by_src, count 30, seconds 10; classtype:attempted-recon; sid:1000100; rev:1;)
+alert http $EXTERNAL_NET any -> $HOME_NET 80 (msg:"LAB posible SQLi ' OR '1'='1 en URI"; flow:established,to_server; http.uri; content:"' OR '1'='1"; nocase; classtype:web-application-attack; sid:1000101; rev:1;)
+alert icmp $EXTERNAL_NET any -> $HOME_NET any (msg:"LAB rafaga ICMP entrante"; itype:8; threshold: type both, track by_src, count 50, seconds 10; classtype:attempted-dos; sid:1000102; rev:1;)

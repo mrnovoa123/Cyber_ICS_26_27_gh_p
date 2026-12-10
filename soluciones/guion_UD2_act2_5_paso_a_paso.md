@@ -145,6 +145,10 @@ la hora del siem cae dentro del intervalo de `<time>`.
 
 ## Paso A.2 · Regla de Suricata para la exfiltración
 
+> Si en el siem ya está el `custom.rules` completo del anexo del guion 2.2, esta regla (sid 1000030) ya está
+> cargada: **no la añadas otra vez**, o Suricata dará el error *Duplicate signature*. Antes de añadirla,
+> `grep -c 'sid:1000030' /etc/suricata/rules/custom.rules` debe dar `0`.
+
 ```bash
 # siem
 echo 'alert http $HOME_NET any -> $EXTERNAL_NET any (msg:"LAB posible exfiltracion: POST hacia el exterior"; flow:established,to_server; http.method; content:"POST"; classtype:policy-violation; sid:1000030; rev:1;)' | sudo tee -a /etc/suricata/rules/custom.rules

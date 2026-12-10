@@ -1386,6 +1386,9 @@ alertaría una sola vez por ventana.</li>
 <li>Alternativa a <code>priority</code>: <code>classtype:</code>
 (definido en <code>classification.config</code>, que ya fija una
 prioridad).</li>
+<li><strong>Alternativa recomendada:</strong> usar el
+<code>custom.rules</code> completo del anexo, que ya incluye estas
+cuatro.</li>
 <li><strong>Cada <code>sid</code> solo puede aparecer una vez</strong>
 en todas las reglas cargadas. Si <code>custom.rules</code> ya tenía
 reglas con los sid 1000020–1000023 (por ejemplo, de una plantilla
@@ -2057,7 +2060,7 @@ ICMP detected» en 24 h, ejecutada cada hora, una sola vez; (3) alerta en
 tiempo real de salida hacia 89.45.235.21 y su regla de Suricata.</p>
 <h3>Reglas de
 Suricata que necesitan las búsquedas</h3>
-<pre style="background:#f4f6f9;border:1px solid #d6dde8;border-radius:4px;padding:8px;white-space:pre-wrap;font-size:90%"><code># /etc/suricata/rules/custom.rules (añadir)
+<pre style="background:#f4f6f9;border:1px solid #d6dde8;border-radius:4px;padding:8px;white-space:pre-wrap;font-size:90%"><code># /etc/suricata/rules/custom.rules (añadir; si usas el fichero completo del anexo, ya están)
 alert icmp $HOME_NET any -&gt; $EXTERNAL_NET any (msg:&quot;Outbound ICMP detected&quot;; itype:8; classtype:misc-activity; sid:1000025; rev:1;)
 alert tcp $EXTERNAL_NET any -&gt; $HOME_NET 80 (msg:&quot;LAB posible inundacion SYN&quot;; flags:S; flow:to_server; threshold:type both, track by_dst, count 500, seconds 5; classtype:attempted-dos; sid:1000026; rev:1;)
 alert ip $HOME_NET any -&gt; 89.45.235.21 any (msg:&quot;Salida a IP sospechosa 89.45.235.21&quot;; priority:1; sid:1000024; rev:1;)</code></pre>
@@ -2066,8 +2069,8 @@ alert ip $HOME_NET any -&gt; 89.45.235.21 any (msg:&quot;Salida a IP sospechosa 
 que busca el apartado 1.3.
 <code>sudo suricata -T -c /etc/suricata/suricata.yaml &amp;&amp; sudo systemctl restart suricata</code>.</p>
 <p><strong>Generar los eventos:</strong></p>
-<pre class="bash"><code># srvweb → kali: &gt;100 ICMP salientes (para la alerta programada)
-sudo hping3 --icmp --fast -c 150 172.21.10.100
+<pre class="bash"><code># srvweb → kali: &gt;100 ICMP salientes (para la alerta programada); srvweb no tiene hping3 ni Internet
+sudo ping -i 0.2 -c 150 172.21.10.100
 # kali → srvweb: inundación SYN de 20 s (solo en labcyber)
 sudo timeout 20 hping3 -S -p 80 --flood 172.21.10.30
 # srvweb → 89.45.235.21 por la LAN (ruta temporal, ver paso 2.7)
@@ -2381,6 +2384,101 @@ anterior)</td>
 <p>No arrancar ELK y Wazuh completos a la vez.</p>
 <hr />
 <hr />
+<h1>Anexo ·
+<code>custom.rules</code> completo del laboratorio</h1>
+<p>Todas las reglas propias de Suricata de la UD2 en <strong>un solo
+fichero</strong>, con un <code>sid</code> distinto cada una. Si
+<code>custom.rules</code> se ha ido llenando con reglas de pasos
+distintos (o de una plantilla anterior) y Suricata da el error
+<em>Duplicate signature</em>, lo más limpio es <strong>reescribirlo
+entero</strong> con este contenido.</p>
+<div style="overflow-x:auto"><table class="table table-bordered table-sm">
+
+<thead>
+<tr class="header">
+<th>Sid</th>
+<th>Uso</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1000001–1000002</td>
+<td>Reglas del aprovisionamiento (<code>local.rules</code>), si
+existe</td>
+</tr>
+<tr class="even">
+<td>1000020–1000023</td>
+<td>Tarea 2.3 (paso 2.7)</td>
+</tr>
+<tr class="odd">
+<td>1000024–1000026</td>
+<td>Tarea 2.4 (paso S10)</td>
+</tr>
+<tr class="even">
+<td>1000030</td>
+<td>Exfiltración (actividad 2.5)</td>
+</tr>
+<tr class="odd">
+<td>1000100–1000102</td>
+<td>Reglas propias de la 2.2 (pasos 1.7b, 2.5 y 2.6.3)</td>
+</tr>
+<tr class="even">
+<td>1000999</td>
+<td>Regla de prueba (borrarla tras usarla)</td>
+</tr>
+<tr class="odd">
+<td><strong>1000200–1000299</strong></td>
+<td><strong>Libres</strong> para reglas nuevas</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>1. Copia de seguridad:</strong></p>
+<pre class="bash"><code>sudo cp /etc/suricata/rules/custom.rules /etc/suricata/rules/custom.rules.bak</code></pre>
+<p><strong>2. Reescribir el fichero</strong> (copiar desde
+<code>sudo tee</code> hasta <code>EOF</code> incluido; las comillas de
+<code>'EOF'</code> impiden que la shell toque <code>$HOME_NET</code> y
+<code>$EXTERNAL_NET</code>):</p>
+<pre class="bash"><code>sudo tee /etc/suricata/rules/custom.rules &gt;/dev/null &lt;&lt;&#39;EOF&#39;
+# ==== custom.rules · Laboratorio MP5021 · un sid por regla ====
+# Sid ocupados: 1000001-1000002 (local.rules del aprovisionamiento) · 1000020-1000026 (tareas 2.3 y 2.4)
+#               1000030 (2.5) · 1000100-1000102 (2.2) · 1000999 (prueba). Libres: 1000200-1000299.
+# Tras cada cambio: sudo suricata -T -c /etc/suricata/suricata.yaml &amp;&amp; sudo systemctl restart suricata
+
+# --- Tarea 2.3 (1000020-1000023) ---
+alert tcp $EXTERNAL_NET any -&gt; $HOME_NET 22 (msg:&quot;SSH hacia red interna&quot;; flow:to_server; flags:S; priority:4; sid:1000020; rev:1;)
+alert ip $HOME_NET any -&gt; [85.91.64.65,82.146.39.249,5.196.213.99,212.118.8.147] any (msg:&quot;Salida a IP marcada&quot;; priority:1; sid:1000021; rev:1;)
+alert udp $HOME_NET any -&gt; $EXTERNAL_NET 53 (msg:&quot;DNS a red externa&quot;; priority:4; sid:1000022; rev:1;)
+alert icmp $HOME_NET any -&gt; $EXTERNAL_NET any (msg:&quot;Exceso ICMP saliente&quot;; itype:8; threshold:type threshold, track by_src, count 100, seconds 60; priority:2; sid:1000023; rev:1;)
+
+# --- Tarea 2.4 (1000024-1000026) ---
+alert ip $HOME_NET any -&gt; 89.45.235.21 any (msg:&quot;Salida a IP sospechosa 89.45.235.21&quot;; priority:1; sid:1000024; rev:1;)
+alert icmp $HOME_NET any -&gt; $EXTERNAL_NET any (msg:&quot;Outbound ICMP detected&quot;; itype:8; classtype:misc-activity; sid:1000025; rev:1;)
+alert tcp $EXTERNAL_NET any -&gt; $HOME_NET 80 (msg:&quot;LAB posible inundacion SYN&quot;; flags:S; flow:to_server; threshold:type both, track by_dst, count 500, seconds 5; classtype:attempted-dos; sid:1000026; rev:1;)
+
+# --- Actividad 2.5 · exfiltración (1000030) ---
+alert http $HOME_NET any -&gt; $EXTERNAL_NET any (msg:&quot;LAB posible exfiltracion: POST hacia el exterior&quot;; flow:established,to_server; http.method; content:&quot;POST&quot;; classtype:policy-violation; sid:1000030; rev:1;)
+
+# --- Actividad 2.2 · reglas propias (1000100-1000102) ---
+alert tcp $EXTERNAL_NET any -&gt; $HOME_NET any (msg:&quot;LAB posible escaneo SYN&quot;; flags:S,12; flow:stateless; detection_filter:track by_src, count 30, seconds 10; classtype:attempted-recon; sid:1000100; rev:1;)
+alert http $EXTERNAL_NET any -&gt; $HOME_NET 80 (msg:&quot;LAB posible SQLi &#39; OR &#39;1&#39;=&#39;1 en URI&quot;; flow:established,to_server; http.uri; content:&quot;&#39; OR &#39;1&#39;=&#39;1&quot;; nocase; classtype:web-application-attack; sid:1000101; rev:1;)
+alert icmp $EXTERNAL_NET any -&gt; $HOME_NET any (msg:&quot;LAB rafaga ICMP entrante&quot;; itype:8; threshold: type both, track by_src, count 50, seconds 10; classtype:attempted-dos; sid:1000102; rev:1;)
+EOF</code></pre>
+<p><strong>3. Comprobar que el fichero está una sola vez en la
+configuración y que no hay sid repetidos:</strong></p>
+<pre class="bash"><code>grep -n &#39;custom.rules&#39; /etc/suricata/suricata.yaml                         # una sola línea
+grep -o &#39;sid:[0-9]*&#39; /etc/suricata/rules/custom.rules | sort | uniq -d     # no debe mostrar nada
+sudo suricata -T -c /etc/suricata/suricata.yaml 2&gt;&amp;1 | grep -E &#39;^E:|successfully&#39; | head
+sudo systemctl restart suricata</code></pre>
+<p>Si <code>custom.rules</code> aparece <strong>dos veces</strong> en
+<code>rule-files:</code>, Suricata lo carga dos veces y marca
+<strong>todas</strong> sus reglas como duplicadas. Para dejar solo la
+primera aparición:</p>
+<pre class="bash"><code>sudo cp /etc/suricata/suricata.yaml /etc/suricata/suricata.yaml.bak2
+sudo sed -i &#39;0,/custom.rules/!{/custom.rules/d}&#39; /etc/suricata/suricata.yaml</code></pre>
+<p>Para comprobar si un número está libre antes de usarlo:</p>
+<pre class="bash"><code>grep -rhoE &#39;sid: ?1[0-9]{6}&#39; /etc/suricata/rules/ /var/lib/suricata/rules/ 2&gt;/dev/null | tr -d &#39; &#39; | sort | uniq -c</code></pre>
+<p>(Un número con <code>2</code> delante está repetido.)</p>
+<hr />
 <h1>Solución orientativa del
 triaje</h1>
 <div style="overflow-x:auto"><table class="table table-bordered table-sm">
@@ -2598,6 +2696,18 @@ comprobar con <code>tcpdump</code></td>
 <td>El ping (A7) no deja rastro</td>
 <td>No hay regla que lo detecte</td>
 <td>Regla 1000102 del paso 1.7b</td>
+</tr>
+<tr class="even">
+<td><code>Duplicate signature</code> en todas las reglas de
+<code>custom.rules</code></td>
+<td>El fichero está dos veces en <code>rule-files:</code></td>
+<td>Anexo · dejar una sola aparición</td>
+</tr>
+<tr class="odd">
+<td><code>Duplicate signature</code> en algunas reglas</td>
+<td>El mismo <code>sid</code> en dos reglas</td>
+<td>Anexo · reescribir <code>custom.rules</code> o renumerar en
+1000200–1000299</td>
 </tr>
 <tr class="even">
 <td>srvweb sin <code>auth.log</code> y sin Internet para instalar

@@ -1144,6 +1144,7 @@ alert icmp $HOME_NET any -> $EXTERNAL_NET any (msg:"Exceso ICMP saliente"; itype
 - `flags:S` en la 1 evita una alerta por cada paquete de la sesión: una por intento de conexión.
 - `threshold: type threshold` alerta **cada vez** que se cumplen 100 en 60 s; `type both` alertaría una sola vez por ventana.
 - Alternativa a `priority`: `classtype:` (definido en `classification.config`, que ya fija una prioridad).
+- **Alternativa recomendada:** usar el `custom.rules` completo del anexo, que ya incluye estas cuatro.
 - **Cada `sid` solo puede aparecer una vez** en todas las reglas cargadas. Si `custom.rules` ya tenía reglas con
   los sid 1000020–1000023 (por ejemplo, de una plantilla anterior), Suricata da el error *Duplicate signature*:
   hay que **sustituirlas**, no añadirlas debajo. Para comprobarlo: `grep -o 'sid:[0-9]*' /etc/suricata/rules/custom.rules | sort | uniq -d`
@@ -1645,7 +1646,7 @@ Suricata; (1.3) ataque DoS en los últimos 5 minutos con IP y puerto origen; (2)
 ### Reglas de Suricata que necesitan las búsquedas
 
 ```
-# /etc/suricata/rules/custom.rules (añadir)
+# /etc/suricata/rules/custom.rules (añadir; si usas el fichero completo del anexo, ya están)
 alert icmp $HOME_NET any -> $EXTERNAL_NET any (msg:"Outbound ICMP detected"; itype:8; classtype:misc-activity; sid:1000025; rev:1;)
 alert tcp $EXTERNAL_NET any -> $HOME_NET 80 (msg:"LAB posible inundacion SYN"; flags:S; flow:to_server; threshold:type both, track by_dst, count 500, seconds 5; classtype:attempted-dos; sid:1000026; rev:1;)
 alert ip $HOME_NET any -> 89.45.235.21 any (msg:"Salida a IP sospechosa 89.45.235.21"; priority:1; sid:1000024; rev:1;)
@@ -1657,8 +1658,8 @@ alert ip $HOME_NET any -> 89.45.235.21 any (msg:"Salida a IP sospechosa 89.45.23
 **Generar los eventos:**
 
 ```bash
-# srvweb → kali: >100 ICMP salientes (para la alerta programada)
-sudo hping3 --icmp --fast -c 150 172.21.10.100
+# srvweb → kali: >100 ICMP salientes (para la alerta programada); srvweb no tiene hping3 ni Internet
+sudo ping -i 0.2 -c 150 172.21.10.100
 # kali → srvweb: inundación SYN de 20 s (solo en labcyber)
 sudo timeout 20 hping3 -S -p 80 --flood 172.21.10.30
 # srvweb → 89.45.235.21 por la LAN (ruta temporal, ver paso 2.7)
@@ -1894,6 +1895,86 @@ No arrancar ELK y Wazuh completos a la vez.
 
 ---
 
+# Anexo · `custom.rules` completo del laboratorio
+
+Todas las reglas propias de Suricata de la UD2 en **un solo fichero**, con un `sid` distinto cada una. Si
+`custom.rules` se ha ido llenando con reglas de pasos distintos (o de una plantilla anterior) y Suricata da el
+error *Duplicate signature*, lo más limpio es **reescribirlo entero** con este contenido.
+
+| Sid | Uso |
+|---|---|
+| 1000001–1000002 | Reglas del aprovisionamiento (`local.rules`), si existe |
+| 1000020–1000023 | Tarea 2.3 (paso 2.7) |
+| 1000024–1000026 | Tarea 2.4 (paso S10) |
+| 1000030 | Exfiltración (actividad 2.5) |
+| 1000100–1000102 | Reglas propias de la 2.2 (pasos 1.7b, 2.5 y 2.6.3) |
+| 1000999 | Regla de prueba (borrarla tras usarla) |
+| **1000200–1000299** | **Libres** para reglas nuevas |
+
+**1. Copia de seguridad:**
+
+```bash
+sudo cp /etc/suricata/rules/custom.rules /etc/suricata/rules/custom.rules.bak
+```
+
+**2. Reescribir el fichero** (copiar desde `sudo tee` hasta `EOF` incluido; las comillas de `'EOF'` impiden que la
+shell toque `$HOME_NET` y `$EXTERNAL_NET`):
+
+```bash
+sudo tee /etc/suricata/rules/custom.rules >/dev/null <<'EOF'
+# ==== custom.rules · Laboratorio MP5021 · un sid por regla ====
+# Sid ocupados: 1000001-1000002 (local.rules del aprovisionamiento) · 1000020-1000026 (tareas 2.3 y 2.4)
+#               1000030 (2.5) · 1000100-1000102 (2.2) · 1000999 (prueba). Libres: 1000200-1000299.
+# Tras cada cambio: sudo suricata -T -c /etc/suricata/suricata.yaml && sudo systemctl restart suricata
+
+# --- Tarea 2.3 (1000020-1000023) ---
+alert tcp $EXTERNAL_NET any -> $HOME_NET 22 (msg:"SSH hacia red interna"; flow:to_server; flags:S; priority:4; sid:1000020; rev:1;)
+alert ip $HOME_NET any -> [85.91.64.65,82.146.39.249,5.196.213.99,212.118.8.147] any (msg:"Salida a IP marcada"; priority:1; sid:1000021; rev:1;)
+alert udp $HOME_NET any -> $EXTERNAL_NET 53 (msg:"DNS a red externa"; priority:4; sid:1000022; rev:1;)
+alert icmp $HOME_NET any -> $EXTERNAL_NET any (msg:"Exceso ICMP saliente"; itype:8; threshold:type threshold, track by_src, count 100, seconds 60; priority:2; sid:1000023; rev:1;)
+
+# --- Tarea 2.4 (1000024-1000026) ---
+alert ip $HOME_NET any -> 89.45.235.21 any (msg:"Salida a IP sospechosa 89.45.235.21"; priority:1; sid:1000024; rev:1;)
+alert icmp $HOME_NET any -> $EXTERNAL_NET any (msg:"Outbound ICMP detected"; itype:8; classtype:misc-activity; sid:1000025; rev:1;)
+alert tcp $EXTERNAL_NET any -> $HOME_NET 80 (msg:"LAB posible inundacion SYN"; flags:S; flow:to_server; threshold:type both, track by_dst, count 500, seconds 5; classtype:attempted-dos; sid:1000026; rev:1;)
+
+# --- Actividad 2.5 · exfiltración (1000030) ---
+alert http $HOME_NET any -> $EXTERNAL_NET any (msg:"LAB posible exfiltracion: POST hacia el exterior"; flow:established,to_server; http.method; content:"POST"; classtype:policy-violation; sid:1000030; rev:1;)
+
+# --- Actividad 2.2 · reglas propias (1000100-1000102) ---
+alert tcp $EXTERNAL_NET any -> $HOME_NET any (msg:"LAB posible escaneo SYN"; flags:S,12; flow:stateless; detection_filter:track by_src, count 30, seconds 10; classtype:attempted-recon; sid:1000100; rev:1;)
+alert http $EXTERNAL_NET any -> $HOME_NET 80 (msg:"LAB posible SQLi ' OR '1'='1 en URI"; flow:established,to_server; http.uri; content:"' OR '1'='1"; nocase; classtype:web-application-attack; sid:1000101; rev:1;)
+alert icmp $EXTERNAL_NET any -> $HOME_NET any (msg:"LAB rafaga ICMP entrante"; itype:8; threshold: type both, track by_src, count 50, seconds 10; classtype:attempted-dos; sid:1000102; rev:1;)
+EOF
+```
+
+**3. Comprobar que el fichero está una sola vez en la configuración y que no hay sid repetidos:**
+
+```bash
+grep -n 'custom.rules' /etc/suricata/suricata.yaml                         # una sola línea
+grep -o 'sid:[0-9]*' /etc/suricata/rules/custom.rules | sort | uniq -d     # no debe mostrar nada
+sudo suricata -T -c /etc/suricata/suricata.yaml 2>&1 | grep -E '^E:|successfully' | head
+sudo systemctl restart suricata
+```
+
+Si `custom.rules` aparece **dos veces** en `rule-files:`, Suricata lo carga dos veces y marca **todas** sus reglas
+como duplicadas. Para dejar solo la primera aparición:
+
+```bash
+sudo cp /etc/suricata/suricata.yaml /etc/suricata/suricata.yaml.bak2
+sudo sed -i '0,/custom.rules/!{/custom.rules/d}' /etc/suricata/suricata.yaml
+```
+
+Para comprobar si un número está libre antes de usarlo:
+
+```bash
+grep -rhoE 'sid: ?1[0-9]{6}' /etc/suricata/rules/ /var/lib/suricata/rules/ 2>/dev/null | tr -d ' ' | sort | uniq -c
+```
+
+(Un número con `2` delante está repetido.)
+
+---
+
 # Solución orientativa del triaje
 
 | Ataque | Alertas típicas | Clasificación esperada | Por qué |
@@ -1955,6 +2036,8 @@ o desde .10). Es lo que tienen que descubrir.
 | Suricata no muestra nada con nmap | HOME_NET incluye a kali | Paso 0.3 |
 | Ni nmap ni ping aparecen en `fast.log` | El siem no ve el tráfico entre kali y srvweb | VirtualBox: adaptador del siem en modo promiscuo «Permitir todo»; comprobar con `tcpdump` |
 | El ping (A7) no deja rastro | No hay regla que lo detecte | Regla 1000102 del paso 1.7b |
+| `Duplicate signature` en todas las reglas de `custom.rules` | El fichero está dos veces en `rule-files:` | Anexo · dejar una sola aparición |
+| `Duplicate signature` en algunas reglas | El mismo `sid` en dos reglas | Anexo · reescribir `custom.rules` o renumerar en 1000200–1000299 |
 | srvweb sin `auth.log` y sin Internet para instalar rsyslog | Debian 12 solo guarda en el diario de systemd | En el `ossec.conf` del agente de srvweb: `<localfile><log_format>journald</log_format><location>journald</location></localfile>` (Wazuh 4.8 o posterior) y reiniciar el agente |
 | `sudo` falla en srvweb con `empleado` | Usuario sin privilegios | Usar la cuenta de administración (`vagrant` u otra con sudo) |
 | Suricata alerta, pero no aparece en Wazuh | Wazuh no lee `eve.json` | Paso 0.4 |

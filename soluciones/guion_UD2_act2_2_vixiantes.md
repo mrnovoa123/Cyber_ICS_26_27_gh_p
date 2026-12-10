@@ -312,8 +312,8 @@ alert ip $HOME_NET any -> 89.45.235.21 any (msg:"Salida a IP sospechosa 89.45.23
 **Generar los eventos:**
 
 ```bash
-# srvweb → kali: >100 ICMP salientes (para la alerta programada)
-sudo hping3 --icmp --fast -c 150 172.21.10.100
+# srvweb → kali: >100 ICMP salientes (para la alerta programada); srvweb no tiene hping3 ni Internet
+sudo ping -i 0.2 -c 150 172.21.10.100
 # kali → srvweb: inundación SYN de 20 s (solo en labcyber)
 sudo timeout 20 hping3 -S -p 80 --flood 172.21.10.30
 # srvweb → 89.45.235.21 por la LAN (ruta temporal, ver bloque 3)
