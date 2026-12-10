@@ -750,7 +750,7 @@ sudo grep -B3 'Src IP: 172.21.10.100' /var/ossec/logs/alerts/alerts.log | grep '
 Y en Suricata:
 
 ```bash
-sudo awk -F'\\[\\*\\*\\]' '{print $2}' /var/log/suricata/fast.log | sort | uniq -c | sort -rn | head
+sudo awk -F'[[][*][*][]]' '{print $2}' /var/log/suricata/fast.log | sort | uniq -c | sort -rn | head
 ```
 
 Apuntar los resultados en la hoja de ataques (última columna).

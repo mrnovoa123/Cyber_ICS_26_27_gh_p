@@ -179,7 +179,7 @@ saltan</strong>.</p>
 <pre class="bash"><code>sudo cp /etc/suricata/suricata.yaml /etc/suricata/suricata.yaml.bak-2.2</code></pre></li>
 <li><p>Dejar en HOME_NET <strong>solo los activos</strong> (siem, win10
 y srvweb):</p>
-<pre class="bash"><code>sudo sed -i &#39;s|^\(\s*HOME_NET:\).*|\1 &quot;[172.21.10.10,172.21.10.20,172.21.10.30]&quot;|&#39; /etc/suricata/suricata.yaml
+<pre class="bash"><code>sudo sed -i -E &#39;s|^( *)HOME_NET:.*|\1HOME_NET: &quot;[172.21.10.10,172.21.10.20,172.21.10.30]&quot;|&#39; /etc/suricata/suricata.yaml
 grep -nE &#39;^\s*HOME_NET:&#39; /etc/suricata/suricata.yaml</code></pre>
 <p><strong>Debes ver:</strong>
 <code>HOME_NET: "[172.21.10.10,172.21.10.20,172.21.10.30]"</code>.
@@ -989,7 +989,7 @@ la lista de reglas que saltaron</h2>
       2 Rule: 5763 (level 10) -&gt; &#39;sshd: brute force trying to get access to the system. Authentication failed.&#39;
       1 Rule: 40112 (level 12) -&gt; &#39;Multiple authentication failures followed by a success.&#39;</code></pre>
 <p>Y en Suricata:</p>
-<pre class="bash"><code>sudo awk -F&#39;\\[\\*\\*\\]&#39; &#39;{print $2}&#39; /var/log/suricata/fast.log | sort | uniq -c | sort -rn | head</code></pre>
+<pre class="bash"><code>sudo awk -F&#39;[[][*][*][]]&#39; &#39;{print $2}&#39; /var/log/suricata/fast.log | sort | uniq -c | sort -rn | head</code></pre>
 <p>Apuntar los resultados en la hoja de ataques (última columna).</p>
 <h2>Paso 2.2 · Mirar una regla
 por dentro</h2>
@@ -1166,7 +1166,7 @@ mismo fichero de la tarea 2.3):</p>
 <pre class="bash"><code>sudo grep -n -A8 &#39;^rule-files&#39; /etc/suricata/suricata.yaml</code></pre>
 <p>Si <code>custom.rules</code> no aparece en la lista, añadirlo (igual
 que en la tarea 2.3, paso 2.7):</p>
-<pre class="bash"><code>sudo sed -i &#39;s|^\(\s*\)- /etc/suricata/rules/local.rules|&amp;\n\1- /etc/suricata/rules/custom.rules|&#39; /etc/suricata/suricata.yaml</code></pre></li>
+<pre class="bash"><code>grep -q &#39;custom.rules&#39; /etc/suricata/suricata.yaml || sudo sed -i -E &#39;/^rule-files:/a\  - /etc/suricata/rules/custom.rules&#39; /etc/suricata/suricata.yaml</code></pre></li>
 <li><p>Añadir la regla al final de <code>custom.rules</code>:</p>
 <pre class="bash"><code>echo &#39;alert tcp $EXTERNAL_NET any -&gt; $HOME_NET any (msg:&quot;LAB posible escaneo SYN&quot;; flags:S,12; flow:stateless; detection_filter:track by_src, count 30, seconds 10; classtype:attempted-recon; sid:1000100; rev:1;)&#39; | sudo tee -a /etc/suricata/rules/custom.rules</code></pre>
 <p>Qué dice:</p>
@@ -1388,7 +1388,7 @@ prioridad).</li>
 <pre class="bash"><code># validar SOLO este fichero (-S carga en exclusiva el fichero indicado)
 sudo suricata -T -c /etc/suricata/suricata.yaml -S /etc/suricata/rules/custom.rules -v
 # añadirlo a la configuración (rule-files) y validar todo
-sudo sed -i &#39;s|^\(\s*\)- /etc/suricata/rules/local.rules|&amp;\n\1- /etc/suricata/rules/custom.rules|&#39; /etc/suricata/suricata.yaml
+grep -q &#39;custom.rules&#39; /etc/suricata/suricata.yaml || sudo sed -i -E &#39;/^rule-files:/a\  - /etc/suricata/rules/custom.rules&#39; /etc/suricata/suricata.yaml
 sudo suricata -T -c /etc/suricata/suricata.yaml &amp;&amp; sudo systemctl restart suricata
 grep -E &#39;custom.rules|rules loaded|error&#39; /var/log/suricata/suricata.log | tail</code></pre>
 <h3>Cómo probar
