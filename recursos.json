@@ -2402,6 +2402,17 @@
      "alta": "2026-11-26"
     },
     {
+     "n": "Awesome-Hacking",
+     "u": "https://github.com/Hack-with-Github/Awesome-Hacking",
+     "t": "repo",
+     "l": "EN",
+     "ud": [
+      "UD3"
+     ],
+     "d": "Índice de unas 40 listas «awesome» por tema (bug bounty, malware, inteligencia de amenazas, web…) y de otros recursos. Sirve para localizar listas, no como ruta de estudio: elige una lista y practica solo en el laboratorio. Licencia CC0.",
+     "alta": "2026-12-11"
+    },
+    {
      "n": "awesome-threat-intelligence",
      "u": "https://github.com/hslatman/awesome-threat-intelligence",
      "t": "repo",
@@ -2442,7 +2453,7 @@
      "ud": [
       "UD3"
      ],
-     "d": "Cargas útiles y técnicas por tipo de vulnerabilidad (SQLi, XSS, SSRF…). Útil para probar DVWA/Juice Shop y para escribir reglas de detección; solo en el laboratorio.",
+     "d": "Cargas útiles y técnicas por tipo de vulnerabilidad (SQLi, XSS, SSRF…). Útil para probar DVWA/Juice Shop y para escribir reglas de detección; solo en el laboratorio. Licencia MIT; hay también versión web ordenada en swisskyrepo.github.io/PayloadsAllTheThings. Cada carpeta trae notas de explotación: léelas para saber qué huella deja cada técnica en los registros.",
      "alta": "2026-11-29",
      "l": "EN"
     },
@@ -2548,7 +2559,7 @@
       "UD3",
       "UD4"
      ],
-     "d": "Guías breves y concretas de desarrollo y configuración seguros por tema (autenticación, sesiones, registro, cabeceras…). La referencia para proponer medidas correctoras.",
+     "d": "Guías breves y concretas de desarrollo y configuración seguros por tema (autenticación, sesiones, registro, cabeceras…). La referencia para proponer medidas correctoras. El código fuente está en github.com/OWASP/CheatSheetSeries (licencia CC-BY-SA 4.0): se puede proponer correcciones.",
      "alta": "2026-11-29",
      "l": "EN"
     },
