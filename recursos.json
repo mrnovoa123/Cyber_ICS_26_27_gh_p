@@ -2291,6 +2291,17 @@
      "d": "Escáner libre de vulnerabilidades de modelos de lenguaje: lanza pruebas de prompt injection, fugas y jailbreak contra un LLM propio o autorizado.",
      "alta": "2026-11-29",
      "l": "EN"
+    },
+    {
+     "n": "Unit 42 · LLM maliciosos (WormGPT 4, KawaiiGPT)",
+     "u": "https://unit42.paloaltonetworks.com/dilemma-of-ai-malicious-llms/",
+     "t": "informe",
+     "l": "EN",
+     "ud": [
+      "UD1"
+     ],
+     "d": "Análisis técnico de modelos sin salvaguardas vendidos o repartidos para el cibercrimen.",
+     "alta": "2026-12-11"
     }
    ]
   },
