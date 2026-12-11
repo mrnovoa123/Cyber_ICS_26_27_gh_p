@@ -352,7 +352,15 @@ bloque("amenazas", "1. Amenazas, ataques y malware", "Qué es cada cosa, tipos d
        "<li><b>Amenaza interna:</b> alguien con acceso legítimo que lo usa mal, por malicia o por descuido.</li></ul>"
        + note("<b>Herramienta legítima, uso malicioso:</b> programas de acceso remoto como AnyDesk o TeamViewer no son malware; los atacantes los instalan tras un engaño de soporte técnico. "
               "Por eso se vigila qué software de administración remota está autorizado en la empresa.")
-       + note("<b>Matiz:</b> «ataque» e «incidente» no son sinónimos. Un ataque bloqueado por el cortafuegos es un evento; solo es incidente si compromete confidencialidad, integridad o disponibilidad."))
+       + note("<b>Matiz:</b> «ataque» e «incidente» no son sinónimos. Un ataque bloqueado por el cortafuegos es un evento; solo es incidente si compromete confidencialidad, integridad o disponibilidad.")
+        + "<details class=\"nqa\"><summary>Cómo leer un mapa de ciberataques «en vivo»</summary>"
+          "<p>Los mapas de Kaspersky, Check Point, Fortinet, Bitdefender o Radware (en <a href=\"#recursos-mapas\">Recursos</a>) sirven para motivar y comentar tendencias, pero cada uno dibuja <b>solo lo que ven los sensores de su fabricante</b>. Cinco precauciones:</p>"
+          "<ul><li><b>No son el panorama completo:</b> dos mapas distintos muestran cosas distintas, y ninguno es una estadística oficial.</li>"
+          "<li><b>País de origen no es culpable:</b> la IP puede ser un equipo infectado, una VPN o un servidor alquilado; en los ataques de reflexión (DDoS) el origen incluso se falsea.</li>"
+          "<li><b>Las flechas son una muestra:</b> la animación no pinta cada evento y puede ir con retraso.</li>"
+          "<li><b>Cantidad no es gravedad:</b> miles de escaneos automáticos pesan menos que una sola intrusión con éxito.</li>"
+          "<li><b>Mira el periodo:</b> los contadores suelen reiniciarse cada día (en el de Kaspersky, a las 00:00 GMT).</li></ul>"
+          "<p><b>Ejercicio:</b> abre dos mapas a la vez, anota el país más atacado y el tipo de amenaza principal en cada uno, y explica en tres líneas por qué no coinciden.</p></details>")
 
 # 2 · IAM
 bloque("iam", "2. Identidad y acceso (IAM)", "Identidad, autenticación, autorización, MFA, modelos de control de acceso y mínimo privilegio.",
@@ -835,7 +843,7 @@ bloque("revision", "Revisión crítica: errores en apuntes de internet",
 
 # ───────────────────────── salida ─────────────────────────
 N = {
-    "actualizado": "2026-12-09",
+    "actualizado": "2026-12-11",
     "intro": "Apuntes de <b>fundamentos de ciberseguridad</b> condensados en 16 temas, con gráficos propios, tablas de repaso y su conexión con el laboratorio y las unidades del módulo.",
     "origen": "Basado en una colección de apuntes visuales de Instagram («Complete Cybersecurity Notes», frontlinesmedia); reorganizado, ampliado y con matices y gráficos propios. Completado con ideas de otra colección de apuntes («Cybersecurity Notes», crafted_note/aman_views, indicada como generada con IA), cuyos errores se tratan en la <a href=\"#notas-revision\">revisión crítica</a>. Los comandos del tema 15 se han reorganizado por tarea a partir de una lámina de «300 Cybersecurity Commands» (HexSecTeam, indicada como generada con IA) y los casos del tema 16 de una infografía de networkyy basada en CybersecurityNews. La sección de Prometheus y Grafana de la UD2 se completó con una guía en láminas de Veriqta (indicada como generada con IA), de la que se reaprovechan las ideas y se corrigen sus errores en la <a href=\"#notas-revision\">revisión crítica</a>.",
     "bloques": B,

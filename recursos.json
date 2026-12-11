@@ -2003,7 +2003,7 @@
   {
    "id": "mapas",
    "h": "Webs que muestran ciberataques en tiempo real",
-   "d": "Mapas y observatorios para motivar y comentar tendencias en clase. Son visualizaciones de cada fabricante, no estadísticas oficiales.",
+   "d": "Mapas y observatorios para motivar y comentar tendencias en clase. Son visualizaciones de cada fabricante, con lo que ven sus propios sensores: ninguno da el panorama completo ni es una estadística oficial.",
    "origen": "Tema sugerido por un reel de cyberwithjohann («5 websites that show cyber attacks happening right now»); selección propia, no la lista del vídeo.",
    "items": [
     {
@@ -2049,6 +2049,17 @@
      ],
      "d": "Actividad de amenazas detectada por FortiGuard Labs.",
      "alta": "2026-11-26"
+    },
+    {
+     "n": "Bitdefender Threat Map",
+     "u": "https://threatmap.bitdefender.com/",
+     "t": "web",
+     "l": "EN",
+     "ud": [
+      "UD1"
+     ],
+     "d": "Ataques, infecciones y spam por país de origen y de destino, con tabla de eventos recientes.",
+     "alta": "2026-12-11"
     },
     {
      "n": "Cloudflare Radar",
