@@ -2886,6 +2886,82 @@
    ]
   },
   {
+   "id": "defensa-bots",
+   "h": "Defensa contra bots y agentes de IA, y señuelos (sitios propios)",
+   "d": "Herramientas gratuitas o de código abierto para encarecer las peticiones de un agente automático, reconocer su comportamiento y avisar cuando toque un señuelo. Se usan solo sobre sitios propios o del laboratorio; ninguna sustituye a los permisos en el servidor ni a la validación de entradas.",
+   "origen": "Tema sugerido por un carrusel de kerem.tech («7 free tools that slow AI attacks»); cada herramienta se ha comprobado en su documentación oficial. Las cifras del «informe público» que cita el carrusel no se han podido verificar.",
+   "items": [
+    {
+     "n": "Anubis · proof-of-work contra rastreadores",
+     "u": "https://github.com/TecharoHQ/anubis",
+     "t": "herramienta",
+     "l": "EN",
+     "ud": [
+      "UD4"
+     ],
+     "d": "Proxy que pide al navegador resolver un pequeño cálculo antes de servir la página, pensado para frenar a los rastreadores de IA. Se aloja en tu servidor. Puede dejar fuera a quien no tenga JavaScript y a los buscadores.",
+     "alta": "2026-12-12"
+    },
+    {
+     "n": "CrowdSec",
+     "u": "https://github.com/crowdsecurity/crowdsec",
+     "t": "herramienta",
+     "l": "EN",
+     "ud": [
+      "UD2",
+      "UD4"
+     ],
+     "d": "Motor de detección y bloqueo de código abierto (licencia MIT) que analiza registros y peticiones HTTP y recibe una lista comunitaria de IP maliciosas. A cambio comparte la IP atacante, el escenario y la hora.",
+     "alta": "2026-12-12"
+    },
+    {
+     "n": "HAProxy · limitación de tasa con tablas de contadores",
+     "u": "https://www.haproxy.com/documentation/haproxy-configuration-tutorials/security/traffic-policing/",
+     "t": "guía",
+     "l": "EN",
+     "ud": [
+      "UD4"
+     ],
+     "d": "Guía oficial para contar peticiones o errores por cliente y responder con 429 al pasar un umbral. Incluye la opción de retener la respuesta (tarpit). Cuenta también por clave de API o sesión si el atacante rota de IP.",
+     "alta": "2026-12-12"
+    },
+    {
+     "n": "Cloudflare · AI Labyrinth",
+     "u": "https://developers.cloudflare.com/bots/additional-configurations/ai-labyrinth/",
+     "t": "guía",
+     "l": "EN",
+     "ud": [
+      "UD4"
+     ],
+     "d": "Se activa con un interruptor, también en el plan gratuito de Cloudflare. Añade enlaces ocultos a páginas señuelo para gastar el tiempo de los rastreadores que no respetan las normas y poder reconocerlos. No bloquea por sí mismo.",
+     "alta": "2026-12-12"
+    },
+    {
+     "n": "OWASP Core Rule Set (CRS)",
+     "u": "https://coreruleset.org/",
+     "t": "herramienta",
+     "l": "EN",
+     "ud": [
+      "UD3",
+      "UD4"
+     ],
+     "d": "Reglas de código abierto para un cortafuegos de aplicaciones web (ModSecurity y motores compatibles) que puntúan cada petición. Empieza en el nivel de paranoia 1. Detecta formas de ataque conocidas, como una URL de metadatos de la nube en un parámetro.",
+     "alta": "2026-12-12"
+    },
+    {
+     "n": "Beelzebub · honeypot con modelo de lenguaje",
+     "u": "https://github.com/mariocandela/beelzebub",
+     "t": "herramienta",
+     "l": "EN",
+     "ud": [
+      "UD3"
+     ],
+     "d": "Honeypot de código abierto (GPL-3.0) que simula SSH, HTTP, TCP o MCP, con un modelo de lenguaje (OpenAI u Ollama) que responde como un servidor real. Ejecútalo aislado de la red real y cambia los valores por defecto.",
+     "alta": "2026-12-12"
+    }
+   ]
+  },
+  {
    "id": "practica",
    "h": "Plataformas de práctica y retos",
    "d": "Laboratorios legales para entrenar detección (blue) y ataque (red).",
