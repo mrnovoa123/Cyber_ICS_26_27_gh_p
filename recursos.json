@@ -1182,6 +1182,28 @@
      ],
      "d": "Analiza y extrae firmware y ficheros incrustados (v3, reescrito en Rust).",
      "alta": "2026-12-02"
+    },
+    {
+     "n": "Hybrid Analysis (CrowdStrike)",
+     "u": "https://www.hybrid-analysis.com/",
+     "t": "herramienta",
+     "l": "EN",
+     "ud": [
+      "UD3"
+     ],
+     "d": "Sandbox gratuita en la nube con informes y búsqueda de IoC. La privacidad completa de los informes es una función de la versión de pago: no subas ficheros de la organización.",
+     "alta": "2026-12-12"
+    },
+    {
+     "n": "Triage (Recorded Future)",
+     "u": "https://tria.ge/",
+     "t": "herramienta",
+     "l": "EN",
+     "ud": [
+      "UD3"
+     ],
+     "d": "Sandbox con análisis dinámico y estático para Windows, Linux, macOS y Android. En la versión pública todos los envíos son visibles para cualquiera y no se pueden borrar.",
+     "alta": "2026-12-12"
     }
    ]
   },
@@ -1997,6 +2019,104 @@
      ],
      "d": "Auditoría de cumplimiento con el estándar SCAP; código abierto.",
      "alta": "2026-12-02"
+    },
+    {
+     "n": "CVE Program (cve.org)",
+     "u": "https://www.cve.org/",
+     "t": "web",
+     "l": "EN",
+     "ud": [
+      "UD4"
+     ],
+     "d": "Origen de los identificadores CVE. Aquí se busca el registro del CVE; la puntuación y los datos técnicos ampliados están en la NVD.",
+     "alta": "2026-12-12"
+    }
+   ]
+  },
+  {
+   "id": "ti",
+   "h": "Inteligencia de amenazas e IoC: dónde consultar un indicador",
+   "d": "Para el triaje de una alerta: ante una IP, un dominio, una URL o un hash sospechosos, se consulta más de una fuente y se contrasta. Una reputación no es un veredicto. <b>No pegues datos personales ni subas ficheros confidenciales</b>: muchas de estas webs publican lo que envías.",
+   "origen": "Revisión de un carrusel de «La cara oculta del hacking» (20 webs para analistas SOC), comprobado y completado.",
+   "items": [
+    {
+     "n": "Cisco Talos Intelligence",
+     "u": "https://talosintelligence.com/",
+     "t": "web",
+     "l": "EN",
+     "ud": [
+      "UD2"
+     ],
+     "d": "Reputación de IP y dominios, análisis de campañas y blog de investigación del equipo de Cisco Talos.",
+     "alta": "2026-12-12"
+    },
+    {
+     "n": "AlienVault OTX (LevelBlue)",
+     "u": "https://otx.alienvault.com/",
+     "t": "plataforma",
+     "l": "EN",
+     "ud": [
+      "UD2"
+     ],
+     "d": "Comunidad abierta de inteligencia de amenazas: los «pulsos» agrupan IoC de una campaña. Hace falta cuenta gratuita para usar la API.",
+     "alta": "2026-12-12"
+    },
+    {
+     "n": "ThreatFox (abuse.ch)",
+     "u": "https://threatfox.abuse.ch/",
+     "t": "web",
+     "l": "EN",
+     "ud": [
+      "UD2"
+     ],
+     "d": "Base de IoC de malware (IP:puerto, dominios, URL, hashes) con la familia asociada y su nivel de confianza.",
+     "alta": "2026-12-12"
+    },
+    {
+     "n": "Pulsedive",
+     "u": "https://pulsedive.com/",
+     "t": "plataforma",
+     "l": "EN",
+     "ud": [
+      "UD2"
+     ],
+     "d": "Busca un indicador y muestra su contexto y los enlaces con amenazas y campañas.",
+     "alta": "2026-12-12"
+    },
+    {
+     "n": "IBM X-Force Exchange",
+     "u": "https://exchange.xforce.ibmcloud.com/",
+     "t": "plataforma",
+     "l": "EN",
+     "ud": [
+      "UD2"
+     ],
+     "d": "Reputación e informes de IBM; sin cuenta solo se puede buscar y leer. Comprueba su estado actual antes de basar una práctica en ella.",
+     "alta": "2026-12-12"
+    },
+    {
+     "n": "PhishTank",
+     "u": "https://phishtank.org/",
+     "t": "web",
+     "l": "EN",
+     "ud": [
+      "UD1",
+      "UD2"
+     ],
+     "d": "Repositorio colaborativo de páginas de phishing, ahora a cargo de Cisco Talos. El registro de usuarios nuevos está cerrado desde 2020, así que sirve sobre todo para consultar.",
+     "alta": "2026-12-12"
+    },
+    {
+     "n": "Google Safe Browsing · estado de un sitio",
+     "u": "https://transparencyreport.google.com/safe-browsing/search",
+     "t": "web",
+     "l": "EN",
+     "ud": [
+      "UD1",
+      "UD2"
+     ],
+     "d": "Indica si Google considera peligroso un sitio. El «estado seguro» no demuestra que sea de fiar; solo que Google no lo tiene marcado.",
+     "alta": "2026-12-12"
     }
    ]
   },
