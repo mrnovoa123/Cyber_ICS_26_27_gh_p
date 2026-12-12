@@ -305,12 +305,13 @@ bloque("amenazas", "1. Amenazas, ataques y malware", "Qué es cada cosa, tipos d
        + "<h4>Tipos de malware y cómo se nota</h4>"
        + tbl(["Tipo", "Qué hace", "Señal típica al detectarlo"], [
            ["<b>Virus</b>", "Se adjunta a ficheros y se propaga al ejecutarlos.", "Ejecutables cuyo hash cambia (monitorización de integridad de ficheros)."],
-           ["<b>Gusano</b>", "Se propaga solo por la red.", "Tráfico lateral anómalo (p. ej. SMB, puerto 445) en el IDS."],
+           ["<b>Gusano</b>", "Se copia y se propaga solo, por la red o por correo (ejemplo histórico: ILOVEYOU, en 2000, que se reenviaba a toda la agenda de Outlook).", "Tráfico lateral anómalo (p. ej. SMB, puerto 445) en el IDS."],
            ["<b>Troyano</b>", "Se disfraza de programa legítimo (los RAT dan control remoto).", "Proceso desconocido con conexiones salientes periódicas."],
            ["<b>Ransomware</b>", "Cifra los datos y exige un pago.", "Renombrado masivo de ficheros, nota de rescate, borrado de copias."],
            ["<b>Spyware</b>", "Espía la actividad y roba información.", "Captura de teclado o pantalla, envíos a destinos raros."],
            ["<b>Adware</b>", "Muestra anuncios y rastrea el comportamiento.", "Extensiones nuevas del navegador, ventanas emergentes."],
            ["<b>Rootkit</b>", "Oculta su presencia en el sistema.", "Diferencias entre lo que el sistema dice y lo que se ve desde fuera."],
+           ["<b>Botnet</b>", "Red de equipos infectados que el atacante controla a distancia, sobre todo para DDoS o spam. Mirai (2016) usó cámaras y routers con la contraseña de fábrica.", "Conexiones salientes periódicas al mismo destino; dispositivos IoT con tráfico que no les corresponde."],
            ["<b>Sin fichero (fileless)</b>", "Vive en memoria y abusa de herramientas del sistema (PowerShell, WMI).", "Líneas de comando raras en la telemetría de Sysmon; no deja fichero que analizar."],
        ])
        + "<h4>Ingeniería social: atacar a la persona</h4>"
@@ -338,6 +339,19 @@ bloque("amenazas", "1. Amenazas, ataques y malware", "Qué es cada cosa, tipos d
            ["<b>Password spraying</b>", "Prueba <b>una</b> clave común (p. ej. <span class=\"mono\">Primavera2026!</span>) contra <b>muchas</b> cuentas.", "Un intento por cuenta, espaciados, para no activar el bloqueo.", "Prohibir claves comunes, MFA, alerta por fallos en muchas cuentas."],
        ], small=True)
        + g_ataque()
+       + "<h4>El mismo recorrido en siete fases: la cadena de ataque (Cyber Kill Chain)</h4>"
+       + tbl(["Fase", "Qué hace el atacante", "Dónde se puede cortar"], [
+           ["1 · <b>Reconocimiento</b>", "Elige el objetivo y recoge datos: empleados, correos, servicios expuestos.", "Publicar menos información; avisar de escaneos."],
+           ["2 · <b>Armamento</b>", "Prepara el arma: un documento con macro, un enlace falso, un exploit.", "Inteligencia de amenazas; analizar adjuntos en un entorno aislado."],
+           ["3 · <b>Entrega</b>", "Hace llegar el arma: correo, web comprometida, USB.", "Filtro de correo, formación, bloqueo de USB."],
+           ["4 · <b>Explotación</b>", "Se ejecuta el código y se aprovecha un fallo o a la persona.", "Parches, macros bloqueadas, EDR."],
+           ["5 · <b>Instalación</b>", "Deja una puerta trasera o un modo de volver (persistencia).", "Vigilar servicios, tareas programadas y claves de inicio nuevos (Sysmon)."],
+           ["6 · <b>Mando y control (C2)</b>", "El equipo infectado «llama a casa» y recibe órdenes.", "Filtrado de salida, DNS, IDS: conexiones periódicas a un mismo destino."],
+           ["7 · <b>Acciones sobre el objetivo</b>", "Roba datos, los cifra o los borra.", "Copias aisladas, segmentación, control de las salidas de datos."],
+       ])
+       + note("<b>Cortar una sola fase basta para frenar el ataque, y cuanto antes, mejor.</b> Algunos apuntes reducen la cadena a cinco pasos "
+              "(reconocimiento, armamento, entrega, explotación e impacto) y se saltan justo la instalación y el mando y control, que son las fases "
+              "donde el SIEM y el IDS del laboratorio ven procesos nuevos y conexiones salientes periódicas. Para el detalle por técnicas, MITRE ATT&amp;CK.")
        + "<h4>Técnicas de ataque habituales</h4>"
        + tbl(["Técnica", "Qué consigue", "Cómo se frena"], [
            ["<b>Hombre en el medio (MITM)</b>", "Intercepta y puede alterar una comunicación.", "Cifrado (TLS), certificados válidos, VPN."],
@@ -415,7 +429,8 @@ bloque("red", "3. Seguridad de red", "Componentes, controles, ataques y protocol
            ["<b>Proxy</b>", "Intermediario: filtra y registra la navegación (directo) o protege el servidor web (inverso).", "Opcional; el registro de navegación alimenta el SIEM."],
            ["<b>DMZ</b>", "Zona intermedia para servicios visibles desde fuera.", "No existe: un único segmento aislado."],
            ["<b>VPN</b>", "Túnel cifrado sobre una red no confiable.", "Acceso remoto y teletrabajo (normativa del puesto)."],
-           ["<b>Segmentación</b>", "Divide la red en partes pequeñas para que un fallo no se extienda.", "Segmento aislado 172.21.10.0/24."],
+           ["<b>Segmentación</b>", "Divide la red en partes pequeñas para que un fallo no se extienda. Se hace con subredes, VLAN y cortafuegos entre zonas.", "Segmento aislado 172.21.10.0/24."],
+           ["<b>Seguridad de puertos</b>", "Tiene dos sentidos: en el cortafuegos, qué puertos se permiten; en un switch, cuántas direcciones MAC (y cuáles) pueden usar cada boca.", "Reglas de nftables (UD4)."],
            ["<b>Monitorización y logs</b>", "Registrar la actividad para encontrar amenazas pronto.", "Wazuh + Suricata."],
        ])
        + g_dmz()
@@ -456,6 +471,7 @@ bloque("web", "4. Seguridad de aplicaciones y web", "Vulnerabilidades web habitu
            ["<b>Inyección SQL</b>", "Código SQL malicioso se cuela en una consulta para leer o modificar datos.", "Consultas parametrizadas, validar entradas, mínimo privilegio en la base de datos."],
            ["<b>XSS</b> (Cross-Site Scripting)", "Se inyectan scripts en una página para robar datos o sesiones.", "Codificar la salida, política CSP, cookies HttpOnly."],
            ["<b>CSRF</b>", "Engaña al navegador de la víctima para que haga una acción no deseada (cambiar la contraseña).", "Token anti-CSRF y cookies SameSite."],
+           ["<b>Deserialización insegura</b>", "La aplicación reconstruye objetos a partir de datos no confiables y el atacante los manipula; puede acabar en ejecución de código.", "No deserializar datos no confiables, preferir formatos simples (JSON) con validación y mantener las librerías al día."],
        ])
        + "<h4>Desarrollo seguro</h4><ul><li>Validar y sanear todas las entradas del usuario.</li><li>Consultas parametrizadas.</li>"
          "<li>Autenticación y autorización correctas en el servidor.</li><li>Frameworks y librerías actualizados.</li><li>Seguir el ciclo de vida de desarrollo seguro (SDLC).</li></ul>"
@@ -521,15 +537,18 @@ bloque("cripto", "5. Criptografía: fundamentos", "Objetivos, simétrica frente 
        + tbl(["Algoritmo", "Tipo", "Uso y valoración"], [
            ["<b>AES</b>", "Simétrico", "Estándar para cifrar datos. Usar AES-256 o AES-128 en modo seguro (GCM)."],
            ["<b>RSA</b> / curvas elípticas", "Asimétrico", "Intercambio de claves y firmas."],
+           ["<b>Diffie-Hellman</b> (y su versión de curvas elípticas)", "Asimétrico", "Permite que dos partes acuerden una clave secreta por un canal abierto sin enviarla. Es la base del intercambio de claves en TLS."],
+           ["<b>DES</b>, <b>3DES</b>, <b>Blowfish</b>", "Simétrico", "Obsoletos para datos nuevos: bloques de 64 bits (y DES, clave de solo 56). Usar AES."],
            ["<b>SHA-256</b> / SHA-3", "Hash", "Integridad y huella de evidencias."],
            ["<b>MD5</b>, <b>SHA-1</b>", "Hash", "Obsoletos: se pueden fabricar colisiones. No usar para seguridad."],
            ["<b>Argon2</b>, <b>bcrypt</b>", "Hash de contraseñas", "Lentos a propósito. Una contraseña no se guarda con un hash rápido."],
        ])
-       + note("<b>Un hash no es cifrado:</b> no se puede «descifrar», solo comparar. Por eso sirve para comprobar integridad y para guardar contraseñas.")
+       + note("<b>Un hash no es cifrado:</b> no se puede «descifrar», solo comparar. Por eso sirve para comprobar integridad y para guardar contraseñas. "
+              "Un hash simple lo puede recalcular cualquiera; si además hay que probar quién lo generó se usa un <b>HMAC</b> (hash con clave secreta).")
        + "<h4>Codificar, cifrar y resumir no es lo mismo</h4>"
        + tbl(["", "Codificación", "Cifrado", "Hash"], [
            ["<b>¿Se revierte?</b>", "Sí, por cualquiera.", "Sí, con la clave.", "No."],
-           ["<b>¿Usa clave?</b>", "No.", "Sí.", "No (en contraseñas, una <i>sal</i>)."],
+           ["<b>¿Usa clave?</b>", "No.", "Sí.", "No (en contraseñas, una <i>sal</i>; el HMAC sí usa clave)."],
            ["<b>Para qué sirve</b>", "Representar datos (Base64 en un adjunto).", "Confidencialidad.", "Integridad y guardar contraseñas."],
            ["<b>Ejemplo</b>", "Base64", "AES-GCM, RSA", "SHA-256; Argon2, bcrypt, scrypt (contraseñas)"],
        ], small=True)
@@ -725,6 +744,7 @@ bloque("herramientas", "14. Herramientas y comandos esenciales", "Qué herramien
            ["<b>Splunk</b>", "¿Qué dicen los logs?", "Comercial (versión gratuita limitada)", "UD2, alternativa al SIEM."],
            ["<b>Wazuh</b>", "¿Qué alertas de seguridad hay?", "Libre", "SIEM/XDR principal del módulo."],
            ["<b>Suricata</b>", "¿Hay tráfico de ataque en la red?", "Libre", "NIDS del segmento."],
+           ["<b>pfSense</b>, <b>Snort</b>, <b>Squid</b>, <b>OpenVPN</b>", "¿Qué cortafuegos, IDS, proxy y VPN libres existen?", "Libres", "No se usan: el laboratorio trabaja con nftables y Suricata."],
            ["<b>VirusTotal</b>", "¿Este hash, URL o dominio es conocido como malicioso?", "Gratis con límites", "Solo hashes; nunca subir muestras con datos sensibles."],
        ])
        + "<h4>Comandos de red: Windows y su equivalente en Linux</h4>"
@@ -837,7 +857,9 @@ gl = [("AAA", "Autenticación, autorización y registro", "IAM"), ("ABAC", "Cont
       ("SDLC", "Ciclo de vida de desarrollo de software", "Web"), ("SIEM", "Gestión de información y eventos de seguridad", "SOC"), ("SOAR", "Orquestación y automatización de la respuesta", "SOC"),
       ("SOC", "Centro de operaciones de seguridad", "SOC"), ("TLS", "Seguridad de la capa de transporte", "Red"), ("VAPT", "Evaluación de vulnerabilidades y pruebas de penetración", "Web"),
       ("XDR", "Detección y respuesta extendida", "SOC"), ("XSS", "Secuencias de comandos entre sitios", "Web"), ("Zero-day", "Vulnerabilidad desconocida por el fabricante", "Amenazas")]
-gl += [("CSP", "Política de seguridad de contenidos (cabecera HTTP)", "Web"), ("DMZ", "Zona desmilitarizada entre dos cortafuegos", "Red"),
+gl += [("C2", "Mando y control: canal por el que el atacante da órdenes al equipo infectado", "Amenazas"), ("HMAC", "Código de autenticación de mensajes: hash con clave secreta", "Cripto"),
+       ("VLAN", "Red local virtual: separa redes dentro del mismo switch", "Red"),
+       ("CSP", "Política de seguridad de contenidos (cabecera HTTP)", "Web"), ("DMZ", "Zona desmilitarizada entre dos cortafuegos", "Red"),
        ("HSTS", "Fuerza el uso de HTTPS en el navegador", "Web"), ("OTP", "Contraseña de un solo uso", "IAM")]
 gl = sorted({a: (a, b, c) for a, b, c in gl}.values(), key=lambda t: t[0].lower())
 bloque("glosario", "Glosario de siglas", f"Las {len(gl)} siglas que más aparecen, con su significado.",
@@ -890,6 +912,13 @@ rev = [("«AnyDesk es un ejemplo de malware.»", "<b>Incorrecta.</b> Es un progr
        ("«Triage», «Hybrid Analysis», «URLScan»: analiza ficheros y URL «de forma segura».", "<b>Matiz importante.</b> Seguro para tu equipo, sí; privado, no necesariamente. En Triage público todos los envíos se ven y no se borran, y en Hybrid Analysis la privacidad completa es de pago. Un fichero con datos de un cliente no se sube."),
        ("«20 webs que todo analista SOC debería conocer», cinco categorías y ninguna advertencia.", "<b>Falta el método.</b> Una lista de webs no enseña a decidir: hay que contrastar fuentes, mirar fechas y contexto y dejar constancia de la consulta. Además, el SIEM propio (Wazuh) y el contexto interno valen más que cualquier web externa."),
        ("«5 webs para aprender a investigar como un hacker: recursos OSINT.» (carrusel de «La cara oculta del hacking»)", "<b>Falta la parte ética y legal.</b> Investigar sobre personas reales sin permiso puede ser delito y afecta al RGPD. Se practica con casos ficticios (KASE Scenarios), con uno mismo o con autorización. Y «gratuito» no es lo mismo en las cinco: unas son gratis, otras mezclan gratis y pago, y varios retos de CyberDefenders son Premium."),
+       ("«ILOVEYOU es un ejemplo de virus.»", "<b>Inexacta.</b> Fue un gusano: llegaba por correo y, al abrir el adjunto, se reenviaba solo a toda la agenda de Outlook. Un virus necesita infectar un fichero ajeno; un gusano se copia y se propaga por sí mismo. La prensa lo llamó virus, pero al clasificar un incidente la etiqueta técnica importa."),
+       ("«Hash: ¿usa clave? No.» (lámina de hash, cifrado y codificación)", "<b>Incompleta.</b> Un hash simple no usa clave, pero el <b>HMAC</b> sí: mezcla el mensaje con una clave secreta y comprueba a la vez integridad y quién lo generó. Cambiar la clave cambia el resultado (comprobado con la biblioteca <span class=\"mono\">hmac</span> de Python). La <i>sal</i> de las contraseñas evita tablas precalculadas, pero no es una clave."),
+       ("«Cifrado simétrico: AES, DES, 3DES, Blowfish.»", "<b>Desactualizada.</b> Los tres últimos usan bloques de 64 bits. DES, de clave de 56 bits, se retiró como estándar en 2005; el NIST no permite 3DES para cifrar datos nuevos desde después del 31 de diciembre de 2023, entre otras razones por el ataque Sweet32 contra los bloques de 64 bits. Una lista de ejemplos debe señalar qué está obsoleto: hoy se usa AES."),
+       ("«OWASP Top 5: Injection, Broken Authentication, Sensitive Data Exposure, XSS, Security Misconfiguration.» (lámina de código seguro)", "<b>Incoherente.</b> No son los cinco primeros de ninguna edición: son entradas de la lista de 2017 (A1, A2, A3, A7 y A6). La lámina siguiente del mismo carrusel da otro «Top 5 (2021)» y otra más una lista de diez, también de 2021. Tres listas distintas en un apunte: se cita una sola, con su año, y la vigente es la de 2025."),
+       ("«Referrer-Policy: no-referrer-when-downgrade» como valor de ejemplo.", "<b>Desactualizada.</b> Es la política antigua por defecto: solo recorta la cabecera al bajar de HTTPS a HTTP, y hacia otros sitios por HTTPS sigue enviando la dirección completa. Los navegadores actuales usan por defecto strict-origin-when-cross-origin y se aconseja fijarla de forma explícita. Y la CSP reduce el efecto del XSS, pero no sustituye a codificar la salida."),
+       ("«Cadena de ataque: reconocimiento, armamento, entrega, explotación, impacto.»", "<b>Incompleta.</b> El modelo original (Lockheed Martin) tiene siete fases: faltan la instalación y el mando y control (C2), justo donde un SIEM o un IDS ven procesos nuevos y conexiones salientes periódicas. Un esquema que se salta fases enseña a vigilar menos."),
+       ("«Port Security: controla qué puertos están abiertos (80, 443).»", "<b>Matiz.</b> Eso es filtrar puertos en un cortafuegos. En un switch, «port security» es otra cosa: limitar cuántas direcciones MAC (y cuáles) pueden usar cada boca; por defecto, una. Mismo nombre, dos controles distintos."),
        ("«Este apunte está generado con IA, así que es de fiar.»", "<b>Peligrosa.</b> El texto generado por IA puede mezclar versiones y datos. Se contrasta con la fuente oficial antes de estudiarlo.")]
 bloque("revision", "Revisión crítica: errores en apuntes de internet",
        "Ejercicio: clasifica cada frase como correcta, incompleta o peligrosa y corrígela.",
@@ -902,7 +931,7 @@ bloque("revision", "Revisión crítica: errores en apuntes de internet",
 N = {
     "actualizado": "2026-12-11",
     "intro": "Apuntes de <b>fundamentos de ciberseguridad</b> condensados en 16 temas, con gráficos propios, tablas de repaso y su conexión con el laboratorio y las unidades del módulo.",
-    "origen": "Basado en una colección de apuntes visuales de Instagram («Complete Cybersecurity Notes», frontlinesmedia); reorganizado, ampliado y con matices y gráficos propios. Completado con ideas de otra colección de apuntes («Cybersecurity Notes», crafted_note/aman_views, indicada como generada con IA), cuyos errores se tratan en la <a href=\"#notas-revision\">revisión crítica</a>. Los comandos del tema 15 se han reorganizado por tarea a partir de una lámina de «300 Cybersecurity Commands» (HexSecTeam, indicada como generada con IA) y los casos del tema 16 de una infografía de networkyy basada en CybersecurityNews. La tabla «La IA en los dos bandos» del tema 1 se completó con el carrusel «AI Hacking vs AI Defense» (cyber_quantum), cuyas cifras inventadas se tratan en la <a href=\"#notas-revision\">revisión crítica</a>. La tabla de puertos y servicios del tema 3 parte de un carrusel de «La cara oculta del hacking» (lacaraocultadelhacking, indicado como generado con IA), con sus imprecisiones tratadas también en la <a href=\"#notas-revision\">revisión crítica</a>. La tabla «Dónde consultar un indicador» del tema 9 y el grupo de recursos de inteligencia de amenazas parten de otro carrusel de la misma cuenta («20 webs que todo analista SOC debería conocer», también indicado como generado con IA). El carrusel «5 webs para aprender a investigar como un hacker» (OSINT Dojo, KASE Scenarios y otras tres ya recogidas) amplió el grupo de recursos OSINT. La sección de Prometheus y Grafana de la UD2 se completó con una guía en láminas de Veriqta (indicada como generada con IA), de la que se reaprovechan las ideas y se corrigen sus errores en la <a href=\"#notas-revision\">revisión crítica</a>.",
+    "origen": "Basado en una colección de apuntes visuales de Instagram («Complete Cybersecurity Notes», frontlinesmedia); reorganizado, ampliado y con matices y gráficos propios. Completado con ideas de otra colección de apuntes («Cybersecurity Notes», crafted_note/aman_views, indicada como generada con IA), cuyos errores se tratan en la <a href=\"#notas-revision\">revisión crítica</a>. Los comandos del tema 15 se han reorganizado por tarea a partir de una lámina de «300 Cybersecurity Commands» (HexSecTeam, indicada como generada con IA) y los casos del tema 16 de una infografía de networkyy basada en CybersecurityNews. La tabla «La IA en los dos bandos» del tema 1 se completó con el carrusel «AI Hacking vs AI Defense» (cyber_quantum), cuyas cifras inventadas se tratan en la <a href=\"#notas-revision\">revisión crítica</a>. La tabla de puertos y servicios del tema 3 parte de un carrusel de «La cara oculta del hacking» (lacaraocultadelhacking, indicado como generado con IA), con sus imprecisiones tratadas también en la <a href=\"#notas-revision\">revisión crítica</a>. La tabla «Dónde consultar un indicador» del tema 9 y el grupo de recursos de inteligencia de amenazas parten de otro carrusel de la misma cuenta («20 webs que todo analista SOC debería conocer», también indicado como generado con IA). El carrusel «5 webs para aprender a investigar como un hacker» (OSINT Dojo, KASE Scenarios y otras tres ya recogidas) amplió el grupo de recursos OSINT. Los apuntes de la colección «Cybersecurity Notes» (difundida también por frontlinesmedia, indicada como generada con IA) se revisaron de nuevo lámina a lámina: ya estaban cubiertos casi por completo; se añadieron la cadena de ataque en siete fases, las botnets, la deserialización insegura, algunos algoritmos antiguos y matices de redes, con los errores de la fuente en la <a href=\"#notas-revision\">revisión crítica</a>. La sección de Prometheus y Grafana de la UD2 se completó con una guía en láminas de Veriqta (indicada como generada con IA), de la que se reaprovechan las ideas y se corrigen sus errores en la <a href=\"#notas-revision\">revisión crítica</a>.",
     "bloques": B,
 }
 (ROOT / "notas.json").write_text(json.dumps(N, ensure_ascii=False, indent=1), encoding="utf-8")
