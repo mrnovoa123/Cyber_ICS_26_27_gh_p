@@ -1256,6 +1256,28 @@
      "alta": "2026-11-29"
     },
     {
+     "n": "OSINT Dojo",
+     "u": "https://www.osintdojo.com/",
+     "t": "plataforma",
+     "l": "EN",
+     "ud": [
+      "UD2"
+     ],
+     "d": "Ruta gratuita para empezar en OSINT: retos que se encadenan y suben de nivel con insignias. Las insignias y los formularios usan servicios externos (Badgr y Google Forms), así que el alumnado decide si se registra.",
+     "alta": "2026-12-12"
+    },
+    {
+     "n": "KASE Scenarios",
+     "u": "https://kasescenarios.com/",
+     "t": "plataforma",
+     "l": "EN",
+     "ud": [
+      "UD2"
+     ],
+     "d": "Casos de investigación OSINT ficticios e inmersivos, con escenarios gratuitos y de pago. Como los casos son inventados, no hay personas reales implicadas: es la opción adecuada para practicar.",
+     "alta": "2026-12-12"
+    },
+    {
      "n": "Bellingcat · Online Investigation Toolkit",
      "u": "https://bellingcat.gitbook.io/toolkit",
      "t": "web",
@@ -2911,7 +2933,7 @@
       "UD2",
       "UD3"
      ],
-     "d": "Laboratorios blue team de investigación (SIEM, forense, red); certificaciones CCDL1/CCDL2."
+     "d": "Laboratorios blue team de investigación (SIEM, forense, red); certificaciones CCDL1/CCDL2. Hay retos gratuitos y otros «Premium»; para investigación con fuentes abiertas, probar los de categoría Threat Intel (por ejemplo, Lespion o GrabThePhisher, de nivel fácil)."
     },
     {
      "n": "LetsDefend",
