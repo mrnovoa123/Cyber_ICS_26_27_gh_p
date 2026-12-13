@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-09",
+ "actualizado": "2026-12-13",
  "intro": "Catálogo vivo de recursos externos agrupados por temática: organismos, normativa, marcos, herramientas del laboratorio, plataformas de práctica, cursos, certificaciones, vídeos, noticias y empresas. Cada ficha indica el tipo, el idioma y las unidades del módulo con las que encaja. Se amplía a medida que aparecen recursos nuevos (marcados como <b>nuevo</b>). Usa el buscador o los filtros por tipo.",
  "aviso": "Las herramientas ofensivas, los mapas de ataques y las plataformas de hacking se usan solo con fines formativos, en el laboratorio aislado o en plataformas que lo autorizan expresamente. Nunca contra sistemas de terceros.",
  "cats": [
@@ -3117,6 +3117,54 @@
      ],
      "d": "Recoger las métricas de Juice Shop con Prometheus y verlas en Grafana.",
      "alta": "2026-12-09"
+    },
+    {
+     "n": "CyberSim",
+     "u": "https://www.playcybersim.com/",
+     "t": "plataforma",
+     "l": "EN",
+     "ud": [
+      "UD2",
+      "UD3"
+     ],
+     "d": "Juego de navegador que simula la carrera de analista en un SOC: empiezas como L1 en el turno de noche, haces triaje de la cola de incidentes, cazas en los logs con KQL/SPL y respondes a ataques en vivo, con cada técnica mapeada a MITRE ATT&CK. Gratis, sin instalar.",
+     "alta": "2026-12-13"
+    },
+    {
+     "n": "BREACH (breach-game)",
+     "u": "https://breach-game.github.io/",
+     "t": "plataforma",
+     "l": "EN",
+     "ud": [
+      "UD2",
+      "UD4"
+     ],
+     "d": "Thriller de ciberseguridad de código abierto que corre entero en el navegador, sin tocar ninguna máquina real: terminal, mapa de red y misiones de recon, fallos web, secretos en Git y seguridad de IA. Al acabar, el «debrief de Blue Team» reconstruye el ataque desde el log del SOC. Gratis (inglés y francés).",
+     "alta": "2026-12-13"
+    },
+    {
+     "n": "DirtyPhish Arcade",
+     "u": "https://www.dirtyphish.com/",
+     "t": "plataforma",
+     "l": "EN",
+     "ud": [
+      "UD1",
+      "UD2"
+     ],
+     "d": "Arcade con 23 minijuegos gratuitos y sin cuenta para practicar defensa de phishing, nociones de SOC, seguridad de red, cortafuegos y respuesta a incidentes. Partidas cortas; útil para concienciación (UD1) y para engancharse al triaje.",
+     "alta": "2026-12-13"
+    },
+    {
+     "n": "SafetyNet: Licence to Hack (Hacktivity Labs)",
+     "u": "https://hacktivity.co.uk/games",
+     "t": "plataforma",
+     "l": "EN",
+     "ud": [
+      "UD3",
+      "UD4"
+     ],
+     "d": "Juego de espionaje con hacking real sobre máquinas Kali Linux completas en el navegador (Nmap, Metasploit, CyberChef), encadenado con puzles. La misión 1 es gratuita (requiere registro). Plataforma usada en grados de ciberseguridad acreditados por el NCSC; Hacktivity también publica un «IDS rules lab».",
+     "alta": "2026-12-13"
     }
    ]
   },
