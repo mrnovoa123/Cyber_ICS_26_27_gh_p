@@ -2573,6 +2573,71 @@
      ],
      "profe": true,
      "d": "Analiza servidores y herramientas MCP en busca de herramientas maliciosas, con reglas YARA y análisis con LLM. Complementa a «Awesome MCP Security»: pasa de la teoría del riesgo a comprobar un servidor concreto."
+    },
+    {
+     "n": "Cybersecurity AI (CAI)",
+     "u": "https://github.com/aliasrobotics/CAI",
+     "t": "herramienta",
+     "l": "EN",
+     "ud": [
+      "UD1",
+      "UD2"
+     ],
+     "profe": true,
+     "d": "Marco de Alias Robotics para crear agentes de seguridad ofensiva y defensiva con modelos de lenguaje. Licencia mixta (parte MIT, parte solo para investigación). Repositorio archivado: sin parches ni soporte; usar solo aislado y con autorización.",
+     "alta": "2026-12-18"
+    },
+    {
+     "n": "Strix",
+     "u": "https://github.com/usestrix/strix",
+     "t": "herramienta",
+     "l": "EN",
+     "ud": [
+      "UD1",
+      "UD2"
+     ],
+     "profe": true,
+     "d": "Agentes de IA que prueban una aplicación y validan los hallazgos con pruebas de concepto. Apache-2.0. Necesita Docker y una clave de un proveedor de modelos. «Authorized use only»: solo sistemas propios o con permiso escrito.",
+     "alta": "2026-12-18"
+    },
+    {
+     "n": "Nebula (Beryllium)",
+     "u": "https://github.com/berylliumsec/nebula",
+     "t": "herramienta",
+     "l": "EN",
+     "ud": [
+      "UD1",
+      "UD2"
+     ],
+     "profe": true,
+     "d": "Asistente con modelos de lenguaje para pentesting: reconocimiento, notas del trabajo, herramientas Kali en contenedores e informes. BSD-2-Clause; vista previa solo para Linux x86_64. Solo en sistemas propios o autorizados.",
+     "alta": "2026-12-18"
+    },
+    {
+     "n": "VulnHuntr",
+     "u": "https://github.com/protectai/vulnhuntr",
+     "t": "herramienta",
+     "l": "EN",
+     "ud": [
+      "UD1",
+      "UD2"
+     ],
+     "profe": true,
+     "d": "Busca con un modelo de lenguaje y análisis estático vulnerabilidades en código Python, siguiendo la entrada del usuario hasta el punto peligroso (LFI, AFO, RCE, XSS, SQLi, SSRF, IDOR). AGPL-3.0. Los resultados hay que confirmarlos a mano.",
+     "alta": "2026-12-18"
+    },
+    {
+     "n": "PentAGI",
+     "u": "https://github.com/vxcontrol/pentagi",
+     "t": "herramienta",
+     "l": "EN",
+     "ud": [
+      "UD1",
+      "UD2"
+     ],
+     "profe": true,
+     "d": "Sistema de agentes de IA que planifica y ejecuta pruebas de penetración; se despliega con Docker Compose. MIT. La página no da advertencias legales visibles: solo con autorización escrita y en un entorno aislado.",
+     "alta": "2026-12-18"
     }
    ]
   },
