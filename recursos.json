@@ -1462,6 +1462,17 @@
      ],
      "d": "Extrae del archivo histórico (Wayback Machine) URL olvidadas de un dominio propio; alternativa: gau.",
      "alta": "2026-11-26"
+    },
+    {
+     "n": "Google Alerts",
+     "u": "https://www.google.com/alerts",
+     "t": "herramienta",
+     "l": "ES",
+     "ud": [
+      "UD1"
+     ],
+     "d": "Alertas por correo cuando aparece tu nombre, tu dominio o tu marca: una forma barata de vigilar la propia huella.",
+     "alta": "2026-12-19"
     }
    ],
    "origen": "Incluye el tema de un reel de cyberwithjohann («5 search engines hackers use instead of Google, and what they show about your own network»); selección propia, no la lista del vídeo."
@@ -1679,6 +1690,28 @@
      "ud": [],
      "d": "Ejecuta solo ciertas aplicaciones a través de una VPN usando espacios de red de Linux; el resto de la conexión no cambia.",
      "alta": "2026-11-26"
+    },
+    {
+     "n": "Mozilla Monitor",
+     "u": "https://monitor.mozilla.org/",
+     "t": "herramienta",
+     "l": "ES",
+     "ud": [
+      "UD1"
+     ],
+     "d": "Avisos gratuitos cuando tu correo aparece en una filtración (hasta 20 direcciones). Desde dic. 2025 ya no ofrece el escaneo de data brokers.",
+     "alta": "2026-12-19"
+    },
+    {
+     "n": "Google · Resultados sobre ti",
+     "u": "https://support.google.com/websearch/answer/12719076",
+     "t": "guía",
+     "l": "ES",
+     "ud": [
+      "UD1"
+     ],
+     "d": "Cómo encontrar tu teléfono, dirección o correo en el buscador y pedir su retirada; no borra la web de origen.",
+     "alta": "2026-12-19"
     }
    ]
   },
@@ -1983,6 +2016,18 @@
      ],
      "d": "Framework de explotación de routers. Solo sobre equipos propios o autorizados.",
      "alta": "2026-12-02"
+    },
+    {
+     "n": "Maigret",
+     "u": "https://github.com/soxoj/maigret",
+     "t": "herramienta",
+     "l": "EN",
+     "ud": [
+      "UD1"
+     ],
+     "d": "Busca un nombre de usuario en miles de sitios y genera un informe (licencia MIT). Es perfilado de una persona: solo sobre uno mismo o con autorización; hay falsos positivos.",
+     "alta": "2026-12-19",
+     "profe": true
     }
    ]
   },
