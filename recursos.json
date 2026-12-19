@@ -2063,6 +2063,29 @@
      ],
      "d": "Origen de los identificadores CVE. Aquí se busca el registro del CVE; la puntuación y los datos técnicos ampliados están en la NVD.",
      "alta": "2026-12-12"
+    },
+    {
+     "n": "Nuclei (ProjectDiscovery)",
+     "u": "https://github.com/projectdiscovery/nuclei",
+     "t": "herramienta",
+     "l": "EN",
+     "ud": [
+      "UD2",
+      "UD3"
+     ],
+     "d": "Escáner de código abierto basado en plantillas YAML que comprueba fallos conocidos y errores de configuración. Solo contra sistemas propios o autorizados.",
+     "alta": "2026-12-19"
+    },
+    {
+     "n": "GitHub Advisory Database",
+     "u": "https://github.com/advisories",
+     "t": "web",
+     "l": "EN",
+     "ud": [
+      "UD2"
+     ],
+     "d": "Base de avisos de seguridad de GitHub sobre paquetes y dependencias, complementaria al programa CVE.",
+     "alta": "2026-12-19"
     }
    ]
   },
@@ -3088,6 +3111,28 @@
      ],
      "d": "Paquetes falsos con nombres que «alucinan» los asistentes de IA al programar.",
      "alta": "2026-11-26"
+    },
+    {
+     "n": "OWASP Web Security Testing Guide (WSTG)",
+     "u": "https://owasp.org/www-project-web-security-testing-guide/",
+     "t": "guía",
+     "l": "EN",
+     "ud": [
+      "UD2"
+     ],
+     "d": "Guía gratuita que ordena qué comprobar al probar una aplicación web, por categorías. Versión estable 4.2; la 5.0 está en desarrollo.",
+     "alta": "2026-12-19"
+    },
+    {
+     "n": "OWASP API Security Top 10",
+     "u": "https://owasp.org/www-project-api-security/",
+     "t": "marco",
+     "l": "EN",
+     "ud": [
+      "UD2"
+     ],
+     "d": "Lista de los diez riesgos más graves en APIs (edición 2023, la última). La primera, BOLA, es la versión en APIs del IDOR.",
+     "alta": "2026-12-19"
     }
    ]
   },
@@ -3371,6 +3416,28 @@
      ],
      "d": "Juego de espionaje con hacking real sobre máquinas Kali Linux completas en el navegador (Nmap, Metasploit, CyberChef), encadenado con puzles. La misión 1 es gratuita (requiere registro). Plataforma usada en grados de ciberseguridad acreditados por el NCSC; Hacktivity también publica un «IDS rules lab».",
      "alta": "2026-12-13"
+    },
+    {
+     "n": "OWASP WebGoat",
+     "u": "https://github.com/WebGoat/WebGoat",
+     "t": "herramienta",
+     "l": "EN",
+     "ud": [
+      "UD2"
+     ],
+     "d": "Aplicación web deliberadamente vulnerable de OWASP, con lecciones guiadas. Se ejecuta en un contenedor o una máquina propia, nunca expuesta a internet.",
+     "alta": "2026-12-19"
+    },
+    {
+     "n": "OWASP crAPI",
+     "u": "https://github.com/OWASP/crAPI",
+     "t": "herramienta",
+     "l": "EN",
+     "ud": [
+      "UD2"
+     ],
+     "d": "«Completely Ridiculous API»: API deliberadamente vulnerable de OWASP para practicar los fallos de la lista API Security Top 10 (como BOLA) en un entorno propio.",
+     "alta": "2026-12-19"
     }
    ]
   },
@@ -3475,6 +3542,40 @@
      ],
      "d": "Buenas prácticas para quien informa (respetar el alcance, no exigir pago fuera de un programa) y para quien recibe (canal claro, plazos, no amenazar con acciones legales, pedir CVE).",
      "alta": "2026-11-28"
+    },
+    {
+     "n": "Open Bug Bounty",
+     "u": "https://www.openbugbounty.org/",
+     "t": "plataforma",
+     "l": "EN",
+     "ud": [
+      "UD2",
+      "UD5"
+     ],
+     "d": "Plataforma sin ánimo de lucro de divulgación coordinada (norma ISO 29147): solo admite fallos hallados sin pruebas intrusivas, como XSS o CSRF. No acepta, por ejemplo, SQLi que requiera pruebas intrusivas.",
+     "alta": "2026-12-19"
+    },
+    {
+     "n": "Synack Red Team",
+     "u": "https://www.synack.com/red-team/",
+     "t": "plataforma",
+     "l": "EN",
+     "ud": [
+      "UD2"
+     ],
+     "d": "Comunidad cerrada de investigadores con selección previa (comprobación de antecedentes y evaluación de habilidades). No es un punto de partida para principiantes; se cita como referencia.",
+     "alta": "2026-12-19"
+    },
+    {
+     "n": "Pentester Land · writeups",
+     "u": "https://pentester.land/",
+     "t": "web",
+     "l": "EN",
+     "ud": [
+      "UD2"
+     ],
+     "d": "Directorio de informes de bug bounty, divulgación responsable y pruebas de penetración, para leer cómo se redactan.",
+     "alta": "2026-12-19"
     }
    ]
   },
@@ -3690,6 +3791,51 @@
      ],
      "d": "Curso en vídeo gratuito de preparación de Security+ (SY0-701): 121 vídeos (~15 h) en 5 dominios — conceptos, amenazas y mitigaciones, arquitectura, operaciones y gobierno. Buena base amplia de ciberseguridad. Estado dic. 2026: ya existe también la V8 (SY0-801).",
      "alta": "2026-12-09"
+    },
+    {
+     "n": "Cisco Skills for All",
+     "u": "https://skillsforall.com/",
+     "t": "curso",
+     "l": "EN",
+     "ud": [
+      "UD1"
+     ],
+     "d": "Cursos gratuitos de Cisco Networking Academy sobre redes, Linux y ciberseguridad, a tu ritmo y con certificado de finalización.",
+     "alta": "2026-12-19"
+    },
+    {
+     "n": "Linux Journey",
+     "u": "https://linuxjourney.com/",
+     "t": "curso",
+     "l": "EN",
+     "ud": [
+      "UD1"
+     ],
+     "d": "Itinerario interactivo y gratuito para aprender Linux paso a paso, desde la línea de órdenes hasta los permisos y los procesos.",
+     "alta": "2026-12-19"
+    },
+    {
+     "n": "freeCodeCamp",
+     "u": "https://www.freecodecamp.org/",
+     "t": "curso",
+     "l": "EN",
+     "ud": [
+      "UD1"
+     ],
+     "d": "Cursos gratuitos de programación (Python, JavaScript, SQL), útiles como base para entender el código que se analiza.",
+     "alta": "2026-12-19"
+    },
+    {
+     "n": "MDN Web Docs",
+     "u": "https://developer.mozilla.org/",
+     "t": "web",
+     "l": "EN",
+     "ud": [
+      "UD1",
+      "UD2"
+     ],
+     "d": "Documentación de referencia de HTML, CSS, JavaScript y del protocolo HTTP (cookies, cabeceras), la base para entender los fallos web.",
+     "alta": "2026-12-19"
     }
    ]
   },
@@ -3768,6 +3914,61 @@
      "ud": [],
      "d": "Encuentro anual del nodo gallego de ciberseguridad.",
      "alta": "2026-11-26"
+    },
+    {
+     "n": "The Cyber Mentor",
+     "u": "https://www.youtube.com/@TheCyberMentor",
+     "t": "video",
+     "l": "EN",
+     "ud": [
+      "UD2"
+     ],
+     "d": "Canal de Heath Adams (TCM Security): hacking ético, redes y carrera profesional.",
+     "alta": "2026-12-19"
+    },
+    {
+     "n": "John Hammond",
+     "u": "https://www.youtube.com/@_JohnHammond",
+     "t": "video",
+     "l": "EN",
+     "ud": [
+      "UD2"
+     ],
+     "d": "Canal de análisis de malware, retos CTF y noticias de seguridad.",
+     "alta": "2026-12-19"
+    },
+    {
+     "n": "LiveOverflow",
+     "u": "https://www.youtube.com/@LiveOverflow",
+     "t": "video",
+     "l": "EN",
+     "ud": [
+      "UD2"
+     ],
+     "d": "Explicaciones técnicas de vulnerabilidades web y binarias, con ejemplos paso a paso.",
+     "alta": "2026-12-19"
+    },
+    {
+     "n": "IppSec",
+     "u": "https://www.youtube.com/@ippsec",
+     "t": "video",
+     "l": "EN",
+     "ud": [
+      "UD2"
+     ],
+     "d": "Resoluciones comentadas de máquinas de Hack The Box; también hay un buscador de técnicas en ippsec.rocks. Contiene soluciones: verlo después de intentarlo.",
+     "alta": "2026-12-19"
+    },
+    {
+     "n": "STÖK",
+     "u": "https://www.youtube.com/@STOKfredrik",
+     "t": "video",
+     "l": "EN",
+     "ud": [
+      "UD2"
+     ],
+     "d": "Canal sobre bug bounty y reconocimiento, con enfoque práctico.",
+     "alta": "2026-12-19"
     }
    ]
   },
