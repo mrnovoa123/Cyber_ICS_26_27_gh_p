@@ -318,6 +318,17 @@
      "d": "Seis funciones: Gobernar, Identificar, Proteger, Detectar, Responder, Recuperar."
     },
     {
+     "n": "NIST SP 1299 · CSF 2.0 Resource & Overview Guide",
+     "u": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.1299.pdf",
+     "t": "guía",
+     "l": "EN",
+     "ud": [
+      "UD1"
+     ],
+     "d": "Resumen oficial de las seis funciones del CSF 2.0 (feb. 2024), la que sustituye a los apuntes de «cinco funciones».",
+     "alta": "2026-12-19"
+    },
+    {
      "n": "NIST SP 800-61 Rev. 3",
      "u": "https://csrc.nist.gov/pubs/sp/800/61/r3/final",
      "t": "norma",
