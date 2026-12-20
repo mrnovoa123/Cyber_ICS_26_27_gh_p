@@ -45,5 +45,5 @@ Para que un recurso (o un grupo entero) sea **solo de profesorado**, añade `"pr
 (también en la réplica de mrnovoa-dev). La versión lista para pegar en el libro de Moodle está en `moodle/` (los capítulos «Recursos» y «Notas» se regeneran con `python3 moodle/gen_moodle_capitulos.py`).
 
 ## Notas (fundamentos de ciberseguridad)
-Sección «Notas» bajo Recursos: 14 temas con gráficos SVG propios, tablas, glosario y repaso. Fuente: `gen_notas.py` (texto y gráficos) → `notas.json`.
+Sección «Notas» bajo Recursos: 17 temas con gráficos SVG propios, tablas, glosario y repaso. Fuente: `gen_notas.py` (texto y gráficos) → `notas.json`.
 Flujo: `python3 gen_notas.py && python3 sync_notas.py` (profesorado), `python3 build_alumnado.py && python3 sync_notas.py alumnado/index.html` y `python3 sync_notas.py ../ciber_cdm_ic_apuntes/index.html`. Es contenido público.

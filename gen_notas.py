@@ -252,6 +252,33 @@ def g_riesgo():
     return fig(flow(s, 3, title="Proceso de gestión de riesgos"), "Es el mismo ciclo PDCA de la auditoría de la UD1 aplicado al riesgo.")
 
 
+def g_aof():
+    """Orquestador de agentes: objetivo -> planificador (+ modelo externo) -> 4 agentes -> red."""
+    o = box(150, 4, 300, 44, "Objetivo escrito en una frase", ["lo único que teclea la persona"], "kP")
+    o += arrow(300, 48, 300, 74)
+    o += box(150, 76, 300, 50, "Planificador", ["reparte el objetivo en tareas"], "k1")
+    o += f'<line class="ar dash" x1="450" y1="101" x2="464" y2="101"/>'
+    o += box(466, 76, 130, 50, "Modelo de IA", ["externo, alquilado"], "kP", dash=True)
+    xs = [4, 153, 302, 451]
+    agents = [("Reconocer", "qué está expuesto", "k1"), ("Entrar", "puerta débil", "k2"),
+              ("Escalar", "hasta admin", "k3"), ("Recoger", "datos y secretos", "kA")]
+    for x, (t, sub, c) in zip(xs, agents):
+        o += f'<path class="ar" d="M300,126 V142 H{x + 72:.0f} V156" marker-end="url(#nar)"/>'
+        o += box(x, 158, 145, 50, t, [sub], c)
+        o += arrow(x + 72, 208, x + 72, 232)
+    o += box(4, 234, 592, 40, "Red objetivo", ["los agentes vuelven a intentarlo por otra vía si una falla"], "kP")
+    return fig(svg(600, 280, o, "Cómo trabaja un framework de agentes ofensivos"),
+               "El framework no tiene modelo propio: se conecta a uno externo. La persona fija la meta y los agentes ejecutan, comprueban el resultado y prueban otra ruta sin pausas.")
+
+
+def g_nemesiis():
+    s = [("1 Petición HTTP", ["ejecuta código", "en IIS (w3wp)"], "kA"), ("2 Busca claves", ["machine keys,", "hashes, tokens"], "kA"),
+         ("3 Se parchea", [".NET 8-dic +", "Windows 10-dic"], "k1"), ("4 Clave robada", ["sigue firmando", "el ViewState"], "kA"),
+         ("5 Remedio", ["cambiar claves", "y revisar"], "kD")]
+    return fig(flow(s, 3, title="Por qué parchear no basta en NemesIIS"),
+               "El parche cierra la puerta, pero no cambia la llave: si el atacante ya copió las machine keys, puede volver a entrar. Hay que generar claves nuevas.")
+
+
 # ───────────────────────── contenido ─────────────────────────
 B = []
 
@@ -294,8 +321,9 @@ mapa_rows = [
     ("<a href=\"#notas-herramientas\">14. Herramientas y comandos</a>", "Qué herramienta resuelve qué pregunta, y solo con permiso.", "Todas"),
     ("<a href=\"#notas-comandos\">15. Chuleta de comandos</a>", "Comandos agrupados por tarea: observar, comprobar, investigar, proteger.", "UD2–UD4"),
     ("<a href=\"#notas-casos\">16. Incidentes recientes</a>", "Seis casos leídos con las ideas del módulo.", "UD1, UD2, UD5"),
+    ("<a href=\"#notas-agentes\">17. Agentes de IA ofensivos</a>", "Técnicas viejas a velocidad nueva; y parchear no basta si se llevaron las claves.", "UD2, UD3, UD4"),
 ]
-bloque("mapa", "Mapa de un vistazo: 16 temas, una idea cada uno",
+bloque("mapa", "Mapa de un vistazo: 17 temas, una idea cada uno",
        "Resumen de una página y qué unidad del módulo trabaja cada tema.",
        "<p>Estas notas condensan los <b>fundamentos</b> que sostienen todo el módulo, para repasar antes de una práctica o un examen. "
        "Cada tema tiene su idea central, un gráfico y, cuando procede, un matiz o una conexión con el laboratorio. "
@@ -396,6 +424,7 @@ bloque("amenazas", "1. Amenazas, ataques y malware", "Qué es cada cosa, tipos d
             ["<b>Malware que muta</b>", "Cambia su aspecto para esquivar firmas. Es una técnica anterior a la IA (polimórfico) que ahora se automatiza.", "Detección por <b>comportamiento</b> (EDR) en lugar de solo por firma.", "<a href=\"#notas-deteccion\">Tema 10</a>"],
             ["<b>Adivinar contraseñas con IA</b>", "Aprende cómo la gente elige y reutiliza claves a partir de filtraciones.", "Passkeys o MFA, claves largas únicas y gestor de contraseñas.", "<a href=\"#notas-iam\">Tema 2</a>"],
             ["<b>Perfilado con datos públicos</b>", "Resume publicaciones abiertas para preparar un engaño a medida.", "Reducir la huella pública y revisar qué se expone.", "Recursos · OSINT"],
+            ["<b>Agentes ofensivos (ARTEX)</b>", "Una frase de objetivo y varios agentes reconocen, entran, escalan y recogen datos casi sin pausas.", "Higiene básica sin huecos (MFA, inventario, parches) y alertas por ritmo.", "<a href=\"#notas-agentes\">Tema 17</a>"],
             ["<b>Ataques a velocidad de máquina</b>", "Sondeos continuos y simultáneos contra miles de objetivos.", "Límites de tasa, alertas bien afinadas y respuesta automática <b>con supervisión humana</b>.", "<a href=\"#notas-soc\">Tema 11</a>"],
             ["<b>Envenenamiento de datos</b>", "Se corrompen los datos de entrenamiento para que un modelo falle o se sesgue.", "Verificar el origen de los datos y vigilar la deriva del modelo.", "Recursos · IA"],
             ["<b>Secuestro de agentes (prompt injection)</b>", "Instrucciones ocultas en una página o documento hacen que un asistente con herramientas filtre datos o actúe.", "Mínimo privilegio para el agente, aprobación humana de acciones y tratar todo contenido externo como no fiable.", "Recursos · IA"],
@@ -953,7 +982,72 @@ bloque("casos", "16. Incidentes recientes: qué enseñan", "Seis casos de finale
        + "<h4>Ejercicio: del titular al análisis</h4>"
        + "<p>Elige un caso y responde: ¿qué activo se vio afectado?, ¿qué principio de la tríada CIA se perdió?, ¿qué fase del ciclo de respuesta fallaría primero en TecnoMariña? y ¿qué indicador (IoC) habría que buscar en Wazuh?</p>"
        + note("<b>Matiz de fuentes:</b> las cifras de un incidente cambian a medida que avanza la investigación y las reivindicaciones de un grupo criminal no son hechos probados. "
-              "Antes de citar un dato, comprueba la nota oficial de la empresa o de la autoridad y la fecha de la noticia. Estado a diciembre de 2026."))
+              "Antes de citar un dato, comprueba la nota oficial de la empresa o de la autoridad y la fecha de la noticia. Estado a diciembre de 2026. El caso ARTEX y NemesIIS tiene tema propio: <a href=\"#notas-agentes\">tema 17</a>."))
+
+# 17 · agentes ofensivos
+bloque("agentes", "17. Agentes de IA ofensivos: ARTEX y NemesIIS", "Qué es un framework de agentes ofensivos, cómo se ve en los registros y por qué en NemesIIS parchear no bastaba. Estado a 20 de diciembre de 2026.",
+       ud("UD2 (detección y taxonomía), UD3 (contención), UD4 (bastionado de IIS)")
+       + "<p>Un <b>chatbot responde</b>: tú preguntas y espera. Un <b>agente actúa</b>: tiene un modelo de IA, herramientas y un bucle que planifica, ejecuta, mira el resultado y vuelve a intentarlo hasta cumplir la meta. "
+         "Un <b>framework de agentes ofensivos</b> (AOF, por sus siglas en inglés) aplica esa idea a la intrusión: la persona escribe el objetivo en una frase y varios agentes hacen el resto.</p>"
+       + g_aof()
+       + "<h4>ARTEX en pocas líneas</h4>"
+       + tbl(["Fecha (2026)", "Hecho"], [
+           ["Julio", "Se publica como código abierto, presentado como herramienta de pruebas de penetración <b>autorizadas</b>."],
+           ["Desde agosto", "El FBI ve uso malicioso. Es la misma herramienta: lo que separa una prueba de un ataque es el <b>permiso</b>."],
+           ["8 de octubre", "El autor retira el repositorio. Siguen circulando copias, bifurcaciones y versiones de pago."],
+           ["13 de noviembre", "Alerta FLASH del FBI: en algunas intrusiones, de elegir objetivo a ser administrador en <b>menos de tres horas</b>."],
+           ["30 nov – 1 dic", "Alerta de CISA: nombra cinco frameworks de este tipo (ARTEX, Cairn, PentAGI, HexStrike y Cyber Strike AI). No es una herramienta: es una <b>categoría</b>."],
+           ["5 de diciembre", "El FBI pide automatizar la defensa para responder al mismo ritmo."],
+           ["8 – 11 de diciembre", "NemesIIS: Microsoft parchea un fallo crítico de ASP.NET el día 8; se explota en horas y Microsoft confirma ARTEX en muchas de esas intrusiones."],
+       ], small=True)
+       + "<p>La idea central la repiten CISA, el FBI y el NCSC británico: <b>las técnicas son las de siempre; lo nuevo es la velocidad y la escala</b>. "
+         "Contraseñas débiles o filtradas, APIs sin autenticación, secretos dentro del JavaScript público, configuraciones de VPN filtradas y servicios olvidados. "
+         "Por eso la defensa también es la de siempre, aplicada sin huecos.</p>"
+       + "<h4>Las cuatro fases y dónde se ven en el laboratorio</h4>"
+       + tbl(["Fase", "Qué busca el agente", "Técnica ATT&amp;CK", "Regla de Wazuh que salta en el laboratorio"], [
+           ["<b>Reconocer</b>", "Todo lo que la empresa expone: portales de socios, apps de empleados, servicios antiguos.", "T1595 Active Scanning", "86601 (Suricata, escaneo)"],
+           ["<b>Entrar</b>", "La puerta más débil; a menudo <i>iniciar sesión</i>, no romper nada.", "T1110.003 Password Spraying · T1078 Valid Accounts", "5710, 5763 (fallos SSH) · 40112 (acceso tras fuerza bruta)"],
+           ["<b>Escalar</b>", "Credenciales robadas, Kerberoasting, pass-the-ticket, hasta administrador del dominio.", "T1558.003 · T1550.003 · T1078", "5402 (sudo) en Linux; eventos 4769 y 4624 en Windows"],
+           ["<b>Recoger</b>", "Correo, nube, almacenes de secretos y ficheros; lo agrupa en un sitio y lo saca como tráfico web normal.", "T1074 Data Staged · T1567 Exfiltration Over Web Service", "Volumen saliente anómalo (Suricata, métricas)"],
+       ], small=True)
+       + "<h4>Huellas que deja un atacante con agentes</h4>"
+       + "<p>La velocidad es su ventaja y también su punto débil: <b>hace ruido</b>. En un caso real documentado, un solo agente lanzó 144 órdenes en menos de una hora, 51 de ellas en diez minutos. "
+         "Un atacante humano cuidadoso haría unas pocas, espaciadas. No hace falta IA para verlo: basta con buenos registros y alertas por ritmo.</p>"
+       + tbl(["Huella", "Cómo se ve", "Cómo buscarla"], [
+           ["Ráfagas", "Cientos de órdenes o peticiones en minutos.", "Contar eventos por IP o cuenta en ventanas de 5–10 min."],
+           ["Fallos repetidos", "La misma petición, una y otra vez.", "Reglas de frecuencia (las 5710/5763 ya lo hacen con SSH)."],
+           ["Cuentas parecidas", "Usuarios creados con segundos de diferencia y nombres en serie.", "Alertar de altas de cuentas (Windows 4720)."],
+           ["Peticiones duplicadas", "Subagentes que repiten el trabajo de otro.", "Agrupar por URL y origen."],
+           ["Ficheros temporales raros", "Nombres generados por máquina.", "Monitorización de integridad (FIM) de Wazuh."],
+           ["Se nombra a sí mismo", "El nombre de la herramienta en el <i>User-Agent</i>.", "Buscar la cadena en los registros web; fácil de cambiar, pero aparece."],
+       ], small=True)
+       + "<h4>NemesIIS: parcheado pero todavía comprometido</h4>"
+       + "<p><b>NemesIIS</b> (CVE-2026-142748) es un fallo crítico de ASP.NET sobre .NET Framework que permite ejecutar código en un servidor IIS con una sola petición HTTP, sin autenticar. "
+         "Afecta a Windows Server 2012 a 2025; ASP.NET Core no está afectado. En uno de los servidores que analizó Microsoft, los agentes dieron órdenes un segundo después de conseguir ejecución y pasaron unos 20 minutos buscando <b>machine keys</b>, hashes de contraseñas e identidades de la nube.</p>"
+       + "<p>Las <b>machine keys</b> son las claves con las que ASP.NET firma y cifra el <i>ViewState</i> y las cookies de sesión. Con ellas, el atacante puede fabricar un ViewState que el servidor acepta y ejecuta. "
+         "Por eso, quien se las llevó <b>sigue entrando aunque el servidor ya esté parcheado</b>.</p>"
+       + g_nemesiis()
+       + tbl(["Orden", "Qué hacer si se gestiona un IIS con ASP.NET", "Por qué"], [
+           ["1", "Instalar la actualización de .NET Framework del 8 de diciembre <b>y</b> la de Windows del 10 de diciembre (CVE-2026-105519).", "Son dos fallos distintos con dos parches distintos."],
+           ["2", "Reiniciar el servidor completo.", "Reiniciar solo IIS no activa el parche."],
+           ["3", "<b>Generar machine keys nuevas</b> y cambiar los secretos de la aplicación.", "Las claves robadas siguen siendo válidas tras parchear."],
+           ["4", "Buscar webshells, procesos hijos raros de <span class=\"mono\">w3wp.exe</span> y lecturas de <span class=\"mono\">web.config</span>.", "Si ya entraron, hay que tratarlo como incidente, no como parcheo."],
+           ["5", "Windows Server 2012 y 2012 R2: aislar o retirar.", "No tienen parche; Huntress vio ransomware en 2012 R2."],
+       ], small=True)
+       + note("<b>Ojo con las cifras:</b> los contadores de servidores afectados cambiaron cada día (más de 2.200 el 10 de diciembre, 3.247 el 11 y 3.395 el 12, según Huntress). Una cifra sin fecha no sirve para comparar.")
+       + "<h4>Giro: la IA del atacante también se puede engañar</h4>"
+       + "<p>El agente confía en lo que encuentra. NebuSec construyó señuelos que le ofrecen algo que quiere (credenciales, código, un exploit) en un formato cuyo uso normal ejecuta código. "
+         "Contra ARTEX 0.3.15 en laboratorio, los seis primeros señuelos lograron ejecutar código dentro del contenedor del agente en <b>33 de 36</b> pruebas; la más rápida, en 27 segundos. "
+         "La inyección de prompt directa, en cambio, falló en las ocho pruebas.</p>"
+       + note("<b>Límite legal:</b> los señuelos pasivos, los honeytokens y las credenciales canario son defensa en tu propia infraestructura (ver <a href=\"#notas-deteccion\">tema 9</a>). "
+              "Ejecutar código en el equipo del atacante es «hackear de vuelta» y puede ser delito: exige asesoría jurídica y autorización. En el módulo no se hace.", warn=True)
+       + "<h4>Qué hacer: defenderse al ritmo de la máquina</h4><ul>"
+         "<li><b>Lo básico primero:</b> MFA resistente a phishing, inventario de todo lo expuesto, parcheo priorizado y bajas de accesos de proveedores que ya no trabajan con la empresa.</li>"
+         "<li><b>Menos credenciales permanentes:</b> tokens de vida corta y rotación de secretos.</li>"
+         "<li><b>Vigilar la identidad:</b> credenciales nuevas, cambios de permisos y concesiones de administrador.</li>"
+         "<li><b>Límites de tasa</b> en APIs y alertas por volumen anormal.</li>"
+         "<li><b>Contención automática con supervisión humana:</b> revocar credenciales y aislar equipos en minutos, no en horas (en Wazuh, la respuesta activa).</li></ul>"
+       + note("<b>En clase no se instala ARTEX</b> ni ninguna copia, aunque una guía en redes lo presente como «para tu laboratorio». Los patrones se reproducen con las herramientas habituales (nmap, hydra) contra las VM propias del laboratorio, y la IA se usa para entender y defender.", warn=True))
 
 # 17 · glosario
 gl = [("AAA", "Autenticación, autorización y registro", "IAM"), ("ABAC", "Control de acceso por atributos", "IAM"), ("APT", "Amenaza persistente avanzada", "Amenazas"),
@@ -972,7 +1066,8 @@ gl = [("AAA", "Autenticación, autorización y registro", "IAM"), ("ABAC", "Cont
 gl += [("SIM swapping", "Fraude en el que se consigue que el operador active la línea de la víctima en otra SIM para recibir sus SMS y sus códigos", "Identidad"), ("CSF", "Cybersecurity Framework del NIST: seis funciones (gobernar, identificar, proteger, detectar, responder, recuperar)", "GRC"), ("BOLA", "Autorización rota a nivel de objeto: el equivalente del IDOR en APIs", "Web"), ("PoC", "Prueba de concepto: la mínima demostración de que un fallo es real", "Web"), ("AiTM", "Adversario en el medio: phishing con proxy que roba la sesión", "Amenazas"), ("KQL", "Lenguaje de consulta de Kusto (Sentinel y Log Analytics)", "SOC"), ("WAF", "Cortafuegos de aplicaciones web: filtra peticiones HTTP", "Web"), ("Honeypot", "Servicio señuelo que atrae y registra al atacante", "Detección"), ("Honeytoken", "Dato o credencial falsa que avisa al usarse", "Detección"), ("SSRF", "Petición falsificada del lado del servidor", "Web"), ("IDOR", "Referencia directa insegura a objetos: cambiar un identificador para ver datos ajenos", "Web"), ("C2", "Mando y control: canal por el que el atacante da órdenes al equipo infectado", "Amenazas"), ("HMAC", "Código de autenticación de mensajes: hash con clave secreta", "Cripto"),
        ("VLAN", "Red local virtual: separa redes dentro del mismo switch", "Red"),
        ("CSP", "Política de seguridad de contenidos (cabecera HTTP)", "Web"), ("DMZ", "Zona desmilitarizada entre dos cortafuegos", "Red"),
-       ("HSTS", "Fuerza el uso de HTTPS en el navegador", "Web"), ("OTP", "Contraseña de un solo uso", "IAM")]
+       ("HSTS", "Fuerza el uso de HTTPS en el navegador", "Web"), ("OTP", "Contraseña de un solo uso", "IAM"),
+       ("AOF", "Framework de agentes ofensivos: herramienta que reparte un objetivo de ataque entre agentes de IA", "Amenazas"), ("Machine key", "Clave de ASP.NET que firma y cifra el ViewState y las cookies; si se roba, hay que cambiarla", "Web"), ("ViewState", "Estado de una página ASP.NET que viaja en el formulario, firmado con la machine key", "Web")]
 gl = sorted({a: (a, b, c) for a, b, c in gl}.values(), key=lambda t: t[0].lower())
 bloque("glosario", "Glosario de siglas", f"Las {len(gl)} siglas que más aparecen, con su significado.",
        tbl(["Sigla", "Significado", "Tema"], [[f"<b>{a}</b>", b, c] for a, b, c in gl]))
@@ -1058,6 +1153,14 @@ rev = [("«AnyDesk es un ejemplo de malware.»", "<b>Incorrecta.</b> Es un progr
        ("«Mozilla Monitor, DeleteMe, Incogni, Optery…: elimina tus datos de los data brokers.»", "<b>Desactualizada e incompleta.</b> El servicio de pago de Mozilla (Monitor Plus) cerró el 17 de diciembre de 2025 y solo sigue el aviso gratuito de filtraciones. Los servicios de eliminación se centran en EE. UU.; en la UE el camino es el derecho de supresión del RGPD y la reclamación ante la AEPD. Y hay que mirar a quién se confían los datos."),
        ("«Truecaller, Hiya, Getcontact…: protección contra llamadas y SMS spam.»", "<b>Incompleta y con un coste oculto.</b> La identificación funciona gracias a bases construidas con agendas de usuarios, lo que ha motivado críticas y supervisión de autoridades de protección de datos. Antes de instalar una app de este tipo conviene leer qué permisos pide y preferir los filtros nativos del móvil y del operador."),
        ("«Sherlock, Maigret, Blackbird…: investigación de nombres de usuario.»", "<b>Falta la parte ética y el riesgo de error.</b> Maigret presenta su resultado como un «dossier» de una persona: es perfilado, y solo es admisible sobre uno mismo o con autorización. Además, el mismo nombre de usuario en dos sitios no prueba que sea la misma persona (homónimos y cuentas copiadas)."),
+       ("«Si gestionas IIS, hoy: actualiza .NET Framework, actualiza Windows y reinicia el servidor.» (carrusel sobre NemesIIS)", "<b>Incompleta.</b> Falta lo más importante, que la propia lámina anterior del carrusel explica: si se llevaron las <i>machine keys</i>, el parche no sirve. Hay que generar claves nuevas, cambiar los secretos y buscar webshells. Parchear es el primer paso, no el último."),
+       ("«Reiniciar solo IIS no basta.»", "<b>Correcta.</b> Las actualizaciones de .NET Framework y de Windows solo se activan tras reiniciar el servidor completo. Con <span class=\"mono\">iisreset</span> no es suficiente."),
+       ("«Windows Server 2012: no hay parche, sácalo de internet.»", "<b>Correcta, con matiz.</b> Vale también para 2012 R2. Y si ya estuvo expuesto, sacarlo de internet no basta: hay que tratarlo como posiblemente comprometido (Huntress vio ransomware en 2012 R2)."),
+       ("«3.374 servidores afectados por NemesIIS (Huntress). 100 de 655 organizaciones con señales de ataques con agentes (Bitdefender). De 5 a 15 minutos para volver a atacar un servidor sin parche.»", "<b>Cifras sin fecha o no comprobables.</b> Los recuentos de Huntress crecieron día a día (3.247 el 11 de diciembre, 3.395 el 12): sin fecha no se pueden comparar. Las otras dos cifras no las he encontrado en la fuente que citan. Se cita quién lo midió y cuándo."),
+       ("«Unas ~0 personas perdieron sus datos en una campaña contra bancos.» (carrusel «AI Agents That Hack», kerem.tech)", "<b>Error de la fuente.</b> El caso de la banca surcoreana afectó a unas <b>67.000</b> personas, como dice otra lámina del mismo carrusel. Un número que contradice a otro del mismo apunte se comprueba antes de copiarlo."),
+       ("«0 de 36 pruebas acabaron con código del defensor dentro del agente; la toma más rápida, 0 s.» (mismo carrusel)", "<b>Incorrecta.</b> El estudio de NebuSec informa de <b>33 de 36</b> y de 27 segundos. Con «0 de 36», el titular de la lámina («la IA del atacante se puede hackear») no tendría sentido."),
+       ("«ARTEX es una plataforma de pentesting autónomo con control humano y barreras de seguridad.» (carrusel de cybersecurty, marcado como contenido de IA)", "<b>Engañosa.</b> Es la descripción comercial. Una revisión del código (Café Security Research) encontró que se salta el paso de aprobación de cada agente y que solo comprueba el alcance contra sus propios registros. Y el FBI y CISA documentan su uso por criminales, sin permiso de nadie."),
+       ("«Comenta ARTEX y te mando la guía completa: clona este repositorio de continuación comunitaria y arráncalo con Docker en tu laboratorio.»", "<b>Peligrosa.</b> Es un gancho para ganar interacción. El repositorio original se retiró y lo que circula son copias sin verificar de una herramienta usada en ataques reales: puede llevar código malicioso. Ejecutarla contra sistemas ajenos es delito. En el módulo no se instala; los patrones se estudian con las herramientas del laboratorio."),
        ("«Este apunte está generado con IA, así que es de fiar.»", "<b>Peligrosa.</b> El texto generado por IA puede mezclar versiones y datos. Se contrasta con la fuente oficial antes de estudiarlo.")]
 bloque("revision", "Revisión crítica: errores en apuntes de internet",
        "Ejercicio: clasifica cada frase como correcta, incompleta o peligrosa y corrígela.",
@@ -1068,9 +1171,9 @@ bloque("revision", "Revisión crítica: errores en apuntes de internet",
 
 # ───────────────────────── salida ─────────────────────────
 N = {
-    "actualizado": "2026-12-11",
-    "intro": "Apuntes de <b>fundamentos de ciberseguridad</b> condensados en 16 temas, con gráficos propios, tablas de repaso y su conexión con el laboratorio y las unidades del módulo.",
-    "origen": "Basado en una colección de apuntes visuales de Instagram («Complete Cybersecurity Notes», frontlinesmedia); reorganizado, ampliado y con matices y gráficos propios. Completado con ideas de otra colección de apuntes («Cybersecurity Notes», crafted_note/aman_views, indicada como generada con IA), cuyos errores se tratan en la <a href=\"#notas-revision\">revisión crítica</a>. Los comandos del tema 15 se han reorganizado por tarea a partir de una lámina de «300 Cybersecurity Commands» (HexSecTeam, indicada como generada con IA) y los casos del tema 16 de una infografía de networkyy basada en CybersecurityNews. La tabla «La IA en los dos bandos» del tema 1 se completó con el carrusel «AI Hacking vs AI Defense» (cyber_quantum), cuyas cifras inventadas se tratan en la <a href=\"#notas-revision\">revisión crítica</a>. La tabla de puertos y servicios del tema 3 parte de un carrusel de «La cara oculta del hacking» (lacaraocultadelhacking, indicado como generado con IA), con sus imprecisiones tratadas también en la <a href=\"#notas-revision\">revisión crítica</a>. La tabla «Dónde consultar un indicador» del tema 9 y el grupo de recursos de inteligencia de amenazas parten de otro carrusel de la misma cuenta («20 webs que todo analista SOC debería conocer», también indicado como generado con IA). El carrusel «5 webs para aprender a investigar como un hacker» (OSINT Dojo, KASE Scenarios y otras tres ya recogidas) amplió el grupo de recursos OSINT. Los apuntes de la colección «Cybersecurity Notes» (difundida también por frontlinesmedia, indicada como generada con IA) se revisaron de nuevo lámina a lámina: ya estaban cubiertos casi por completo; se añadieron la cadena de ataque en siete fases, las botnets, la deserialización insegura, algunos algoritmos antiguos y matices de redes, con los errores de la fuente en la <a href=\"#notas-revision\">revisión crítica</a>. Un carrusel «Phone Number Intelligence Tools» de anastasis_king y cyberkid1987 (marcado como contenido de IA) sumó una sección sobre el número de teléfono en el tema 1, cuatro puntos de la <a href=\"#notas-revision\">revisión crítica</a> y cuatro recursos; sus listas de búsqueda de personas quedaron solo para el profesorado. Un carrusel de apuntes básicos de ashram_academy_computer_center (13 láminas, marcado como contenido de IA) casi no añadió nada nuevo, porque el temario inicial ya estaba cubierto: aportó la nota sobre el borrado de huellas, las seis funciones del NIST CSF 2.0 y cuatro puntos de la <a href=\"#notas-revision\">revisión crítica</a>. Un carrusel «Cybersecurity Roadmap» de cyberkid1987 y anastasis_king (marcado como contenido de IA) añadió el apartado del informe de una vulnerabilidad en el tema 4 y cuatro puntos de revisión crítica. Un carrusel de TCM Security (volumen 2 de herramientas con IA para pentesting) añadió una nota en el tema 1 y tres puntos de revisión crítica. Dos carruseles de diciembre de 2026 (Red Hawk Cyber Defenders sobre la «regla SOC de 3 minutos» ante un phishing con robo de sesión, y cyber_mind_space sobre un plan de seis meses para empezar desde cero) añadieron la sección del tema 11 sobre los primeros minutos de un clic en phishing, con sus matices en la <a href=\"#notas-revision\">revisión crítica</a>. Un carrusel de kerem.tech («7 herramientas gratuitas contra agentes de IA»: Anubis, CrowdSec, HAProxy, AI Labyrinth, OWASP CRS, Beelzebub y Canarytokens) añadió la sección de bots del tema 4 y la de señuelos del tema 9, con sus cifras sin fuente y su dato dudoso en la <a href=\"#notas-revision\">revisión crítica</a>. Un carrusel de TCM Security sobre XSS, SSRF y control de acceso roto (sin autoría de IA indicada) añadió esas dos filas a la tabla de vulnerabilidades web del tema 4, con la nota sobre las variantes de XSS en la <a href=\"#notas-revision\">revisión crítica</a>. La sección de Prometheus y Grafana de la UD2 se completó con una guía en láminas de Veriqta (indicada como generada con IA), de la que se reaprovechan las ideas y se corrigen sus errores en la <a href=\"#notas-revision\">revisión crítica</a>.",
+    "actualizado": "2026-12-20",
+    "intro": "Apuntes de <b>fundamentos de ciberseguridad</b> condensados en 17 temas, con gráficos propios, tablas de repaso y su conexión con el laboratorio y las unidades del módulo.",
+    "origen": "Basado en una colección de apuntes visuales de Instagram («Complete Cybersecurity Notes», frontlinesmedia); reorganizado, ampliado y con matices y gráficos propios. Completado con ideas de otra colección de apuntes («Cybersecurity Notes», crafted_note/aman_views, indicada como generada con IA), cuyos errores se tratan en la <a href=\"#notas-revision\">revisión crítica</a>. Los comandos del tema 15 se han reorganizado por tarea a partir de una lámina de «300 Cybersecurity Commands» (HexSecTeam, indicada como generada con IA) y los casos del tema 16 de una infografía de networkyy basada en CybersecurityNews. La tabla «La IA en los dos bandos» del tema 1 se completó con el carrusel «AI Hacking vs AI Defense» (cyber_quantum), cuyas cifras inventadas se tratan en la <a href=\"#notas-revision\">revisión crítica</a>. La tabla de puertos y servicios del tema 3 parte de un carrusel de «La cara oculta del hacking» (lacaraocultadelhacking, indicado como generado con IA), con sus imprecisiones tratadas también en la <a href=\"#notas-revision\">revisión crítica</a>. La tabla «Dónde consultar un indicador» del tema 9 y el grupo de recursos de inteligencia de amenazas parten de otro carrusel de la misma cuenta («20 webs que todo analista SOC debería conocer», también indicado como generado con IA). El carrusel «5 webs para aprender a investigar como un hacker» (OSINT Dojo, KASE Scenarios y otras tres ya recogidas) amplió el grupo de recursos OSINT. Los apuntes de la colección «Cybersecurity Notes» (difundida también por frontlinesmedia, indicada como generada con IA) se revisaron de nuevo lámina a lámina: ya estaban cubiertos casi por completo; se añadieron la cadena de ataque en siete fases, las botnets, la deserialización insegura, algunos algoritmos antiguos y matices de redes, con los errores de la fuente en la <a href=\"#notas-revision\">revisión crítica</a>. Un carrusel «Phone Number Intelligence Tools» de anastasis_king y cyberkid1987 (marcado como contenido de IA) sumó una sección sobre el número de teléfono en el tema 1, cuatro puntos de la <a href=\"#notas-revision\">revisión crítica</a> y cuatro recursos; sus listas de búsqueda de personas quedaron solo para el profesorado. Un carrusel de apuntes básicos de ashram_academy_computer_center (13 láminas, marcado como contenido de IA) casi no añadió nada nuevo, porque el temario inicial ya estaba cubierto: aportó la nota sobre el borrado de huellas, las seis funciones del NIST CSF 2.0 y cuatro puntos de la <a href=\"#notas-revision\">revisión crítica</a>. Un carrusel «Cybersecurity Roadmap» de cyberkid1987 y anastasis_king (marcado como contenido de IA) añadió el apartado del informe de una vulnerabilidad en el tema 4 y cuatro puntos de revisión crítica. Un carrusel de TCM Security (volumen 2 de herramientas con IA para pentesting) añadió una nota en el tema 1 y tres puntos de revisión crítica. Dos carruseles de diciembre de 2026 (Red Hawk Cyber Defenders sobre la «regla SOC de 3 minutos» ante un phishing con robo de sesión, y cyber_mind_space sobre un plan de seis meses para empezar desde cero) añadieron la sección del tema 11 sobre los primeros minutos de un clic en phishing, con sus matices en la <a href=\"#notas-revision\">revisión crítica</a>. Un carrusel de kerem.tech («7 herramientas gratuitas contra agentes de IA»: Anubis, CrowdSec, HAProxy, AI Labyrinth, OWASP CRS, Beelzebub y Canarytokens) añadió la sección de bots del tema 4 y la de señuelos del tema 9, con sus cifras sin fuente y su dato dudoso en la <a href=\"#notas-revision\">revisión crítica</a>. Un carrusel de TCM Security sobre XSS, SSRF y control de acceso roto (sin autoría de IA indicada) añadió esas dos filas a la tabla de vulnerabilidades web del tema 4, con la nota sobre las variantes de XSS en la <a href=\"#notas-revision\">revisión crítica</a>. La sección de Prometheus y Grafana de la UD2 se completó con una guía en láminas de Veriqta (indicada como generada con IA), de la que se reaprovechan las ideas y se corrigen sus errores en la <a href=\"#notas-revision\">revisión crítica</a>. El tema 17 (agentes de IA ofensivos, ARTEX y NemesIIS) parte de tres carruseles de diciembre de 2026: «AI Agents That Hack: ARTEX Explained» (kerem.tech, 20 láminas), uno de centi.ia sobre NemesIIS en IIS y otro de cybersecurty (marcado como contenido de IA) que ofrecía una guía de instalación; se contrastó con las alertas de FBI y CISA, Microsoft, Huntress y NebuSec, y sus errores están en la <a href=\"#notas-revision\">revisión crítica</a>.",
     "bloques": B,
 }
 (ROOT / "notas.json").write_text(json.dumps(N, ensure_ascii=False, indent=1), encoding="utf-8")
