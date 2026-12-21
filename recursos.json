@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-19",
+  "actualizado": "2026-12-21",
   "intro": "Catálogo vivo de recursos externos agrupados por temática: organismos, normativa, marcos, herramientas del laboratorio, plataformas de práctica, cursos, certificaciones, vídeos, noticias y empresas. Cada ficha indica el tipo, el idioma y las unidades del módulo con las que encaja. Se amplía a medida que aparecen recursos nuevos (marcados como <b>nuevo</b>). Usa el buscador o los filtros por tipo.",
   "aviso": "Las herramientas ofensivas, los mapas de ataques y las plataformas de hacking se usan solo con fines formativos, en el laboratorio aislado o en plataformas que lo autorizan expresamente. Nunca contra sistemas de terceros.",
   "cats": [
@@ -1591,6 +1591,161 @@
         }
       ],
       "origen": "Incluye el tema de un reel de cyberwithjohann («5 search engines hackers use instead of Google, and what they show about your own network»); selección propia, no la lista del vídeo."
+    },
+    {
+      "id": "verificar",
+      "h": "Verificar perfiles, imágenes y estafas (cuentas falsas, deepfakes, llamadas)",
+      "d": "Para comprobar si una cuenta, una foto, una web o una llamada son lo que dicen. Método en cinco pasos: <b>1)</b> la foto, en dos o tres buscadores inversos; <b>2)</b> la historia de la cuenta (fecha de alta, cambios de nombre, subidas bruscas de seguidores); <b>3)</b> el dominio y la empresa que hay detrás; <b>4)</b> confirmar por otro canal que no haya dado el sospechoso; <b>5)</b> pedir ayuda o denunciar. Ninguna herramienta da un veredicto: una coincidencia es una pista y un detector de IA da una probabilidad. <b>No subas fotos de otras personas, y nunca de menores</b>: muchos servicios guardan lo que se les envía. En España, desde el 17-oct-2026 las llamadas comerciales solo pueden hacerse desde números que empiezan por <b>400</b>; una llamada «del banco» desde un móvil normal es motivo de sospecha.",
+      "origen": "Seleccionado y contrastado a partir del carrusel «Fake Account Detection Tools» (anastasis_king / cyberkid1987, 10 láminas, marcado como contenido de IA), adaptado a España. Comprobado el 21-dic-2026.",
+      "items": [
+        {
+          "n": "Google Lens",
+          "u": "https://lens.google/",
+          "t": "web",
+          "l": "ES",
+          "ud": [
+            "UD1",
+            "UD2"
+          ],
+          "d": "Búsqueda inversa de imágenes: encuentra dónde más aparece una foto de perfil. Si sale en otra cuenta con otro nombre, la cuenta es sospechosa.",
+          "alta": "2026-12-21"
+        },
+        {
+          "n": "TinEye",
+          "u": "https://tineye.com/",
+          "t": "web",
+          "l": "EN",
+          "ud": [
+            "UD1",
+            "UD2"
+          ],
+          "d": "Buscador inverso que ordena los resultados por fecha: sirve para ver cuándo apareció por primera vez una foto reutilizada.",
+          "alta": "2026-12-21"
+        },
+        {
+          "n": "Yandex Imágenes (búsqueda por imagen)",
+          "u": "https://yandex.com/images/",
+          "t": "web",
+          "l": "EN",
+          "ud": [
+            "UD2"
+          ],
+          "d": "Suele encontrar más coincidencias de caras que otros buscadores. Es un servicio ruso: úsalo solo con imágenes de prueba o propias, nunca con fotos de personas reales del entorno.",
+          "alta": "2026-12-21"
+        },
+        {
+          "n": "Forensically",
+          "u": "https://29a.ch/photo-forensics/",
+          "t": "herramienta",
+          "l": "EN",
+          "ud": [
+            "UD3"
+          ],
+          "d": "Análisis de manipulación en el navegador: clonado, nivel de error (ELA), ruido, metadatos y credenciales C2PA. La imagen no sale de tu equipo. Sus resultados se interpretan, no prueban nada por sí solos.",
+          "alta": "2026-12-21"
+        },
+        {
+          "n": "Content Credentials · Verify (C2PA)",
+          "u": "https://contentcredentials.org/verify",
+          "t": "web",
+          "l": "EN",
+          "ud": [
+            "UD3"
+          ],
+          "d": "Lee las credenciales de contenido (estándar C2PA): quién creó o editó un archivo y si se generó con IA. Que no tenga credenciales no demuestra nada: las redes suelen borrarlas al subir la imagen.",
+          "alta": "2026-12-21"
+        },
+        {
+          "n": "Social Blade",
+          "u": "https://socialblade.com/",
+          "t": "web",
+          "l": "EN",
+          "ud": [
+            "UD2"
+          ],
+          "d": "Historial público de seguidores de cuentas de YouTube, Instagram, TikTok o X. Un salto de miles de seguidores en un día suele indicar compra de seguidores.",
+          "alta": "2026-12-21"
+        },
+        {
+          "n": "ICANN Lookup",
+          "u": "https://lookup.icann.org/",
+          "t": "web",
+          "l": "EN",
+          "ud": [
+            "UD1",
+            "UD2"
+          ],
+          "d": "Datos de registro de un dominio (fecha de alta, registrador). Una tienda o un banco con un dominio creado hace días es una alarma; los datos del titular suelen estar ocultos por privacidad.",
+          "alta": "2026-12-21"
+        },
+        {
+          "n": "BORME (Boletín Oficial del Registro Mercantil)",
+          "u": "https://www.boe.es/diario_borme/",
+          "t": "web",
+          "l": "ES",
+          "ud": [
+            "UD1"
+          ],
+          "d": "Comprueba que una empresa española existe: constitución, cargos y cambios de domicilio publicados en el BOE. Gratuito.",
+          "alta": "2026-12-21"
+        },
+        {
+          "n": "OpenCorporates",
+          "u": "https://opencorporates.com/",
+          "t": "web",
+          "l": "EN",
+          "ud": [
+            "UD2"
+          ],
+          "d": "Buscador de empresas de muchos registros mercantiles del mundo; útil cuando la web dice ser de una sociedad extranjera.",
+          "alta": "2026-12-21"
+        },
+        {
+          "n": "GLEIF · buscador de LEI",
+          "u": "https://search.gleif.org/",
+          "t": "web",
+          "l": "EN",
+          "ud": [
+            "UD2"
+          ],
+          "d": "Identificador oficial de entidades que operan en mercados financieros. Si un supuesto «broker» no tiene LEI ni registro en la CNMV, desconfía.",
+          "alta": "2026-12-21"
+        },
+        {
+          "n": "Google Admin Toolbox · Messageheader",
+          "u": "https://toolbox.googleapps.com/apps/messageheader/",
+          "t": "herramienta",
+          "l": "EN",
+          "ud": [
+            "UD1"
+          ],
+          "d": "Pega las cabeceras de un correo y ordena los saltos por los que pasó. Ayuda a ver de dónde vino un correo sospechoso; para la actividad de phishing de la UD1.",
+          "alta": "2026-12-21"
+        },
+        {
+          "n": "MXToolbox · SuperTool",
+          "u": "https://mxtoolbox.com/SuperTool.aspx",
+          "t": "herramienta",
+          "l": "EN",
+          "ud": [
+            "UD1",
+            "UD4"
+          ],
+          "d": "Comprueba los registros SPF, DKIM y DMARC de un dominio y si aparece en listas negras. Sirve para revisar el dominio propio, no para acusar a otro.",
+          "alta": "2026-12-21"
+        },
+        {
+          "n": "Lista Robinson",
+          "u": "https://www.listarobinson.es/",
+          "t": "web",
+          "l": "ES",
+          "ud": [
+            "UD1"
+          ],
+          "d": "Lista gratuita de Adigital para no recibir publicidad de empresas con las que no tienes relación. No frena a los estafadores, que no la respetan.",
+          "alta": "2026-12-21"
+        }
+      ]
     },
     {
       "id": "privacidad",
