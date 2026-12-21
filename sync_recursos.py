@@ -43,6 +43,7 @@ CSS = """
 .stars{color:var(--udc);letter-spacing:1px;white-space:nowrap}
 .rec-hide{display:none!important}
 .rec-profe{border-left-color:var(--attack)!important}
+.recfeat{border-left-color:var(--accent)!important}.recfeat>summary .ab-h{color:var(--accent)}
 .ab-h .cnt{color:var(--muted);font-weight:500;font-size:.8em;margin-left:4px}
 """
 
@@ -59,11 +60,13 @@ ENGINE_FN = r"""function recursosSection(){var R=D.recursos,s=el('section','unit
  var tipos={};R.cats.forEach(function(c){c.items.forEach(function(it){tipos[it.t]=(tipos[it.t]||0)+1;});});
  var total=R.cats.reduce(function(a,c){return a+c.items.length;},0);
  var chips='<button type="button" class="rcf on" data-f="">Todos</button>'+Object.keys(TL).filter(function(k){return tipos[k];}).map(function(k){return '<button type="button" class="rcf" data-f="'+k+'">'+TL[k]+' <span class="cnt">'+tipos[k]+'</span></button>';}).join('');
+ var feat=[];R.cats.forEach(function(c){c.items.forEach(function(it){if(it.dest)feat.push(it);});});
+ var featBlock=feat.length?'<details class="ampblk recfeat" id="recursos-start" open><summary><span class="ab-h">Empieza por aqu\u00ed <span class="cnt">'+feat.length+'</span></span><span class="chev">'+ICON.chev+'</span></summary><div class="ab-body"><p class="rc-cd">Una selecci\u00f3n corta de imprescindibles para arrancar, elegida para este m\u00f3dulo. El cat\u00e1logo completo, por temas, est\u00e1 debajo; usa el buscador para lo dem\u00e1s.</p><div class="rcgrid">'+feat.map(function(it){return card(it).replace("rec-it","rec-feat");}).join('')+'</div></div></details>':'';
  var blocks=R.cats.map(function(c){var body=(c.d?'<p class="rc-cd">'+c.d+'</p>':'')+(c.origen?'<p class="rc-or">'+esc(c.origen)+'</p>':'')+(c.html||'')+(c.tabla?tabla(c):(c.items.length?'<div class="rcgrid">'+c.items.map(card).join('')+'</div>':''));
   return '<details class="ampblk'+(c.profe?' rec-profe':'')+'" id="recursos-'+c.id+'"><summary><span class="ab-h">'+c.h+' <span class="cnt">'+c.items.length+'</span></span><span class="chev">'+ICON.chev+'</span></summary><div class="ab-body">'+body+'</div></details>';}).join('');
  s.innerHTML='<div class="uhead"><div class="sec-head"><span class="tag" style="background:var(--defend)">REC</span><h2>Recursos de ciberseguridad</h2></div><p class="lead">'+R.intro+'</p><p class="sec-meta amp-src"><b>'+total+' recursos</b> en '+R.cats.length+' grupos · actualizado '+R.actualizado.split('-').reverse().join('/')+'</p>'
   +'<div class="recctl"><input id="recQ" type="search" placeholder="Buscar: wazuh, forense, gratis, UD3…" aria-label="Buscar recursos"><span class="rec-cnt" id="recCnt"></span><button type="button" class="ampall" data-act="open">Abrir todo</button><button type="button" class="ampall" data-act="close">Cerrar todo</button></div>'
-  +'<div class="rcfs">'+chips+'</div><p class="rec-warn">'+R.aviso+'</p></div>'+blocks;
+  +'<div class="rcfs">'+chips+'</div><p class="rec-warn">'+R.aviso+'</p></div>'+featBlock+blocks;
  var f='';function run(){var qq=(s.querySelector('#recQ').value||'').trim().toLowerCase(),n=0;
   s.querySelectorAll('.rec-it').forEach(function(e){var ok=(!f||e.getAttribute('data-t')===f)&&(!qq||e.getAttribute('data-q').indexOf(qq)>-1);e.classList.toggle('rec-hide',!ok);if(ok)n++;});
   s.querySelectorAll('details.ampblk').forEach(function(d){var v=d.querySelectorAll('.rec-it:not(.rec-hide)').length;d.classList.toggle('rec-hide',(qq||f)&&!v);if(qq||f)d.open=v>0;});
