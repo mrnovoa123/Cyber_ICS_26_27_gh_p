@@ -240,5 +240,8 @@ assert "Proxmox" not in out, "queda Proxmox en alumnado"
 assert "solo profesorado)" not in json.dumps(D.get("recursos", {}), ensure_ascii=False), "quedan recursos de profesorado"
 
 DST.write_text(out, encoding="utf-8")
+# copia pública de los recursos: es la que va al repo de alumnado (nunca el recursos.json de este repo)
+(DST.parent / "recursos.json").write_text(
+    json.dumps(D["recursos"], ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 print(f"alumnado/index.html generado · {n} ramas de profesorado eliminadas · "
       f"{len(out)//1024} KB (profesorado: {len(s)//1024} KB)")
