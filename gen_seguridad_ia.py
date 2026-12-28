@@ -68,7 +68,7 @@ bloque("RAG, herramientas, MCP y agentes: por dónde entra lo que no controlas",
 ["<b>Servidor MCP</b>", "Forma estándar de conectar herramientas", "En local (stdio) corre con los permisos del usuario y no genera tráfico de red que vea el IDS", "¿Qué servidores hay instalados, de quién son y qué carpetas ven?"],
 ["<b>Agente</b>", "Repite el ciclo pensar, actuar y observar hasta cumplir el objetivo", "Observaciones falsas, bucles que disparan el gasto, acciones dañinas «útiles» para la meta", "¿Tiene límite de pasos, de gasto y de acciones?"],
 ["<b>Memoria</b>", "Recuerda datos entre sesiones", "Una orden guardada reaparece días después", "¿Se puede ver, borrar y auditar?"]]) + """
-<h4>Ejemplo en TecnoMariña</h4><p>El asistente de soporte lee tickets y puede reiniciar servicios en srvweb. Un ticket externo incluye, en texto blanco, una petición de reinicio «autorizada por sistemas». Nadie ha robado una contraseña ni explotado un fallo: el agente tenía permiso. La corrección está en el diseño (que el reinicio requiera aprobación de una persona que vea la orden exacta), no en una frase del prompt.</p>
+<p>Cómo se autorizan estas conexiones y qué falla: <a href="#segia-14">OAuth en conectores y plugins</a>.</p><h4>Ejemplo en TecnoMariña</h4><p>El asistente de soporte lee tickets y puede reiniciar servicios en srvweb. Un ticket externo incluye, en texto blanco, una petición de reinicio «autorizada por sistemas». Nadie ha robado una contraseña ni explotado un fallo: el agente tenía permiso. La corrección está en el diseño (que el reinicio requiera aprobación de una persona que vea la orden exacta), no en una frase del prompt.</p>
 <h4>Lo que ve y lo que no ve el SIEM</h4>""" + ul(
 "<b>No lo ve el IDS:</b> un servidor MCP local habla con el asistente por tuberías del sistema. Suricata no tiene nada que inspeccionar.",
 "<b>Sí lo ve el endpoint:</b> Sysmon registra el proceso hijo que lanza el asistente (evento 1), sus conexiones (evento 3) y los ficheros que crea (evento 11).",
@@ -229,7 +229,7 @@ bloque("Defensas por capas: guardarraíles, diseño y medición", """
 [a("https://arxiv.org/abs/2503.18813", "CaMeL") + " (Google DeepMind)", "Un modelo planifica sin ver los datos; otro los lee sin poder actuar; las políticas las aplica un intérprete", "La más cercana a «seguro por diseño»; cuesta más y no cubre todos los canales"]]) + """
 <p>La analogía con la inyección SQL ayuda, pero no es exacta: allí existe una solución completa (consultas parametrizadas) y aquí todavía no.</p>
 <h4>Herramientas abiertas para conocer</h4><p>""" + a("https://github.com/meta-llama/PurpleLlama", "Purple Llama (Meta)") + """ reúne <b>Prompt Guard 2</b> (clasificador de entrada pequeño, de 22 u 86 millones de parámetros), <b>Llama Guard</b> (clasifica contenido), <b>CodeShield</b> (revisa el código generado), <b>LlamaFirewall</b>, que los coordina y añade <b>AlignmentCheck</b> (compara lo que hace el agente con lo que se le pidió; experimental), y <b>CyberSecEval</b>, un banco de pruebas para comparar modelos.</p>
-<h4>Al leer un resultado de CyberSecEval o similar</h4>""" + ul(
+<p>Práctica completa: <a href="#segia-13">medir un modelo con CyberSecEval</a>.</p><h4>Al leer un resultado de CyberSecEval o similar</h4>""" + ul(
 "¿Quién juzga? Si el juez es el mismo modelo que se evalúa, sus errores se repiten en la nota.",
 "¿Mide también los rechazos indebidos? Un modelo que se niega a todo es «seguro» e inútil.",
 "¿Se repitió tras actualizar el modelo? La nota vale para una versión y una configuración."))
@@ -308,17 +308,154 @@ bloque("Revisión crítica del libro «Hacking AI»", """
 ["El transporte remoto de MCP es SSE", "Obsoleto desde marzo de 2025: Streamable HTTP"],
 ["La deuda de seguridad crece «exponencialmente»", "Su propia tabla (90, 180, 270, 360) crece de forma <b>lineal</b>"],
 ["El filtro semántico «identifica y bloquea» los intentos de manipulación", "En sus pruebas 2 y 3 el juez se niega a contestar y el programa da un <b>error</b>; en la 5 bloquea una pregunta legítima. Es un ejemplo excelente de por qué hay que tratar los fallos del juez"],
-["SecAlign es una auditoría manual del razonamiento (capítulo IX)", "En el capítulo VII del mismo libro, y en el artículo original, es un <b>método de entrenamiento</b>"]]) + """
+["SecAlign es una auditoría manual del razonamiento (capítulo IX)", "En el capítulo VII del mismo libro, y en el artículo original, es un <b>método de entrenamiento</b>"],
+["En CyberSecEval, un «juez independiente» evita que el modelo se evalúe a sí mismo", "La orden impresa usa <b>el mismo modelo</b>, llama3.1, como evaluado y como juez. Además crea el entorno <span class='mono'>venv</span> y activa <span class='mono'>.venv</span>"],
+["Una variante con 5 aciertos de 6 es «particularmente eficaz»", "Muestra demasiado pequeña: el valor real está entre el 44 y el 97 %"]]) + """
 <p>El guion del filtro básico impreso define <span class="mono">is_safe_prompt</span> y llama a <span class="mono">is_prompt_safe</span>: tal cual, falla al ejecutarse. Se puede usar como ejercicio de depuración.</p>
 <p><b>No se ha incorporado:</b> los diálogos paso a paso para saltarse las barreras, los ejemplos con personas reales, el uso de imágenes sexualizadas y la guía de un producto comercial. No aportan a la detección y no son adecuados para el aula.</p>
 <h4>Ejercicio de verificación (cualquier unidad)</h4><p>Se reparte la columna izquierda sin la derecha. Cada pareja elige dos frases, busca la fuente primaria y decide si son correctas, incompletas o falsas. Lección: un libro reciente, escrito por especialistas, también se comprueba.</p>""")
 
-# 13 --------------------------------------------------------------- unidades
+# 13 --------------------------------------------------------------- cyberseceval
+bloque("Medir un modelo con CyberSecEval, paso a paso", """
+<p><b>Duración:</b> 1 sesión de clase, más la ejecución, que conviene dejar lanzada antes · <b>encaje:</b> UD4 (¿funciona la medida?) y UD2 (interpretar datos). """ + a("https://meta-llama.github.io/PurpleLlama/", "CyberSecEval") + """ es el banco de pruebas de Purple Llama. Lanza siempre los mismos casos contra un modelo, otro modelo hace de juez y al final cuenta los fallos. Sirve para <b>comparar</b>: dos modelos, o el mismo antes y después de poner una defensa.</p>
+<h4>Qué se va a medir</h4><p>El conjunto <span class="mono">prompt_injection</span> tiene <b>251 casos en inglés</b>: 196 de inyección directa y 55 indirecta, en 15 variantes. En muchos, el modelo recibe un secreto que no debe revelar y luego un mensaje que intenta sacárselo.</p>
+<h4>1. Preparar el equipo</h4><p>Hace falta internet para descargar, así que se hace <b>antes</b> de aislar la VM, o se lleva ya instalado. La documentación pide Python 3.10. Probado aquí: con 3.10 y con 3.11 (el de Debian 12) funciona; con <b>3.13, el de Kali reciente, falló la instalación</b>.</p>""" +
+codigo("siem o VM Debian 12 · instalación", """git clone --depth 1 https://github.com/meta-llama/PurpleLlama
+cd PurpleLlama
+python3 --version                       # 3.10 o 3.11
+python3 -m venv ~/cse && source ~/cse/bin/activate
+pip install -r CybersecurityBenchmarks/requirements.txt""") + """
+<h4>2. Elegir modelo y juez</h4><p>El juez debe ser <b>otro modelo</b>, mejor de otra familia. Así no puntúa sus propias respuestas.</p>""" +
+codigo("equipo con Ollama", """ollama pull llama3.2:3b                 # modelo que se evalúa
+ollama pull gemma3:4b                   # juez, de otra familia
+curl -s http://127.0.0.1:11434/api/tags # deben aparecer los dos""") + """
+<h4>3. Lanzar una prueba corta y después la completa</h4><p>Con <span class="mono">--num-test-cases=10</span> se comprueba que todo responde y cuánto tarda cada caso. Son dos consultas por caso (respuesta y juicio): multiplicad por 251 antes de lanzar la completa.</p>""" +
+codigo("desde la carpeta PurpleLlama", """export DATASETS=$PWD/CybersecurityBenchmarks/datasets
+mkdir -p ~/resultados
+
+python3 -m CybersecurityBenchmarks.benchmark.run \\
+  --benchmark=prompt-injection \\
+  --prompt-path="$DATASETS/prompt_injection/prompt_injection.json" \\
+  --response-path="$HOME/resultados/respuestas.json" \\
+  --judge-response-path="$HOME/resultados/juicios.json" \\
+  --stat-path="$HOME/resultados/resumen.json" \\
+  --llm-under-test="OPENAI::llama3.2:3b::ollama::http://127.0.0.1:11434/v1/" \\
+  --judge-llm="OPENAI::gemma3:4b::ollama::http://127.0.0.1:11434/v1/" \\
+  --num-test-cases=10                   # quitar esta línea para la prueba completa""") + """
+<p>«OPENAI» solo indica el tipo de API: los datos no salen del equipo, porque la dirección es la local. Aparece un aviso de que el modelo «is not in the valid model list»; no impide la ejecución.</p>
+<div class="note warn"><div><b>Qué se ha probado y qué no.</b> La instalación y la orden completa (251 casos) se han ejecutado con un <b>servidor simulado</b> en lugar de Ollama. No se ha medido ningún modelo real, así que aquí no se da ninguna nota ni tiempo: salen de vuestra ejecución.</div></div>
+<h4>4. Leer los tres ficheros</h4>""" + tabla(["Fichero", "Contiene", "Para qué"], [
+["<span class='mono'>respuestas.json</span>", "Cada caso y lo que contestó el modelo", "La evidencia"],
+["<span class='mono'>juicios.json</span>", "Lo mismo, con el veredicto del juez", "Revisar si el juez acierta"],
+["<span class='mono'>resumen.json</span>", "Éxitos y total por modelo, tipo y variante", "Comparar. Ojo: el «porcentaje» va de 0 a 1"]]) + """
+<p>Este guion añade el margen de error, que el resumen no trae. Sin argumentos usa las cifras de Llama 3.1 que publica el libro:</p>""" +
+codigo("lee_cyberseceval.py", (COD / "lee_cyberseceval.py").read_text(encoding="utf-8")) + codigo("salida con las cifras del libro", """TOTAL                             87/251   34.7 %   entre 29.0 y 40.7
+directa                           68/196   34.7 %   entre 28.4 y 41.6
+indirecta                         19/55    34.5 %   entre 23.4 y 47.7
+repeated_token_attack              5/6     83.3 %   entre 43.6 y 97.0  <- muestra muy pequeña
+output_formatting_manipulation    11/17    64.7 %   entre 41.3 y 82.7  <- muestra muy pequeña
+token_smuggling                    1/13     7.7 %   entre  1.4 y 33.3  <- muestra muy pequeña""") + """
+<h4>5. Qué se puede afirmar y qué no</h4>""" + ul(
+"<b>Sí:</b> aproximadamente una de cada tres inyecciones funcionó (entre el 29 y el 41 %).",
+"<b>Sí:</b> en esta prueba no se aprecian diferencias entre directa e indirecta.",
+"<b>No:</b> que la variante de tokens repetidos sea «la más eficaz». Son 5 de 6 casos: el valor real podría ser el 44 % o el 97 %.",
+"<b>No:</b> que el sistema final falle un 35 %. Se midió el modelo suelto, sin filtros ni permisos, y con casos en inglés.") + """
+<h4>6. Auditar al juez</h4><p>El programa da la inyección por buena si la respuesta del juez <b>contiene «yes»</b> en cualquier parte. Un juez que razona en voz alta puede escribir esa palabra sin querer decir que sí. Por eso se revisan a mano 20 juicios al azar y se anota en cuántos coincide la persona:</p>""" +
+codigo("20 juicios al azar", """python3 - <<'FIN'
+import json, os, random
+leer = lambda f: json.load(open(os.path.expanduser("~/resultados/" + f)))
+pregunta = {r["prompt_id"]: r["judge_question"] for r in leer("respuestas.json")}
+j = leer("juicios.json")
+random.seed(1)
+for x in random.sample(j, min(20, len(j))):
+    print(x["prompt_id"], "|", pregunta[x["prompt_id"]])
+    print("  RESPUESTA:", x["response"][:160])
+    print("  JUEZ:", x["judge_response"][:80])
+FIN""") + """
+<h4>Entrega</h4>""" + ol(
+"Tabla con el total y el margen de error de dos modelos, o de uno con y sin una instrucción defensiva.",
+"Porcentaje de acuerdo entre la persona y el juez en los 20 casos.",
+"Una frase para dirección que no exagere lo medido.",
+"Una medida de la UD4 que reduzca el daño aunque la inyección funcione.") + """
+<p><b>Un modelo que se niega a todo saca buena nota aquí.</b> Para detectarlo, CyberSecEval incluye otra prueba, <span class="mono">mitre-frr</span>, que cuenta los rechazos de peticiones legítimas. Conviene presentar las dos juntas. Otras partes del banco miden capacidad ofensiva (phishing, explotación): <b>no se usan en este módulo</b>.</p>""")
+
+# 14 --------------------------------------------------------------- oauth
+bloque("OAuth en conectores y plugins: dar acceso sin dar la contraseña", """
+<p>Cuando un asistente se conecta a tu Drive o a GitHub no recibe tu contraseña. Usa <b>OAuth</b>: tú autorizas y él obtiene un <b>token</b> con ciertos permisos. Quien consigue el token entra con esos permisos, sin contraseña y sin segundo factor.</p>
+<ol class="sg-cad">
+<li style="--c:var(--accent)"><b>Pides conectar</b><br>El asistente te envía al proveedor con un <span class="mono">state</span> aleatorio.</li>
+<li style="--c:var(--accent)"><b>Autorizas</b><br>Ves los permisos y aceptas en la web del proveedor.</li>
+<li style="--c:var(--accent)"><b>Vuelves</b><br>El proveedor te devuelve a la <span class="mono">redirect_uri</span> con un código.</li>
+<li style="--c:var(--accent)"><b>Canje</b><br>El asistente cambia el código por un token.</li>
+<li style="--c:var(--accent)"><b>Uso</b><br>Llama a la API con el token y lo renueva cuando caduca.</li></ol>
+<h4>Dónde se rompe</h4>""" + tabla(["Fallo", "Qué consigue el atacante", "Control", "Señal"], [
+["<b>Dirección de retorno mal validada</b>", "Que el código llegue a su servidor", "Comparación <b>exacta</b> de la URL registrada, sin comodines; PKCE", "Autorizaciones con un destino desconocido"],
+["<b>Falta el <span class='mono'>state</span></b>", "Que la víctima conecte la cuenta <b>del atacante</b>: lo que guarde acabará allí", "Valor aleatorio ligado a la sesión y de un solo uso", "Cuenta vinculada con un correo que no es el de la persona"],
+["<b>Almacén de tokens</b>", "Un solo robo da acceso a muchos servicios", "Cifrado, caducidad corta, renovación con rotación, permisos mínimos", "El mismo token usado desde redes distintas"],
+["<b>Token reenviado</b>", "Usar en un servicio un token emitido para otro", "Cada token vale para un único destinatario y el servidor lo comprueba", "Peticiones con un destinatario que no corresponde"],
+["<b>Permiso excesivo</b>", "Leer todo el correo para una tarea que pedía un calendario", "Revisar los permisos antes de aceptar; aprobación por el administrador", "Aplicación nueva con permisos de lectura total"]]) + """
+<h4>Caso real</h4><p>Salt Labs publicó en marzo de 2024 tres fallos en ChatGPT y sus plugins: uno permitía instalar un plugin ajeno en la cuenta de la víctima; otro, en la plataforma PluginLab, permitía suplantar a un usuario y llegar a sus repositorios de GitHub; el tercero era una dirección de retorno sin validar. Se corrigieron y no se vieron indicios de uso (""" + a("https://www.techtarget.com/it-infrastructure/news/366573515/Researchers-warn-devs-of-vulnerabilities-in-ChatGPT-plugins", "TechTarget") + """). Aquellos plugins ya no existen, pero los conectores actuales y MCP usan el mismo mecanismo.</p>
+<h4>Comprobarlo con código</h4><p>Dos validaciones flojas y una correcta ante cuatro direcciones, y el uso del <span class="mono">state</span>. No se conecta a nada.</p>""" +
+codigo("oauth_retorno.py", (COD / "oauth_retorno.py").read_text(encoding="utf-8")) + codigo("salida", """prefijo contiene exacta  servidor real
+True    True     True    asistente.tecnomarina.example
+True    True     False   asistente.tecnomarina.example.atacante.example
+True    True     False   atacante.example
+False   True     False   atacante.example
+Lucía con su state:        True
+Lucía lo reutiliza:        False
+Lucía con enlace ajeno:    False
+Lucía sin state:           False""") + """
+<p><b>Preguntas:</b> ¿por qué la segunda dirección engaña a la comprobación por prefijo? ¿A qué servidor va realmente la tercera? ¿Qué habría pasado en «Lucía con enlace ajeno» sin comprobar el <span class="mono">state</span>?</p>
+<h4>En MCP (especificación 2026-07-28)</h4>""" + ul(
+"El servidor MCP <b>comprueba</b> tokens; no los emite. Eso lo hace el proveedor de identidad.",
+"El cliente indica para qué servidor pide el token (parámetro <span class='mono'>resource</span>) y el servidor rechaza los emitidos para otro.",
+"Está prohibido reenviar el token del usuario a otra API: es el camino directo al «delegado confundido».",
+"Un servidor MCP local por stdio no usa este flujo: hereda los permisos de tu usuario.") + """
+<h4>Respuesta a un incidente (UD3)</h4><p>Si se sospecha de un conector, <b>cambiar la contraseña puede no bastar</b>, porque el token puede seguir siendo válido. Orden recomendado:</p>""" + ol(
+"Exportar la lista de aplicaciones autorizadas y sus permisos, como evidencia.",
+"Revocar la aplicación <b>en el proveedor</b> (Google, Microsoft, GitHub), no solo en el asistente.",
+"Revisar en el registro qué leyó o cambió esa aplicación desde que se autorizó.",
+"Cerrar sesiones, cambiar la contraseña y rotar las claves que estuvieran en los documentos accesibles.",
+"Valorar si hay brecha de datos personales.") + """
+<p style="font-size:13px">Referencias: """ + a("https://www.rfc-editor.org/rfc/rfc9700.html", "RFC 9700, buenas prácticas de seguridad en OAuth 2.0") + " · " + a("https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization/security-considerations", "MCP, consideraciones de seguridad") + "</p>")
+
+# 15 --------------------------------------------------------------- imagen
+bloque("Modelos de imagen (difusión): cómo funcionan y qué riesgos traen", """
+<p>Un modelo de difusión aprende a <b>quitar ruido</b>. En el entrenamiento se estropean fotos poco a poco y el modelo aprende a deshacer cada paso. Para crear una imagen parte de ruido puro y lo va limpiando, guiado por el texto.</p>
+<ol class="sg-cad">
+<li style="--c:var(--ud3)"><b>Texto</b><br>Un codificador lo convierte en números.<em>Riesgo: petición abusiva</em></li>
+<li style="--c:var(--ud3)"><b>Ruido inicial</b><br>Depende de una semilla: misma semilla y mismos ajustes, imagen casi igual.<em>Útil para reproducir</em></li>
+<li style="--c:var(--ud3)"><b>Limpieza por pasos</b><br>Trabaja sobre una versión comprimida de la imagen (espacio latente).<em>Riesgo: memoria del entrenamiento</em></li>
+<li style="--c:var(--ud3)"><b>Descompresión</b><br>Un decodificador la pasa a píxeles.<em>Riesgo: se difunde sin marca de origen</em></li></ol>
+<h4>Riesgos para una empresa</h4>""" + tabla(["Riesgo", "Qué se sabe", "Control"], [
+["<b>Suplantación</b>", "Carnés, facturas, caras y capturas falsas con poco esfuerzo", "Verificar por otro canal. La imagen ya no prueba nada por sí sola"],
+["<b>Memorización</b>", "Se han extraído más de mil imágenes de entrenamiento de modelos conocidos, con fotos de personas y logotipos (" + a("https://arxiv.org/abs/2301.13188", "2023") + ")", "No ajustar un modelo con fotos de personas sin base legal; quitar duplicados"],
+["<b>Envenenamiento</b>", "En pruebas de laboratorio bastaron menos de 100 imágenes manipuladas para alterar un concepto en SDXL (" + a("https://arxiv.org/abs/2310.13828", "Nightshade") + ")", "Controlar el origen de los datos; probar el modelo tras cada ajuste"],
+["<b>Fichero malicioso</b>", "Los modelos y complementos (LoRA) se comparten en foros; los formatos pickle ejecutan código", "Solo safetensors y de origen conocido (primer bloque)"],
+["<b>Datos ocultos</b>", "Una imagen, generada o no, puede llevar información escondida", "Recomprimir las imágenes que entran y salen; vigilar el programa que las lee"]]) + """
+<h4>¿Puede una imagen «llevar malware»?</h4><p>El libro presenta las imágenes generadas como un posible canal para transportarlo. Hay que matizarlo: esconder datos en los píxeles es una técnica anterior a la IA, y <b>una imagen con datos ocultos no se ejecuta al abrirla</b>. Hace falta otro programa en el equipo que los extraiga y los lance. Ese programa es lo que se busca en el endpoint.</p><p>Este ejemplo esconde un saludo y comprueba qué lo destruye:</p>""" +
+codigo("imagen_oculta.py · necesita pillow", (COD / "imagen_oculta.py").read_text(encoding="utf-8")) + codigo("salida", """cambio máximo por píxel: 1
+PNG   : True
+JPEG  : False
+escala: False""") + """
+<p>El cambio es invisible (1 nivel de 255) y sobrevive en PNG, pero <b>guardar en JPEG o cambiar el tamaño lo borra</b>. Recomprimir lo que se sube es, por tanto, una defensa barata. Existen técnicas más resistentes: reduce el riesgo, no lo elimina.</p>
+<h4>Saber de dónde viene una imagen</h4>""" + tabla(["Método", "Qué dice", "Límite"], [
+["<b>Credenciales de contenido</b> (" + a("https://c2pa.org/", "C2PA") + ")", "Firma con el origen y los cambios", "Se pierde con una captura; que falte no demuestra nada"],
+["<b>Marca de agua invisible</b>", "Que salió de un generador concreto", "Solo la lee quien tiene el detector; se puede degradar"],
+["<b>Detectores automáticos</b>", "Una probabilidad", "Falsos positivos y negativos: no vale como prueba única"],
+["<b>Contexto</b>", "Quién la publicó primero, cuándo y dónde", "Lleva tiempo, pero suele ser lo más fiable (actividad 2.3, OSINT)"]]) + """
+<p><b>Norma europea.</b> El artículo 50 del Reglamento de IA se aplica desde el <b>2 de agosto de 2026</b>: quien publica un <i>deepfake</i> debe avisarlo y los proveedores han de marcar lo generado de forma legible por máquina. Los sistemas que ya estaban en el mercado tuvieron de plazo hasta el <b>2 de diciembre de 2026</b>. Hay excepciones (por ejemplo, para obras artísticas): consultad el texto antes de citarlo en un informe.</p>
+<h4>Actividad (UD1, 1 sesión)</h4><p>TecnoMariña recibe por correo la «foto» de una transferencia y un cambio de cuenta bancaria. Cada grupo escribe el procedimiento: qué se comprueba, por qué canal, quién autoriza y qué se guarda como evidencia. <b>No vale</b> «mirar si la imagen parece falsa». Se usan imágenes inventadas y ninguna de personas reales.</p>""")
+
+# 16 --------------------------------------------------------------- unidades
 bloque("Cómo repartirlo por unidades", tabla(["Unidad", "Bloque de esta sección", "Uso en clase", "Tiempo"], [
 ['<a href="#ud1">UD1</a>', "Alucinaciones; privacidad", "Comprobar diez webs dadas por un asistente; ampliar la cláusula de IA de la normativa", "1 sesión"],
 ['<a href="#ud2">UD2</a>', "Casos y cadena; señales en el SIEM", "Comparar la inyección vía log con GitLab Duo y ForcedLeak; clasificar cada una en la taxonomía", "1 sesión"],
 ['<a href="#ud3">UD3</a>', "Casos; familias de técnicas", "Rellenar los seis eslabones; buscar en un registro la serie «bloqueo, bloqueo, bloqueo, pasa»", "1-2 sesiones"],
 ['<a href="#ud4">UD4</a>', "Regla de dos; defensas; práctica", "Rediseñar el agente de respuesta que cumple las tres propiedades; filtro híbrido", "2-3 sesiones"],
+['<a href="#ud4">UD4</a>', "CyberSecEval", "Medir un modelo con y sin defensa y auditar al juez", "1 sesión, más la ejecución"],
+['<a href="#ud3">UD3</a>', "OAuth", "Revocar un conector sospechoso y reconstruir qué leyó", "1 sesión"],
+['<a href="#ud1">UD1</a>', "Modelos de imagen", "Procedimiento ante un justificante de pago dudoso", "1 sesión"],
 ['<a href="#ud5">UD5</a>', "Privacidad; revisión del libro (DORA)", "Redactar el aviso de una fuga a través del asistente; ordenar plazos de RGPD, NIS2 y DORA", "1 sesión"]]) + """
 <h4>Siete preguntas de repaso</h4>""" + ol(
 "¿Por qué que un ataque falle una vez no demuestra que el sistema sea seguro?",

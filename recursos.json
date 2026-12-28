@@ -3702,6 +3702,44 @@
           "profe": true,
           "d": "Regla de diseño: un agente sin supervisión cumple como mucho dos de tres propiedades de riesgo.",
           "alta": "2026-12-28"
+        },
+        {
+          "n": "CyberSecEval · documentación",
+          "u": "https://meta-llama.github.io/PurpleLlama/",
+          "t": "herramienta",
+          "l": "EN",
+          "ud": [
+            "UD2",
+            "UD4"
+          ],
+          "profe": true,
+          "d": "Banco de pruebas de seguridad para modelos. Guía de uso propia en Ampliación · Seguridad de los sistemas de IA.",
+          "alta": "2026-12-28"
+        },
+        {
+          "n": "RFC 9700 · Seguridad en OAuth 2.0",
+          "u": "https://www.rfc-editor.org/rfc/rfc9700.html",
+          "t": "marco",
+          "l": "EN",
+          "ud": [
+            "UD3",
+            "UD4"
+          ],
+          "profe": true,
+          "d": "Buenas prácticas vigentes: dirección de retorno exacta, PKCE y tokens limitados.",
+          "alta": "2026-12-28"
+        },
+        {
+          "n": "C2PA · Credenciales de contenido",
+          "u": "https://c2pa.org/",
+          "t": "marco",
+          "l": "EN",
+          "ud": [
+            "UD1"
+          ],
+          "profe": true,
+          "d": "Estándar abierto para firmar el origen y los cambios de imágenes y vídeos.",
+          "alta": "2026-12-28"
         }
       ]
     },
