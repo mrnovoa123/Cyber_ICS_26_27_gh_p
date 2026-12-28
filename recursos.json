@@ -3662,7 +3662,6 @@
             "UD1",
             "UD4"
           ],
-          "profe": true,
           "d": "Diez riesgos de los agentes de IA, ASI01 a ASI10. Publicado en diciembre de 2025.",
           "alta": "2026-12-28"
         },
@@ -3674,7 +3673,6 @@
           "ud": [
             "UD1"
           ],
-          "profe": true,
           "d": "Riesgos del aprendizaje automático clásico (clasificadores, detectores). Edición de 2023, en borrador.",
           "alta": "2026-12-28"
         },
@@ -3687,7 +3685,6 @@
             "UD2",
             "UD4"
           ],
-          "profe": true,
           "d": "Puntuación de gravedad para fallos en agentes, junto a CVSS v4.0. Comprobar la versión vigente.",
           "alta": "2026-12-28"
         },
@@ -3699,7 +3696,6 @@
           "ud": [
             "UD4"
           ],
-          "profe": true,
           "d": "Guardarraíles abiertos (Prompt Guard, Llama Guard, CodeShield, LlamaFirewall) y el banco de pruebas CyberSecEval.",
           "alta": "2026-12-28"
         },
@@ -3711,7 +3707,6 @@
           "ud": [
             "UD4"
           ],
-          "profe": true,
           "d": "Regla de diseño: un agente sin supervisión cumple como mucho dos de tres propiedades de riesgo.",
           "alta": "2026-12-28"
         },
@@ -3724,7 +3719,6 @@
             "UD2",
             "UD4"
           ],
-          "profe": true,
           "d": "Banco de pruebas de seguridad para modelos. Guía de uso propia en Ampliación · Seguridad de los sistemas de IA.",
           "alta": "2026-12-28"
         },
@@ -3737,7 +3731,6 @@
             "UD3",
             "UD4"
           ],
-          "profe": true,
           "d": "Buenas prácticas vigentes: dirección de retorno exacta, PKCE y tokens limitados.",
           "alta": "2026-12-28"
         },
@@ -3749,7 +3742,6 @@
           "ud": [
             "UD1"
           ],
-          "profe": true,
           "d": "Estándar abierto para firmar el origen y los cambios de imágenes y vídeos.",
           "alta": "2026-12-28"
         }
@@ -3765,10 +3757,9 @@
     },
     {
       "id": "blog-lado-mal",
-      "h": "Reseña: el blog de Chema Alonso, «Un informático en el lado del mal» (solo profesorado)",
-      "profe": true,
+      "h": "Reseña: el blog de Chema Alonso, «Un informático en el lado del mal»",
       "d": "Qué aporta el blog, cómo leerlo y qué entradas sobre seguridad de la IA encajan en el módulo.",
-      "html": "<p><b>Qué es.</b> El blog personal de Chema Alonso, en español y con publicación muy frecuente. En 2026 dedica buena parte de las entradas a la seguridad de la IA: resume artículos científicos y pruebas de concepto, con capturas y enlaces al original.</p>\n<p><b>Por qué interesa.</b> Es una forma rápida de enterarse en español de un ataque nuevo y de llegar al artículo que lo describe. Varias entradas tratan los mismos casos que el libro «Hacking IA», así que sirve para actualizarlo.</p>\n<p><b>Cómo leerlo.</b> Es una fuente <b>secundaria y de opinión</b>, con titulares llamativos y promoción de sus libros y de productos cercanos al autor. Para clase: leer la entrada, abrir la fuente original y citar esa.</p>\n<h4>Entrada destacada: Akvan, un gusano con la IA repartida (27/12/2026)</h4>\n<p>Explica un trabajo de investigación que divide un modelo de lenguaje entre muchos dispositivos infectados de poca potencia. Así desaparecen los puntos débiles de los gusanos con IA anteriores: el servidor central y la necesidad de equipos potentes.</p>\n<div class=\"tbl-wrap\"><table><thead><tr><th>Lo que cuenta la entrada</th><th>Lo que dice el artículo original</th></tr></thead><tbody>\n<tr><td>Multiplicar por diez los infectados llevaría unos 30 segundos</td><td>El artículo lo afirma, pero no encontramos la medición que lo respalda en la parte consultada</td></tr>\n<tr><td>Es un prototipo, no un gusano suelto en internet</td><td>Correcto: laboratorio aislado, casi todo en contenedores; el montaje físico tenía once dispositivos</td></tr>\n<tr><td>Dificulta la defensa al no haber un objetivo que bloquear</td><td>Los autores lo argumentan y proponen líneas de defensa <b>sin probar</b></td></tr></tbody></table></div>\n<p><b>Uso en clase (UD3 y UD4, una sesión):</b> una pareja lee la entrada y otra el resumen del artículo. Juntas separan lo medido, lo simulado y lo supuesto, y proponen tres medidas de segmentación para los dispositivos IoT de TecnoMariña. El análisis está en <a href=\"#segia-7\">Inyección indirecta y gusanos con IA</a>. No se reproduce el ataque.</p>",
+      "html": "<p><b>Qué es.</b> El blog personal de Chema Alonso, en español y con publicación muy frecuente. En 2026 dedica buena parte de las entradas a la seguridad de la IA: resume artículos científicos y pruebas de concepto, con capturas y enlaces al original.</p>\n<p><b>Por qué interesa.</b> Es una forma rápida de enterarse en español de un ataque nuevo y de llegar al artículo que lo describe. Varias entradas tratan los mismos casos que el libro «Hacking IA», así que sirve para actualizarlo.</p>\n<p><b>Cómo leerlo.</b> Es una fuente <b>secundaria y de opinión</b>, con titulares llamativos y promoción de sus libros y de productos cercanos al autor. Para clase: leer la entrada, abrir la fuente original y citar esa.</p>\n<h4>Entrada destacada: Akvan, un gusano con la IA repartida (27/12/2026)</h4>\n<p>Explica un trabajo de investigación que divide un modelo de lenguaje entre muchos dispositivos infectados de poca potencia. Así desaparecen los puntos débiles de los gusanos con IA anteriores: el servidor central y la necesidad de equipos potentes.</p>\n<div class=\"tbl-wrap\"><table><thead><tr><th>Lo que cuenta la entrada</th><th>Lo que dice el artículo original</th></tr></thead><tbody>\n<tr><td>Multiplicar por diez los infectados llevaría unos 30 segundos</td><td>El artículo lo afirma, pero no encontramos la medición que lo respalda en la parte consultada</td></tr>\n<tr><td>Es un prototipo, no un gusano suelto en internet</td><td>Correcto: laboratorio aislado, casi todo en contenedores; el montaje físico tenía once dispositivos</td></tr>\n<tr><td>Dificulta la defensa al no haber un objetivo que bloquear</td><td>Los autores lo argumentan y proponen líneas de defensa <b>sin probar</b></td></tr></tbody></table></div>\n<!--p--><p><b>Uso en clase (UD3 y UD4, una sesión):</b> una pareja lee la entrada y otra el resumen del artículo. Juntas separan lo medido, lo simulado y lo supuesto, y proponen tres medidas de segmentación para los dispositivos IoT de TecnoMariña. El análisis está en <a href=\"#segia-7\">Inyección indirecta y gusanos con IA</a>. No se reproduce el ataque.</p><!--/p--><!--a <p>El análisis está en <a href=\"#segia-7\">Inyección indirecta y gusanos con IA</a>. No se reproduce el ataque.</p> a-->",
       "items": [
         {
           "n": "Un informático en el lado del mal (portada)",

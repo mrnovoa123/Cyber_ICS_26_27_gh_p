@@ -14,6 +14,7 @@ La sección es pública: build_alumnado.py la conserva en la versión de alumnad
 """
 import json, sys
 from pathlib import Path
+from solo_profe import para_alumnado
 
 ROOT = Path(__file__).resolve().parent
 target = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "index.html"
@@ -98,6 +99,9 @@ def publico(R):
         c["items"] = [it for it in c["items"] if not it.get("profe")]
         if c["items"] or c.get("html"):
             cats.append(c)
+    for c in cats:              # los enlaces a #segia-N se renumeran en build_alumnado.py; aquí solo se limpian marcas
+        if c.get("html"):
+            c["html"] = para_alumnado(c["html"])
     R["cats"] = cats
     return R
 

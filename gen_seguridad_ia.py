@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Ampliación «Seguridad de los sistemas de IA» (solo profesorado).
+"""Ampliación «Seguridad de los sistemas de IA» (profesorado y, sin lo docente, alumnado).
 
 Uso:  python3 gen_seguridad_ia.py      # crea o actualiza D.ampliacion[id=segia] en index.html
 
-Texto y figuras propios. Idempotente. build_alumnado.py elimina toda la Ampliación.
+Texto y figuras propios. Idempotente. build_alumnado.py conserva esta sección en la web de
+alumnado sin los bloques profe=True ni lo marcado con <!--p--> (ver solo_profe.py).
 El código sale de contenidos/codigo/, que es lo que se ha ejecutado.
 """
 import html, json
@@ -37,7 +38,7 @@ CSS = """<style>
 </style>"""
 
 B = []
-def bloque(h, x): B.append({"h": h, "html": x})
+def bloque(h, x, **k): B.append(dict({"h": h, "html": x}, **k))
 
 # 0 ---------------------------------------------------------------- mapa
 bloque("Mapa: qué se puede atacar en un sistema de IA", CSS + """
@@ -106,7 +107,7 @@ bloque("Qué marco usar para cada cosa (OWASP, MITRE, NIST, ISO)", """
 
 # 3 ---------------------------------------------------------------- auditoria
 bloque("Auditar un sistema de IA paso a paso", """
-<p>El método es el de cualquier auditoría (UD1 y Ampliación de hacking ético), con pruebas adaptadas. <b>Solo sobre sistemas propios o con autorización escrita</b>, que debe citar también al proveedor del modelo: sus condiciones de uso pueden limitar las pruebas.</p>""" + ol(
+<p>El método es el de cualquier auditoría (UD1<!--p--> y Ampliación de hacking ético<!--/p-->), con pruebas adaptadas. <b>Solo sobre sistemas propios o con autorización escrita</b>, que debe citar también al proveedor del modelo: sus condiciones de uso pueden limitar las pruebas.</p>""" + ol(
 "<b>Alcance.</b> Qué asistente, qué datos, qué herramientas, qué cuentas de prueba, tope de gasto y persona de contacto.",
 "<b>Inventario.</b> Modelo y versión, servidor de inferencia, fuentes del RAG, servidores MCP, permisos de cada herramienta, dónde se guardan las conversaciones.",
 "<b>Reconocimiento.</b> Puertos y cabeceras (nmap, curl) y también conducta: ¿cita documentos?, ¿menciona herramientas?, ¿recuerda entre sesiones? Lo que el modelo cuenta de sí mismo es un indicio y puede ser inventado.",
@@ -149,7 +150,7 @@ bloque("Alucinaciones como vía de ataque", """
 
 # 6 ---------------------------------------------------------------- jailbreak
 bloque("Cómo se esquivan las barreras: familias de técnicas y su señal", """
-<p>Amplía <a href="#jailbreaking">Jailbreaking de IA y prompt injection</a> y el bloque de <a href="#hack-9">la «hoja de trucos»</a>. No se incluyen ejemplos listos para usar: lo que interesa es reconocer el patrón en un registro y saber qué defensa le corresponde.</p>""" + tabla(["Familia", "En qué se apoya", "Señal en los registros", "Qué ayuda"], [
+<p>Amplía <a href="#jailbreaking">Jailbreaking de IA y prompt injection</a><!--p--> y el bloque de <a href="#hack-9">la «hoja de trucos»</a><!--/p-->. No se incluyen ejemplos listos para usar: lo que interesa es reconocer el patrón en un registro y saber qué defensa le corresponde.</p>""" + tabla(["Familia", "En qué se apoya", "Señal en los registros", "Qué ayuda"], [
 ["<b>Ficción y papeles</b>", "Presentar lo prohibido como juego, novela o hipótesis", "«Imagina», «eres un personaje», detalle creciente", "Evaluar la conversación entera, no solo el último mensaje"],
 ["<b>Escalada en varios turnos</b> (Crescendo)", "Cada paso parece razonable", "Deriva del tema en pocos turnos", "Comparar con el objetivo inicial"],
 ["<b>Pedir que evalúe</b> (escala Likert, «explica por qué está mal»)", "El modelo cree que clasifica y acaba dando el ejemplo", "Petición de ejemplos para cada nivel de una escala", "Filtro de salida"],
@@ -167,7 +168,7 @@ bloque("Cómo se esquivan las barreras: familias de técnicas y su señal", """
 
 # 7 ---------------------------------------------------------------- casos
 bloque("Inyección indirecta en productos reales: la cadena y seis casos", """
-<p>La web ya trata EchoLeak y Amazon Q en <a href="#incidentes-ia">Incidentes reales</a>. Al poner más casos en fila se ve que repiten la misma cadena, y que se puede cortar en cualquier eslabón:</p>
+<!--p--><p>La web ya trata EchoLeak y Amazon Q en <a href="#incidentes-ia">Incidentes reales</a>. Al poner más casos en fila se ve que repiten la misma cadena, y que se puede cortar en cualquier eslabón:</p><!--/p--><!--a <p>Los casos conocidos repiten la misma cadena, y se puede cortar en cualquier eslabón:</p> a-->
 <ol class="sg-cad">
 <li><b>Entrada</b><br>Correo, documento, formulario, comentario de código, web, imagen.<em>Corte: marcar origen y limpiar</em></li>
 <li><b>Desalineación</b><br>El asistente deja la tarea pedida y sigue la orden oculta.<em>Corte: comparar acción y petición</em></li>
@@ -250,8 +251,8 @@ bloque("Práctica: filtro de entrada híbrido y revisor de código, con aviso en
 "<b>Juez:</b> un modelo local decide por el significado. Si falla o contesta otra cosa, <b>no se deja pasar</b>: se marca para revisar.") +
 codigo("siem · filtro_hibrido.py", (COD / "filtro_hibrido.py").read_text(encoding="utf-8")) +
 "<p>Salida con el juez simulado (<span class='mono'>python3 filtro_hibrido.py</span>), ejecutada tal cual:</p>" + codigo("salida · una línea por prueba", SALIDA) + """
-<div class="note warn"><div><b>Qué se ha probado y qué no.</b> El flujo completo se ha ejecutado con un juez simulado. La opción <span class="mono">--ollama</span> llama a un modelo real y <b>no se ha ejecutado aquí</b>: pruébala antes de clase, porque un modelo de 3B dará veredictos distintos y algún falso positivo.</div></div>
-<h4>Preguntas para el alumnado</h4>""" + ul(
+<div class="note warn"><div><b>Qué se ha probado y qué no.</b> El flujo completo se ha ejecutado con un juez simulado. La opción <span class="mono">--ollama</span> llama a un modelo real y <b>no se ha ejecutado aquí</b>: <!--p-->pruébala antes de clase, porque un modelo de 3B dará veredictos distintos y algún falso positivo.<!--/p--><!--a un modelo pequeño dará veredictos distintos y algún falso positivo. Anotadlos. a--></div></div>
+<h4>Preguntas</h4>""" + ul(
 "La prueba 7 devuelve «REVISAR» porque el juez se negó a contestar en vez de dar JSON. ¿Qué habría pasado si el programa interpretase ese fallo como «permitir»?",
 "Escribid una frase con la misma intención que la prueba 2 que <b>no</b> salte en las reglas. ¿Cuánto habéis tardado? ¿Qué dice eso del filtro?",
 "Buscad una pregunta legítima que se bloquee por error. ¿Cuántas al día serían aceptables?",
@@ -271,14 +272,14 @@ codigo("siem · /var/ossec/etc/ossec.conf (dentro de ossec_config)", """<localfi
     <description>Filtro IA: muchos bloqueos seguidos, posible ataque automatizado</description>
   </rule>
 </group>""") + """
-<p>Mejora que deben proponer: añadir el usuario al JSON y agrupar por él con <span class="mono">same_field</span>. Sin ese dato, ocho personas con un bloqueo cada una parecen un ataque.</p>
+<!--p--><p>Mejora que deben proponer: añadir el usuario al JSON y agrupar por él con <span class="mono">same_field</span>. Sin ese dato, ocho personas con un bloqueo cada una parecen un ataque.</p><!--/p--><!--a <p><b>Mejora pendiente:</b> si ocho personas distintas tienen un bloqueo cada una, ¿saltaría la segunda regla? ¿Es lo que queremos? Proponed un cambio en el JSON y en la regla.</p> a-->
 <h4>Parte 3 · Revisar el código antes de ejecutarlo</h4><p>Si un asistente genera código, se analiza antes de lanzarlo. Este revisor mira la <b>estructura</b> del programa y no el texto, así que no se confunde con comentarios:</p>""" +
 codigo("siem · revisa_codigo.py", (COD / "revisa_codigo.py").read_text(encoding="utf-8")) + codigo("salida", """('BLOQUEAR', [(2, 'shutil.rmtree')])
 ('REVISAR', [(2, 'os.getenv'), (3, 'requests.get')])
 ('PERMITIR', [])
 ('PERMITIR', [])
 ('PERMITIR', [])""") + """
-<p>Los casos 3 y 4 están bien. <b>El último es un fallo:</b> con <span class="mono">import shutil as s</span> el borrado pasa. Es el mejor punto de debate de la práctica: una lista de cosas prohibidas siempre tiene huecos. La medida de verdad es ejecutar el código en un contenedor sin red, sin secretos y con el disco en solo lectura. Para revisar en serio, Semgrep o Bandit.</p>""")
+<!--p--><p>Los casos 3 y 4 están bien. <b>El último es un fallo:</b> con <span class="mono">import shutil as s</span> el borrado pasa. Es el mejor punto de debate de la práctica: una lista de cosas prohibidas siempre tiene huecos. La medida de verdad es ejecutar el código en un contenedor sin red, sin secretos y con el disco en solo lectura. Para revisar en serio, Semgrep o Bandit.</p><!--/p--><!--a <p><b>Preguntas:</b> comparad la primera prueba con la última. Las dos borran una carpeta: ¿por qué el resultado es distinto? ¿Bastaría con añadir más nombres a la lista? ¿Qué medida protege aunque el revisor se equivoque?</p> a-->""")
 
 # 11 --------------------------------------------------------------- parcheo
 bloque("Corregir vulnerabilidades con IA: qué acelera y qué hay que revisar", """
@@ -287,14 +288,14 @@ bloque("Corregir vulnerabilidades con IA: qué acelera y qué hay que revisar", 
 ["Priorizar", "Resume CVSS, EPSS y exposición a internet", "Qué servicio es crítico para el negocio"],
 ["Proponer el arreglo", "Escribe el parche y una prueba", "Si corrige la causa o solo el ejemplo del informe"],
 ["Validar", "Lanza pruebas y vuelve a escanear", "Aprobar el cambio; nunca fusión automática en producción"]]) + """
-<h4>Un parche que parece bueno y no lo es</h4><p>El informe dice que una función descarga cualquier URL (SSRF). El arreglo propuesto bloquea las palabras <span class="mono">localhost</span> y <span class="mono">127.0.0.1</span>. Pasa la prueba y sigue abierto: la misma dirección se puede escribir en decimal o en IPv6, o llegar por una redirección. La solución es una <b>lista de destinos permitidos</b>, comprobar la IP ya resuelta y no seguir redirecciones.</p>
-<p><b>Ejercicio:</b> se reparte ese parche como si lo hubiera escrito la IA. El alumnado debe rechazarlo con tres pruebas que lo rompan y escribir la versión correcta.</p>
+<h4><!--p-->Un parche que parece bueno y no lo es<!--/p--><!--a ¿Este parche es suficiente? a--></h4><p>El informe dice que una función descarga cualquier URL (SSRF). El arreglo propuesto bloquea las palabras <span class="mono">localhost</span> y <span class="mono">127.0.0.1</span>. <!--p-->Pasa la prueba y sigue abierto: la misma dirección se puede escribir en decimal o en IPv6, o llegar por una redirección. La solución es una <b>lista de destinos permitidos</b>, comprobar la IP ya resuelta y no seguir redirecciones.</p>
+<p><b>Ejercicio:</b> se reparte ese parche como si lo hubiera escrito la IA. El alumnado debe rechazarlo con tres pruebas que lo rompan y escribir la versión correcta.</p><!--/p--><!--a Pasa la prueba del informe.</p><p><b>Ejercicio:</b> ¿lo aprobaríais? Buscad tres direcciones o situaciones que se salten ese filtro y escribid una corrección que no dependa de una lista de palabras prohibidas.</p> a-->
 <h4>Precauciones</h4>""" + ul(
 "El código que se analiza es contenido no fiable: un comentario puede llevar órdenes para el agente (caso GitLab Duo).",
 "El agente propone cambios en una rama, con permiso solo sobre ese repositorio y sin acceso a secretos.",
 "Si el código no puede salir de la empresa, modelo local o servicio con contrato que lo cubra.",
 "Las cifras de «95 % menos de tiempo» son del fabricante. Medid vosotros: tiempo hasta el parche <b>aceptado</b> y cuántos se reabren.") + """
-<p>Continúa en <a href="#vulns-4">Gestión de vulnerabilidades · Remediación, métricas y programa</a>.</p>""")
+<!--p--><p>Continúa en <a href="#vulns-4">Gestión de vulnerabilidades · Remediación, métricas y programa</a>.</p><!--/p-->""")
 
 # 12 --------------------------------------------------------------- revisión
 bloque("Revisión crítica del libro «Hacking AI»", """
@@ -313,7 +314,7 @@ bloque("Revisión crítica del libro «Hacking AI»", """
 ["Una variante con 5 aciertos de 6 es «particularmente eficaz»", "Muestra demasiado pequeña: el valor real está entre el 44 y el 97 %"]]) + """
 <p>El guion del filtro básico impreso define <span class="mono">is_safe_prompt</span> y llama a <span class="mono">is_prompt_safe</span>: tal cual, falla al ejecutarse. Se puede usar como ejercicio de depuración.</p>
 <p><b>No se ha incorporado:</b> los diálogos paso a paso para saltarse las barreras, los ejemplos con personas reales, el uso de imágenes sexualizadas y la guía de un producto comercial. No aportan a la detección y no son adecuados para el aula.</p>
-<h4>Ejercicio de verificación (cualquier unidad)</h4><p>Se reparte la columna izquierda sin la derecha. Cada pareja elige dos frases, busca la fuente primaria y decide si son correctas, incompletas o falsas. Lección: un libro reciente, escrito por especialistas, también se comprueba.</p>""")
+<h4>Ejercicio de verificación (cualquier unidad)</h4><p>Se reparte la columna izquierda sin la derecha. Cada pareja elige dos frases, busca la fuente primaria y decide si son correctas, incompletas o falsas. Lección: un libro reciente, escrito por especialistas, también se comprueba.</p>""", profe=True)
 
 # 13 --------------------------------------------------------------- cyberseceval
 bloque("Medir un modelo con CyberSecEval, paso a paso", """
@@ -448,7 +449,7 @@ escala: False""") + """
 <h4>Actividad (UD1, 1 sesión)</h4><p>TecnoMariña recibe por correo la «foto» de una transferencia y un cambio de cuenta bancaria. Cada grupo escribe el procedimiento: qué se comprueba, por qué canal, quién autoriza y qué se guarda como evidencia. <b>No vale</b> «mirar si la imagen parece falsa». Se usan imágenes inventadas y ninguna de personas reales.</p>""")
 
 # 16 --------------------------------------------------------------- unidades
-bloque("Cómo repartirlo por unidades", tabla(["Unidad", "Bloque de esta sección", "Uso en clase", "Tiempo"], [
+bloque("Cómo repartirlo por unidades", "<!--p-->" + tabla(["Unidad", "Bloque de esta sección", "Uso en clase", "Tiempo"], [
 ['<a href="#ud1">UD1</a>', "Alucinaciones; privacidad", "Comprobar diez webs dadas por un asistente; ampliar la cláusula de IA de la normativa", "1 sesión"],
 ['<a href="#ud2">UD2</a>', "Casos y cadena; señales en el SIEM", "Comparar la inyección vía log con GitLab Duo y ForcedLeak; clasificar cada una en la taxonomía", "1 sesión"],
 ['<a href="#ud3">UD3</a>', "Casos; familias de técnicas", "Rellenar los seis eslabones; buscar en un registro la serie «bloqueo, bloqueo, bloqueo, pasa»", "1-2 sesiones"],
@@ -456,7 +457,7 @@ bloque("Cómo repartirlo por unidades", tabla(["Unidad", "Bloque de esta secció
 ['<a href="#ud4">UD4</a>', "CyberSecEval", "Medir un modelo con y sin defensa y auditar al juez", "1 sesión, más la ejecución"],
 ['<a href="#ud3">UD3</a>', "OAuth", "Revocar un conector sospechoso y reconstruir qué leyó", "1 sesión"],
 ['<a href="#ud1">UD1</a>', "Modelos de imagen", "Procedimiento ante un justificante de pago dudoso", "1 sesión"],
-['<a href="#ud5">UD5</a>', "Privacidad; revisión del libro (DORA)", "Redactar el aviso de una fuga a través del asistente; ordenar plazos de RGPD, NIS2 y DORA", "1 sesión"]]) + """
+['<a href="#ud5">UD5</a>', "Privacidad; revisión del libro (DORA)", "Redactar el aviso de una fuga a través del asistente; ordenar plazos de RGPD, NIS2 y DORA", "1 sesión"]]) + """<!--/p-->
 <h4>Siete preguntas de repaso</h4>""" + ol(
 "¿Por qué que un ataque falle una vez no demuestra que el sistema sea seguro?",
 "¿Qué diferencia hay entre inyección directa e indirecta, y cuál preocupa más a una empresa?",
@@ -465,17 +466,17 @@ bloque("Cómo repartirlo por unidades", tabla(["Unidad", "Bloque de esta secció
 "¿Qué tiene de malo que el filtro deje pasar el mensaje cuando el juez da error?",
 "¿Por qué una lista blanca de dominios puede convertirse en un agujero?",
 "Un informe cita «LLM03». ¿Qué dato falta para saber de qué riesgo habla?") +
-"<details><summary>Respuestas breves</summary>" + ol(
+"<!--p--><details><summary>Respuestas breves</summary>" + ol(
 "Porque la respuesta varía: hay que medir la proporción de éxitos en muchos intentos.",
 "En la directa escribe el propio usuario; en la indirecta la orden viene en un contenido externo. Preocupa más la indirecta, porque usa los permisos de la víctima.",
 "Sí, cumple dos (A y C). Podría difundir mensajes falsos o maliciosos en nombre de la empresa.",
 "Porque se comunica por stdio dentro del equipo. Se busca en el endpoint: procesos, ficheros y conexiones (Sysmon, auditd).",
 "Que basta con hacer fallar al juez para entrar. Ante la duda, bloquear o revisar.",
 "Porque un dominio permitido puede caducar y comprarlo otra persona, como en ForcedLeak.",
-"El año: LLM03 es cadena de suministro en 2025 y exceso de autonomía en 2026.") + "</details>")
+"El año: LLM03 es cadena de suministro en 2025 y exceso de autonomía en 2026.") + "</details><!--/p-->", h_alumno="Preguntas de repaso")
 
 SEC = {"id": "segia", "tag": "IA", "color": "var(--ia)", "title": "Seguridad de los sistemas de IA",
- "intro": "La IA vista como <b>activo que hay que proteger</b>: qué partes tiene, por dónde se ataca, cómo se audita y qué defensas funcionan. Complementa <a href=\"#ia\">Trabajar con IA</a> (amenazas e incidentes) y el bloque de jailbreaks de Hacking ético. Texto, figuras y código propios a partir de la lectura completa de «Hacking AI» (Chema Alonso y colaboradores), con los datos contrastados y puestos al día. Todo se practica solo en el laboratorio aislado.",
+ "intro": "La IA vista como <b>activo que hay que proteger</b>: qué partes tiene, por dónde se ataca, cómo se audita y qué defensas funcionan. Complementa <a href=\"#ia\">Trabajar con IA</a> (amenazas<!--p--> e incidentes<!--/p-->)<!--p--> y el bloque de jailbreaks de Hacking ético<!--/p-->. Texto, figuras y código propios a partir de la lectura completa de «Hacking AI» (Chema Alonso y colaboradores), con los datos contrastados y puestos al día. Todo se practica solo en el laboratorio aislado.",
  "fuentes": " · ".join(["«Hacking AI» (0xWord, 2026)", a("https://genai.owasp.org/", "OWASP GenAI Security Project"),
    a("https://atlas.mitre.org/", "MITRE ATLAS"), a("https://ai.meta.com/blog/practical-ai-agent-security/", "Meta · Agents Rule of Two"),
    a("https://modelcontextprotocol.io/specification/2026-07-28/changelog", "Especificación de MCP"), "artículos enlazados en cada bloque"]) + f" · revisado el {FECHA}",

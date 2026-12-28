@@ -7,6 +7,7 @@ Se edita SOLO index.html; después se ejecuta este script. La versión de alumna
 no solo oculta lo docente: lo ELIMINA del fichero (no queda en el código fuente).
 
 Qué se elimina:
+- Ampliación: todo, salvo «Seguridad de los sistemas de IA» sin sus partes docentes.
 - Datos: soluciones (sols), prácticas de aula de Moodle (prac), resumen operativo
   (resumen), «claves» de los resúmenes por unidad, correcciones (fixes) y notas
   docentes (q) de las actividades, y el desarrollo detallado de las unidades no publicadas
@@ -18,6 +19,7 @@ Qué se elimina:
 """
 import json, re, sys
 from pathlib import Path
+from solo_profe import para_alumnado, segia_alumnado
 
 ROOT = Path(__file__).resolve().parent
 SRC, DST = ROOT / "index.html", ROOT / "alumnado" / "index.html"
@@ -121,8 +123,11 @@ _b = eng.find(_marker)
 assert _a != -1 and _b != -1, "no se localizó el bloque incidentes-ia"
 eng = eng[:_a] + eng[_b + len(_marker):]        # conserva el ';' que cierra la sentencia
 D["role"] = "alumno"
+# de la Ampliación solo pasa «Seguridad de los sistemas de IA», sin lo docente (solo_profe.py)
+_segia, _enlaces = segia_alumnado(next(x for x in D["ampliacion"] if x["id"] == "segia"))
 for k in ("sols", "prac", "resumen", "ampliacion"):
     D.pop(k, None)
+D["ampliacion"] = [_segia]
 for r in D.get("resumenes", {}).values():
     r.pop("claves", None)
 for u in D["units"]:
@@ -140,6 +145,9 @@ if D.get("recursos"):   # recursos: fuera lo marcado como solo-profesorado
         for c in D["recursos"]["cats"] if not c.get("profe")
     ]
     D["recursos"]["cats"] = [c for c in D["recursos"]["cats"] if c["items"] or c.get("html")]
+    for c in D["recursos"]["cats"]:
+        if c.get("html"):
+            c["html"] = _enlaces(para_alumnado(c["html"]))
 D["detalle"] = {k: v for k, v in D.get("detalle", {}).items() if k in PUBLICADAS}
 # quitar las secciones marcadas como solo-profesorado (por título exacto)
 _ocultas = 0
@@ -224,7 +232,8 @@ out = head + json.dumps(D, ensure_ascii=False) + eng
 # 4) comprobaciones: no debe quedar contenido docente
 data_txt = json.dumps(D, ensure_ascii=False)
 for needle in ["D.role==='profe'", '"sols"', '"prac"', '"fixes"', '"claves"', "Corregido respecto", "Notas para plantear",
-               "Casos y cifras para ampliar", "Uso indebido de la IA", "Prácticas de aula", "Armando"]:
+               "Casos y cifras para ampliar", "Uso indebido de la IA", "Prácticas de aula", "Armando",
+               "<!--p", "Respuestas breves", "Revisión crítica del libro", "Cómo repartirlo", "same_field", "Los casos 3 y 4"]:
     assert needle not in out, "queda en alumnado: " + needle
 assert "pbadge\">profe" not in out and "pbadge'>profe" not in out, "queda una marca 'profe'"
 assert "Proxmox" not in out, "queda Proxmox en alumnado"

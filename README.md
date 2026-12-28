@@ -48,5 +48,5 @@ Para que un recurso (o un grupo entero) sea **solo de profesorado**, añade `"pr
 Sección «Notas» bajo Recursos: 17 temas con gráficos SVG propios, tablas, glosario y repaso. Fuente: `gen_notas.py` (texto y gráficos) → `notas.json`.
 Flujo: `python3 gen_notas.py && python3 sync_notas.py` (profesorado), `python3 build_alumnado.py && python3 sync_notas.py alumnado/index.html` y `python3 sync_notas.py ../ciber_cdm_ic_apuntes/index.html`. Es contenido público.
 
-## Ampliación «Seguridad de los sistemas de IA» (solo profesorado)
-Fuente: `gen_seguridad_ia.py` (texto y figuras) y `contenidos/codigo/` (guiones de la práctica). Flujo: `python3 gen_seguridad_ia.py`. El build de alumnado la elimina, como el resto de la Ampliación.
+## Ampliación «Seguridad de los sistemas de IA» (profesorado y alumnado)
+Fuente: `gen_seguridad_ia.py` (texto y figuras) y `contenidos/codigo/` (guiones de la práctica). Flujo: `python3 gen_seguridad_ia.py`. El build de alumnado conserva esta sección sin los bloques `profe=True` ni lo marcado con `<!--p-->…<!--/p-->` (`solo_profe.py`); el resto de la Ampliación se elimina.
