@@ -3317,6 +3317,18 @@
           ],
           "d": "Cursos y laboratorios de Google Cloud con créditos; hay 35 créditos mensuales sin coste en la comunidad Innovators.",
           "alta": "2026-12-25"
+        },
+        {
+          "n": "Microsoft Entra · licencias (qué trae Entra ID Free)",
+          "u": "https://learn.microsoft.com/entra/fundamentals/licensing",
+          "t": "doc",
+          "l": "ES",
+          "ud": [
+            "UD1",
+            "UD2"
+          ],
+          "d": "Qué funciones de identidad trae cada licencia. Con Entra ID Free (incluido en una cuenta de Azure) se practican usuarios, grupos, SSO básico y MFA con los valores de seguridad predeterminados; el acceso condicional exige P1.",
+          "alta": "2026-12-28"
         }
       ]
     },
