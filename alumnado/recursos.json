@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-28",
+  "actualizado": "2026-12-29",
   "intro": "Catálogo vivo de recursos externos agrupados por temática: organismos, normativa, marcos, herramientas del laboratorio, plataformas de práctica, cursos, certificaciones, vídeos, noticias y empresas. Cada ficha indica el tipo, el idioma y las unidades del módulo con las que encaja. Se amplía a medida que aparecen recursos nuevos (marcados como <b>nuevo</b>). Usa el buscador o los filtros por tipo.",
   "aviso": "Las herramientas ofensivas, los mapas de ataques y las plataformas de hacking se usan solo con fines formativos, en el laboratorio aislado o en plataformas que lo autorizan expresamente. Nunca contra sistemas de terceros.",
   "cats": [
@@ -4176,8 +4176,19 @@
             "UD1",
             "UD2"
           ],
-          "d": "Catálogo gratuito de máquinas virtuales deliberadamente vulnerables para descargar y atacar en el propio VirtualBox, sin conexión VPN. Propiedad de OffSec desde 2020.",
+          "d": "Archivo gratuito de máquinas virtuales deliberadamente vulnerables para descargar y atacar en un laboratorio aislado. Sin máquinas nuevas desde julio de 2022: comprobar la suma SHA-256 y usar red solo anfitrión.",
           "alta": "2026-12-27"
+        },
+        {
+          "n": "OffSec Proving Grounds Play",
+          "u": "https://www.offsec.com/labs/individual/",
+          "t": "plataforma",
+          "l": "EN",
+          "ud": [
+            "UD4"
+          ],
+          "d": "Máquinas de la comunidad de VulnHub que se lanzan en el navegador, sin descargar ni configurar la VM; gratis 3 horas al día con cuenta de OffSec.",
+          "alta": "2026-12-29"
         }
       ]
     },
