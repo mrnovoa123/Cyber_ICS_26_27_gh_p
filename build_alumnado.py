@@ -187,6 +187,11 @@ for u in D["units"]:
             mt["href"] = ("https://github.com/mrnovoa-dev/Ciber_CDM_IC_apuntes/"
                           "blob/main/practica_deteccion_purple_wazuh_ALUMNADO.md")
 
+# marcas <!--p-->…<!--/p--> dentro del desarrollo por unidades (p. ej. soluciones de la práctica Loghub)
+for _secs in D["detalle"].values():
+    for _s in _secs:
+        _s["html"] = para_alumnado(_s["html"])
+
 D["publicadas"] = PUBLICADAS              # el motor oculta el contenido de actividades/tareas
                                           # de las unidades no publicadas (pero las deja listadas)
 
@@ -233,7 +238,8 @@ out = head + json.dumps(D, ensure_ascii=False) + eng
 data_txt = json.dumps(D, ensure_ascii=False)
 for needle in ["D.role==='profe'", '"sols"', '"prac"', '"fixes"', '"claves"', "Corregido respecto", "Notas para plantear",
                "Casos y cifras para ampliar", "Uso indebido de la IA", "Prácticas de aula", "Armando",
-               "<!--p", "Respuestas breves", "Revisión crítica del libro", "Cómo repartirlo", "same_field", "Los casos 3 y 4"]:
+               "<!--p", "Respuestas breves", "Revisión crítica del libro", "Cómo repartirlo", "same_field", "Los casos 3 y 4",
+               "Soluciones de la", "Soluciones del", "518 + 10", "Desaconsejada en clase"]:
     assert needle not in out, "queda en alumnado: " + needle
 assert "pbadge\">profe" not in out and "pbadge'>profe" not in out, "queda una marca 'profe'"
 assert "Proxmox" not in out, "queda Proxmox en alumnado"

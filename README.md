@@ -35,7 +35,7 @@ La sección **Recursos** (organismos, normativa, herramientas, plataformas, curs
 ```bash
 python3 sync_recursos.py                                   # profesorado (index.html)
 python3 build_alumnado.py                                  # regenera alumnado (la sección se conserva)
-python3 sync_recursos.py ../ciber_cdm_ic_apuntes/index.html  # réplica de mrnovoa-dev
+python3 publicar_alumnado.py                               # copia la de alumnado a los dos repos públicos
 ```
 Para que un recurso (o un grupo entero) sea **solo de profesorado**, añade `"profe": true` a la ficha o a la categoría: se ve en la web de profesorado y desaparece del build de alumnado y de la réplica de mrnovoa-dev.
 
@@ -50,3 +50,6 @@ Flujo: `python3 gen_notas.py && python3 sync_notas.py` (profesorado), `python3 b
 
 ## Ampliación «Seguridad de los sistemas de IA» (profesorado y alumnado)
 Fuente: `gen_seguridad_ia.py` (texto y figuras) y `contenidos/codigo/` (guiones de la práctica). Flujo: `python3 gen_seguridad_ia.py`. El build de alumnado conserva esta sección sin los bloques `profe=True` ni lo marcado con `<!--p-->…<!--/p-->` (`solo_profe.py`); el resto de la Ampliación se elimina.
+
+## Publicar en los repositorios públicos
+`python3 build_alumnado.py && python3 publicar_alumnado.py` copia `alumnado/` a `mrnovoa-dev/Ciber_CDM_IC_apuntes` y `mrnovoa123/Cyber_ICS_26_27_gh`, y se detiene si detecta contenido docente. **No copiar nunca el `index.html` de la raíz**: el 30-12-2026 se publicó así por error la versión de profesorado y se restauró el 31.
