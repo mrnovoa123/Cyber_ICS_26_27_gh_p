@@ -1,5 +1,5 @@
 {
-  "actualizado": "2027-01-01",
+  "actualizado": "2027-01-02",
   "intro": "Catálogo vivo de recursos externos agrupados por temática: organismos, normativa, marcos, herramientas del laboratorio, plataformas de práctica, cursos, certificaciones, vídeos, noticias y empresas. Cada ficha indica el tipo, el idioma y las unidades del módulo con las que encaja. Se amplía a medida que aparecen recursos nuevos (marcados como <b>nuevo</b>). Usa el buscador o los filtros por tipo.",
   "aviso": "Las herramientas ofensivas, los mapas de ataques y las plataformas de hacking se usan solo con fines formativos, en el laboratorio aislado o en plataformas que lo autorizan expresamente. Nunca contra sistemas de terceros.",
   "cats": [
@@ -3691,7 +3691,7 @@
             "UD2"
           ],
           "profe": true,
-          "d": "Marco de Alias Robotics para crear agentes de seguridad ofensiva y defensiva con modelos de lenguaje. Licencia mixta (parte MIT, parte solo para investigación). Repositorio archivado: sin parches ni soporte; usar solo aislado y con autorización.",
+          "d": "Marco de Alias Robotics para crear agentes de seguridad. Archivado en agosto de 2026: sin parches ni soporte, con dos fallos críticos publicados (CVE-2025-67511 y CVE-2026-25130). Parte MIT, parte solo para investigación no comercial. Hoy sirve para estudiar su código, no para usarlo.",
           "alta": "2026-12-18"
         },
         {
@@ -3743,7 +3743,7 @@
             "UD2"
           ],
           "profe": true,
-          "d": "Sistema de agentes de IA que planifica y ejecuta pruebas de penetración; se despliega con Docker Compose. MIT. La página no da advertencias legales visibles: solo con autorización escrita y en un entorno aislado.",
+          "d": "Agentes de IA que planifican y ejecutan pruebas de penetración en contenedores. MIT. Fallos de aislamiento publicados: CVE-2026-14784 (corregido en la 2.2) y CVE-2026-138110 (hasta la 2.2.0; sin confirmar si la 2.3.0 lo corrige). Solo en VM desechable y con autorización escrita.",
           "alta": "2026-12-18"
         },
         {
